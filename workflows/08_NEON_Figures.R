@@ -17,7 +17,7 @@ library(ggpubr)
 
 localdir.ch4 <- Sys.getenv(
   "LOCALDIR_CH4",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/Methane")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE"))
 setwd(localdir.ch4)
 dir.create("FIGURES", showWarnings = FALSE, recursive = TRUE)
 
@@ -156,6 +156,18 @@ superscript_units <- function(x) {
 # gapfill run and disagree with the other ERA5 products (this caused an earlier
 # mismatch in the Fluctuating site between figures). Falls back to lookup-fill
 # behavior if the ERA5 budget script has not been run.
+# Data-coverage flags from 06 (reviewer R1 #3): site labels get a dagger (limited data) or an
+# asterisk (low coverage) in the site-level figures; the caption gives the rule.
+coverage_flag_file <- "OUTPUT/NEON_site_data_coverage_flags.csv"
+site_coverage_flags <- if (file.exists(coverage_flag_file)) read.csv(coverage_flag_file) else NULL
+flag_site_label <- function(x) {
+  if (is.null(site_coverage_flags)) return(x)
+  f <- site_coverage_flags$data_flag[match(x, site_coverage_flags$SITE_ID)]
+  paste0(x, ifelse(f %in% "Limited data", "\u2020", ifelse(f %in% "Low coverage", "*", "")))
+}
+coverage_flag_caption <- if (is.null(site_coverage_flags)) NULL else
+  "\u2020 Limited data: < 12 months or < 10% of month \u00d7 half-hour cells observed.  * Low coverage: < 1% of half-hours observed."
+
 era5_behavior_file <- "OUTPUT/NEON_ERA5_gapfilled_mean_annual_budget.csv"
 if (file.exists(era5_behavior_file)) {
   era5_behavior_lookup <- read.csv(era5_behavior_file) %>%
@@ -165,6 +177,17 @@ if (file.exists(era5_behavior_file)) {
     )
   message("Using ERA5 annual behavior classification for all figures (",
           nrow(era5_behavior_lookup), " sites).")
+  band_val <- suppressWarnings(unique(read.csv(era5_behavior_file)$sign_offset_band_gC_m2_yr))
+  if ("class_method" %in% names(read.csv(era5_behavior_file, nrows = 1))) {
+    class_caption <- "Weak-source / Weak-sink = 95% site-specific subsampling interval of the mean annual flux above / below zero; otherwise Fluctuating."
+    coverage_flag_caption <- if (is.null(coverage_flag_caption)) class_caption else
+      paste(coverage_flag_caption, class_caption, sep = "\n")
+  } else if (length(band_val) == 1 && is.finite(band_val) && band_val > 0) {
+    class_caption <- sprintf(paste0("Fluctuating = annual sign varies between years or |mean annual flux| \u2264 %.2f g C m\u207b\u00b2 yr\u207b\u00b9 ",
+                                    "(mean FG\u2013EC offset at validation sites)."), band_val)
+    coverage_flag_caption <- if (is.null(coverage_flag_caption)) class_caption else
+      paste(coverage_flag_caption, class_caption, sep = "\n")
+  }
 } else {
   era5_behavior_lookup <- NULL
   message("ERA5 behavior file not found — using lookup-fill behavior.")
@@ -586,11 +609,13 @@ make_flux_magnitude_plot <- function(dat, subtitle_txt) {
                scales = "free", space = "free_y",
                labeller = row_labeller) +
     scale_color_manual(values = behavior_colors, drop = FALSE, na.translate = FALSE) +
+    scale_y_discrete(labels = flag_site_label) +
     theme_neon(FIG_BASE_CPLEX) +
     labs(
       x = "Flux magnitude in native units", y = NULL, shape = "Ecosystem type",
       #title    = expression(paste("NEON CH"[4], " Site Categories And Flux Magnitudes")),
-      subtitle = subtitle_wrapped
+      subtitle = subtitle_wrapped,
+      caption  = coverage_flag_caption
     ) +
     guides(color = "none", shape = guide_legend(override.aes = list(size = 3.7, alpha = 1))) +
     theme(
@@ -1015,9 +1040,11 @@ if (era5_files_present) {
                scales = "free", space = "free_y",
                labeller = era5_row_labeller) +
     scale_color_manual(values = behavior_colors, drop = FALSE, na.translate = FALSE) +
+    scale_y_discrete(labels = flag_site_label) +
     theme_neon(FIG_BASE_CPLEX) +
     labs(
       x = "Flux magnitude in native units", y = NULL, shape = "Ecosystem type",
+      caption = coverage_flag_caption
       #title = expression(paste("NEON CH"[4], " ERA5-Gapfilled Flux Magnitudes"))
     ) +
     guides(color = "none", shape = guide_legend(override.aes = list(size = 3.7, alpha = 1))) +

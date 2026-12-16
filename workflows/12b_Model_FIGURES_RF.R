@@ -32,7 +32,7 @@ library(cowplot)
 # figure_dir are already defined — use them directly.
 if (!exists("output_dir")) {
   rf_dir     <- Sys.getenv("MONTHLY_RF_DIR",
-    unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly_RF")
+    unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly_RF"))
   output_dir <- file.path(rf_dir, "OUTPUT")
 }
 if (!exists("figure_dir")) {
@@ -95,47 +95,48 @@ fig_theme <- theme_bw(base_size = 12) +
 # C: Stage 1 variable importance (top 8 predictors)
 # ─────────────────────────────────────────────────────────────────────────────
 
+class3_cols <- c("Weak-sink" = "#2166AC", "Fluctuating" = "#4D4D4D", "Weak-source" = "#B2182B")
+
+# A: one-vs-rest calibration of the three Stage 1 class probabilities (OOB)
 pS1a <- probability_calibration_skill %>%
-  ggplot(aes(x = mean_isotonic_cal_prob, y = observed_source_fraction)) +
+  mutate(class = factor(class, levels = names(class3_cols))) %>%
+  ggplot(aes(x = mean_cal_prob, y = observed_fraction, color = class)) +
   geom_abline(slope = 1, intercept = 0, color = "grey40", linetype = "dashed", linewidth = 0.5) +
-  geom_point(aes(size = n), color = "#009688", alpha = 0.85) +
-  geom_line(color = "#009688", linewidth = 0.8) +
+  geom_point(aes(size = n), alpha = 0.85) +
+  geom_line(linewidth = 0.8) +
   coord_equal(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE) +
+  scale_color_manual(values = class3_cols) +
   scale_size_continuous(range = c(1.5, 5)) +
   labs(title = "A.",
-       x = "Isotonic-calibrated P(source)", y = "Observed source fraction", size = "n months") +
+       x = "Calibrated class probability (OOB)", y = "Observed class fraction",
+       size = "n months", color = NULL) +
   fig_theme
 
-# Classification skill — long format
-skill_long <- comparison_class %>%
-  pivot_longer(
-    cols      = any_of(c("auc", "brier_skill_score", "tjur_r2",
-                          "accuracy", "sensitivity", "specificity")),
-    names_to  = "metric",
-    values_to = "value"
-  ) %>%
-  filter(!is.na(value)) %>%
-  mutate(
-    metric = factor(metric,
-      levels = c("auc", "brier_skill_score", "tjur_r2",
-                 "accuracy", "sensitivity", "specificity"),
-      labels = c("AUC", "Brier Skill Score", "Tjur R²",
-                 "Accuracy", "Sensitivity", "Specificity")),
-    group = if_else(metric %in% c("AUC", "Brier Skill Score", "Tjur R²"),
-                    "Discrimination", "Classification")
-  )
+# B: overall + per-class skill
+per_class_file <- file.path(output_dir, "class_skill_per_class.csv")
+per_class <- if (file.exists(per_class_file)) read.csv(per_class_file) else NULL
+skill_long <- bind_rows(
+  comparison_class %>%
+    select(any_of(c("accuracy", "balanced_accuracy", "kappa", "auc", "brier_skill_score"))) %>%
+    pivot_longer(everything(), names_to = "metric", values_to = "value") %>%
+    mutate(class = "Overall",
+           metric = recode(metric, accuracy = "Accuracy", balanced_accuracy = "Balanced accuracy",
+                           kappa = "Cohen's kappa", auc = "Macro AUC", brier_skill_score = "Brier skill score")),
+  if (!is.null(per_class)) per_class %>%
+    select(class, recall, precision) %>%
+    pivot_longer(-class, names_to = "metric", values_to = "value") %>%
+    mutate(metric = recode(metric, recall = "Recall", precision = "Precision"))
+) %>% filter(!is.na(value)) %>%
+  mutate(class = factor(class, levels = c("Overall", names(class3_cols))))
 
 pS1b <- skill_long %>%
-  ggplot(aes(x = value, y = metric)) +
-  geom_col(width = 0.55, alpha = 0.85, fill = "#009688") +
+  ggplot(aes(x = value, y = metric, fill = class)) +
+  geom_col(position = position_dodge(0.8), width = 0.75, alpha = 0.85) +
   geom_vline(xintercept = 0, linewidth = 0.3, color = "grey40") +
-  geom_text(aes(label = sprintf("%.3f", value)), hjust = -0.15, size = 3.2) +
-  scale_x_continuous(limits = c(0, 1.15), expand = c(0, 0),
-                     breaks = seq(0, 1, by = 0.25)) +
-  facet_grid(group ~ ., scales = "free_y", space = "free") +
-  labs(title = "B.",
-       x = "Value", y = NULL) +
-  fig_theme + theme(legend.position = "none")
+  scale_x_continuous(limits = c(0, 1.05), expand = c(0, 0), breaks = seq(0, 1, by = 0.25)) +
+  scale_fill_manual(values = c(Overall = "#009688", class3_cols)) +
+  labs(title = "B.", x = "Value", y = NULL, fill = NULL) +
+  fig_theme
 
 # Variable importance — top 8 predictors
 pS1c <- rf_class_importance %>%
@@ -145,7 +146,7 @@ pS1c <- rf_class_importance %>%
   ggplot(aes(x = importance, y = predictor)) +
   geom_col(fill = "#009688", alpha = 0.85) +
   labs(title = "C. ",
-       x = "Permutation importance", y = NULL) +
+       x = "Impurity importance", y = NULL) +
   fig_theme + theme(legend.position = "none")
 
 figS1 <- plot_grid(
@@ -184,7 +185,8 @@ make_mag_plot <- function(model_label, panel_tag) {
 }
 
 p2a <- make_mag_plot("Weak-sink",   "A")
-p2b <- make_mag_plot("Weak-source", "B")
+p2c <- make_mag_plot("Fluctuating", "B")
+p2b <- make_mag_plot("Weak-source", "C")
 
 shared_ecotype_legend <- get_legend(
   p2a + theme(legend.position = "top",
@@ -195,13 +197,14 @@ shared_ecotype_legend <- get_legend(
 fig2 <- plot_grid(
   shared_ecotype_legend,
   plot_grid(p2a + theme(legend.position = "none"),
+            p2c + theme(legend.position = "none"),
             p2b + theme(legend.position = "none"),
-            ncol = 2),
+            ncol = 3),
   ncol = 1, rel_heights = c(0.1, 1)
 )
 
 ggsave(file.path(figure_dir, "Fig2_magnitude_model_fit.png"),
-  fig2, width = 8.0, height = 4.5, units = "in", dpi = 300, bg = "white")
+  fig2, width = 12.0, height = 4.5, units = "in", dpi = 300, bg = "white")
 message("Fig 2 (magnitude model fit) written.")
 
 message("Model-performance figures written to: ", figure_dir)

@@ -5,15 +5,18 @@
 #
 # Two models, fit on NEON upland site-months:
 #
-#   Stage 1 — P(source) classifier (1:1 balanced RF):
-#     Training data downsampled to 1:1 source:sink (equal class
-#     representation). Regularised probability forest: min.node.size = 20,
-#     max.depth = 8, sample.fraction = 0.7 without replacement.
-#     OOB predictions used for honest AUC and isotonic calibration.
+#   Stage 1 — three-class exchange-state classifier (Weak-sink /
+#     Fluctuating / Weak-source). Monthly class = gap-filled monthly budget
+#     outside +/- the FG method offset band (step 06 band / 12) -> source or
+#     sink, otherwise Fluctuating (a real near-zero/mixed state). Class-weighted
+#     probability forest on all non-Arid months: min.node.size = 20,
+#     max.depth = 8, sample.fraction = 0.7 without replacement. OOB
+#     probabilities give honest skill and one-vs-rest isotonic calibration.
+#     Shared code: functions/stage1_three_class.R.
 #
 #   Stage 2 — flux-magnitude regressors (shared across all upscaling
-#   approaches): separate ranger log-absolute-flux regressions for
-#   Weak-sink and Weak-source months, trained on the full data.
+#   approaches): ranger log-|flux| regressions for Weak-sink and Weak-source
+#   months and a signed-flux regression for Fluctuating months.
 #     - Skill (RMSE/MAE/correlation) reported from ranger's OOB predictions,
 #       held out at the site-MONTH level, not an in-sample fit.
 #     - Additionally validated against a fully external, independent
@@ -65,6 +68,8 @@ library(ranger)
 library(cowplot)
 source(file.path(if (exists("DirRepo.ch4")) DirRepo.ch4 else ".",
                  "functions/dry_sink_analogs.R"))
+source(file.path(if (exists("DirRepo.ch4")) DirRepo.ch4 else ".",
+                 "functions/stage1_three_class.R"))
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 # Deliberately does NOT depend on spatial_dir/ecoregions/ERA5-Land/MODIS/WAD2M
@@ -72,9 +77,9 @@ source(file.path(if (exists("DirRepo.ch4")) DirRepo.ch4 else ".",
 # them onto the global grid (13_Global_SpatialUpscalingRF.R's job).
 
 localdir.ch4 <- Sys.getenv("LOCALDIR_CH4",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/Methane")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE"))
 rf_dir <- Sys.getenv("MONTHLY_RF_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly_RF")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly_RF"))
 
 if (!dir.exists(localdir.ch4)) stop("CH4 data directory not found: ", localdir.ch4)
 
@@ -241,7 +246,7 @@ ccc_components <- function(observed, predicted) {
 }
 
 summarise_magnitude_fit <- function(training_data, fit) {
-  fitted   <- oob_predict_rf_magnitude(fit)
+  fitted   <- oob_magnitude_class3(fit, band_month)
   observed <- training_data$monthly_flux_gC_m2_month
   cc       <- ccc_components(observed, fitted)
   tibble(
@@ -328,85 +333,67 @@ monthly_training <- era5_30min %>%
   filter(is.finite(weak_source), is.finite(mean_ERA5_Tair_C), is.finite(mean_ERA5_VSWC),
          is.finite(MAP), is.finite(MAT), is.finite(aridity_index))
 
+# Three-class monthly exchange state from each site's subsampling interval (06c).
+monthly_training <- monthly_training %>%
+  inner_join(load_month_classes(localdir.ch4), by = c("SITE_ID", "Year", "month"))
+sign_offset_band <- NA_real_                         # no fixed band (site-specific intervals)
+# Fluctuating-magnitude predictions are clamped to the range of fluctuating months
+band_month <- max(abs(monthly_training$monthly_flux_gC_m2_month[monthly_training$exchange_class == "Fluctuating"]))
+message(sprintf("Monthly exchange classes (06c subsampling intervals; fluctuating |flux| <= %.3f g C m-2 month-1): %s", band_month,
+  paste(names(table(monthly_training$exchange_class)), table(monthly_training$exchange_class),
+        sep = "=", collapse = ", ")))
+
 class_predictors <- c("EcoType","mean_ERA5_Tair_C","mean_ERA5_VSWC","MAP","MAT","aridity_index")
 
-# ── Stage 1: Balanced RF (1:1 source:sink) ────────────────────────────────────
-# Downsample source months to match the number of sink months so both classes
-# have exactly equal representation in training. No case weights needed.
-# OOB predictions are used for honest evaluation and isotonic calibration.
-#
-# Arid (is_arid == 1) is EXCLUDED from Stage 1 training entirely — see the
-# header note and the is_arid comment above. All 84 Arid site-months are
-# observed weak-source, so Stage 1 has no genuine sink/source contrast to
-# learn for Arid anyway, and letting it try would mean extrapolating a
-# P(source) pattern from just 2 sites whose data looks unrepresentative of
-# the ecological prior (arid soils as net CH4 sinks). P(source) is instead
-# hard-forced to 0 for Arid, both here and in
-# 13_Global_SpatialUpscalingRF.R's grid loop.
+# ── Stage 1: three-class RF (Weak-sink / Fluctuating / Weak-source) ──────────
+# All non-Arid months, class-balance case weights (no downsampling). OOB
+# class probabilities are calibrated one-vs-rest with isotonic regression and
+# renormalised. Arid (is_arid == 1) is excluded from Stage 1 and forced to
+# Weak-sink (P(sink) = 1) here and in 13_Global_SpatialUpscalingRF.R.
 
 stage1_training_data <- monthly_training %>% filter(is_arid == 0)
+message(sprintf("Stage 1 training: %d non-Arid site-months (%s); %d Arid site-months excluded",
+  nrow(stage1_training_data),
+  paste(names(table(stage1_training_data$exchange_class)), table(stage1_training_data$exchange_class),
+        sep = "=", collapse = ", "),
+  sum(monthly_training$is_arid == 1)))
 
-set.seed(rf_seed)
-sink_idx   <- which(stage1_training_data$weak_source == 0)
-source_idx <- which(stage1_training_data$weak_source == 1)
-bal_idx    <- c(sink_idx, sample(source_idx, length(sink_idx)))
-balanced_training <- stage1_training_data[bal_idx, ]
+message("Fitting Stage 1 three-class RF...")
+rf_model_class3 <- fit_rf_class3(stage1_training_data, class_predictors, n_trees = n_trees,
+                                 min_node = rf_min_node_size, max_depth = rf_max_depth,
+                                 sample_frac = rf_sample_frac, seed = rf_seed)
+oob_prob3 <- prob_matrix(rf_model_class3$predictions)
+cal_class3 <- fit_calibration_class3(oob_prob3, stage1_training_data$exchange_class)
+oob_cal3   <- oob_calibrated_class3(rf_model_class3, cal_class3, stage1_training_data)
+prior_class3 <- class_prior(stage1_training_data$exchange_class)   # balanced decision rule
 
-message(sprintf(
-  "Stage 1 balanced training: %d sink + %d source = %d total (from %d non-Arid site-months; %d Arid site-months excluded)",
-  length(sink_idx), length(sink_idx), 2 * length(sink_idx),
-  nrow(stage1_training_data), sum(monthly_training$is_arid == 1)))
+stage1_training_data <- stage1_training_data %>%
+  mutate(p_sink_oob = oob_cal3[, "Weak-sink"], p_fluct_oob = oob_cal3[, "Fluctuating"],
+         p_source_oob = oob_cal3[, "Weak-source"], predicted_class_oob = argmax_class(oob_cal3, prior_class3))
 
-message("Fitting Stage 1 balanced RF...")
-rf_model_A <- fit_rf_prob_model(balanced_training, class_predictors, use_case_weights = FALSE)
-
-oob_prob_A  <- rf_model_A$predictions[, "1"]
-iso_cal_A   <- fit_isotonic_calibration(oob_prob_A, balanced_training$weak_source)
-
-balanced_training <- balanced_training %>%
-  mutate(
-    source_prob_A_oob = oob_prob_A,
-    source_prob_A_raw = predict_rf_prob(rf_model_A, balanced_training),
-    source_prob_A     = calibrate_isotonic(iso_cal_A, source_prob_A_oob)
-  )
-
-# Also add calibrated projections back to full training for Stage 2
-# (source_probability predictor). Arid rows get a hard-forced 0 instead of
-# rf_model_A's raw prediction, since that model never trained on Arid data
-# at all (see above) — its extrapolation there would be arbitrary, and
-# forcing 0 is what routes Arid entirely to the sink magnitude model below.
+# Calibrated probabilities for all training rows (Stage 2 predictors). Non-Arid
+# rows use their honest OOB probabilities; Arid rows are forced to Weak-sink.
+prob_all <- matrix(NA_real_, nrow(monthly_training), 3, dimnames = list(NULL, exchange_levels))
+prob_all[monthly_training$is_arid == 0, ] <- oob_cal3
+prob_all <- force_arid_class3(prob_all, monthly_training$is_arid)
 monthly_training <- monthly_training %>%
-  mutate(
-    source_prob_A_raw = predict_rf_prob(rf_model_A, monthly_training),
-    source_prob_A     = if_else(is_arid == 1, 0,
-                                calibrate_isotonic(iso_cal_A, source_prob_A_raw))
-  )
+  mutate(sink_prob = prob_all[, "Weak-sink"], fluct_prob = prob_all[, "Fluctuating"],
+         source_prob_A = prob_all[, "Weak-source"])
 
-skill_A <- classification_skill(
-  prob        = balanced_training$source_prob_A,
-  observed    = balanced_training$weak_source,
-  threshold   = binary_threshold,
-  model_label = "Continuous",
-  eval_basis  = "OOB + isotonic calibration (1:1 balanced)",
-  oob_error   = rf_model_A$prediction.error
-)
+sk3 <- skill_class3(oob_cal3, stage1_training_data$exchange_class,
+                    "Three-class", "OOB + isotonic one-vs-rest calibration (class-weighted)",
+                    prior = prior_class3)
+skill_A <- sk3$overall %>% mutate(ranger_oob_error = rf_model_class3$prediction.error)
+skill_per_class <- sk3$per_class
+confusion_class3 <- sk3$confusion
 
-cal_skill_A <- balanced_training %>%
-  mutate(prob_bin = ntile(source_prob_A_oob, 10)) %>%
-  group_by(prob_bin) %>%
-  summarise(
-    n                         = n(),
-    mean_oob_raw_prob         = mean(source_prob_A_oob, na.rm = TRUE),
-    mean_isotonic_cal_prob    = mean(source_prob_A,     na.rm = TRUE),
-    observed_source_fraction  = mean(weak_source,       na.rm = TRUE),
-    calibration_error         = mean_isotonic_cal_prob - observed_source_fraction,
-    .groups = "drop"
-  ) %>% mutate(model = "A")
+cal_skill_A <- calibration_table_class3(oob_cal3, stage1_training_data$exchange_class) %>%
+  mutate(model = "Three-class")
 
 importance_A <- tibble(
-  predictor  = names(rf_model_A$variable.importance),
-  importance = rf_model_A$variable.importance,
-  model      = "P(source)"
+  predictor  = names(rf_model_class3$variable.importance),
+  importance = rf_model_class3$variable.importance,
+  model      = "Stage 1 exchange class"
 ) %>% arrange(desc(importance))
 
 # ── Stage 2: RF magnitude models (shared across all approaches) ───────────────
@@ -423,11 +410,12 @@ magnitude_standardizers <- list(
 
 monthly_training <- apply_standardizers(monthly_training, magnitude_standardizers) %>%
   mutate(
-    source_probability = source_prob_A,   # Stage 2 uses Model A calibrated OOB probs
+    source_probability = source_prob_A,   # calibrated OOB P(Weak-source)
+    sink_probability   = sink_prob,       # calibrated OOB P(Weak-sink)
     SITE_ID = factor(SITE_ID)
   )
 
-mag_predictors <- c("z_Tair","z_VSWC","z_MAP","z_MAT","source_probability","is_arid","EcoType")
+mag_predictors <- c("z_Tair","z_VSWC","z_MAP","z_MAT","source_probability","sink_probability","is_arid","EcoType")
 
 # Both magnitude models exclude Arid's own site-months (EcoType != "Arid"):
 #   - source_mag_data: Arid never reaches this model at prediction time
@@ -438,20 +426,24 @@ mag_predictors <- c("z_Tair","z_VSWC","z_MAP","z_MAT","source_probability","is_a
 #     uptake months can enter the separate dry analog pool below.
 #     Arid grid cells instead receive dry weak-sink climate/season analogs
 #     from functions/dry_sink_analogs.R, not this general sink RF.
-sink_mag_data   <- monthly_training %>% filter(EcoType != "Arid", weak_source == 0, monthly_flux_gC_m2_month <= 0)
-source_mag_data <- monthly_training %>% filter(EcoType != "Arid", weak_source == 1, monthly_flux_gC_m2_month >  0)
+sink_mag_data   <- monthly_training %>% filter(EcoType != "Arid", exchange_class == "Weak-sink")
+fluct_mag_data  <- monthly_training %>% filter(EcoType != "Arid", exchange_class == "Fluctuating")
+source_mag_data <- monthly_training %>% filter(EcoType != "Arid", exchange_class == "Weak-source")
 
 message(sprintf(
-  "Stage 2 training: %d Weak-sink + %d Weak-source site-months (Arid site-months excluded from both; n_arid = %d)",
-  nrow(sink_mag_data), nrow(source_mag_data), sum(monthly_training$is_arid == 1)))
+  "Stage 2 training: %d Weak-sink + %d Fluctuating + %d Weak-source site-months (Arid excluded; n_arid = %d)",
+  nrow(sink_mag_data), nrow(fluct_mag_data), nrow(source_mag_data), sum(monthly_training$is_arid == 1)))
 
 message("Fitting Stage 2 sink magnitude RF...")
-sink_mag_model   <- fit_rf_magnitude_model(sink_mag_data,   "Weak-sink",   mag_predictors)
+sink_mag_model   <- fit_rf_magnitude_class3(sink_mag_data,   "Weak-sink",   mag_predictors, n_trees, rf_seed)
+message("Fitting Stage 2 fluctuating magnitude RF...")
+fluct_mag_model  <- fit_rf_magnitude_class3(fluct_mag_data,  "Fluctuating", mag_predictors, n_trees, rf_seed)
 message("Fitting Stage 2 source magnitude RF...")
-source_mag_model <- fit_rf_magnitude_model(source_mag_data, "Weak-source", mag_predictors)
+source_mag_model <- fit_rf_magnitude_class3(source_mag_data, "Weak-source", mag_predictors, n_trees, rf_seed)
 
 magnitude_model_skill <- bind_rows(
   summarise_magnitude_fit(sink_mag_data,   sink_mag_model),
+  summarise_magnitude_fit(fluct_mag_data,  fluct_mag_model),
   summarise_magnitude_fit(source_mag_data, source_mag_model)
 )
 
@@ -461,10 +453,13 @@ magnitude_model_skill <- bind_rows(
 magnitude_fitted_values <- bind_rows(
   sink_mag_data %>%
     mutate(magnitude_model = "Weak-sink",
-           fitted_flux = pmin(oob_predict_rf_magnitude(sink_mag_model), 0)),
+           fitted_flux = pmin(oob_magnitude_class3(sink_mag_model), 0)),
+  fluct_mag_data %>%
+    mutate(magnitude_model = "Fluctuating",
+           fitted_flux = oob_magnitude_class3(fluct_mag_model, band_month)),
   source_mag_data %>%
     mutate(magnitude_model = "Weak-source",
-           fitted_flux = pmax(oob_predict_rf_magnitude(source_mag_model), 0))
+           fitted_flux = pmax(oob_magnitude_class3(source_mag_model), 0))
 ) %>% rename(fitted_flux_gC_m2_month = fitted_flux)
 
 # Forced-arid diagnostic: dry weak-sink climate/season analogs, independently
@@ -570,6 +565,8 @@ yr-1, %s the published FLUXNET-CH4 Upland range (%.1f to %.1f g C m-2 yr-1).",
 importance_mag <- bind_rows(
   tibble(predictor = names(sink_mag_model$model$variable.importance),
          importance = sink_mag_model$model$variable.importance,   model = "Stage 2 — Weak-sink"),
+  tibble(predictor = names(fluct_mag_model$model$variable.importance),
+         importance = fluct_mag_model$model$variable.importance,  model = "Stage 2 — Fluctuating"),
   tibble(predictor = names(source_mag_model$model$variable.importance),
          importance = source_mag_model$model$variable.importance, model = "Stage 2 — Weak-source")
 ) %>% arrange(model, desc(importance))
@@ -579,10 +576,7 @@ training_prec_range <- quantile(monthly_training$MAP / 12, probs = c(0.02, 0.98)
 
 # ── Skill comparison tables ────────────────────────────────────────────────────
 
-comparison_class <- skill_A %>%
-  select(model, evaluation_basis, auc, brier_score, brier_null, brier_skill_score,
-         tjur_r2, ranger_oob_error, threshold, accuracy,
-         sensitivity = sensitivity_source, specificity = specificity_sink)
+comparison_class <- skill_A
 
 comparison_magnitude <- magnitude_model_skill %>%
   select(magnitude_model, evaluation_basis, rmse_gC_m2_month, mae_gC_m2_month, correlation_observed_fitted) %>%
@@ -594,8 +588,13 @@ comparison_magnitude <- magnitude_model_skill %>%
 # threshold or standardizer this script already fit/chose.
 
 model_bundle <- list(
-  rf_model_A              = rf_model_A,
-  iso_cal_A                = iso_cal_A,
+  rf_model_class3         = rf_model_class3,
+  cal_class3               = cal_class3,
+  class_prior              = prior_class3,
+  exchange_levels          = exchange_levels,
+  sign_offset_band         = sign_offset_band,
+  band_month               = band_month,
+  fluct_mag_model          = fluct_mag_model,
   class_predictors          = class_predictors,
   sink_mag_model            = sink_mag_model,
   dry_sink_analog_model     = dry_sink_analog_model,
@@ -622,7 +621,7 @@ model_bundle <- list(
   rf_max_depth                = rf_max_depth,
   rf_sample_frac              = rf_sample_frac,
   n_training_site_months      = nrow(monthly_training),
-  n_stage1_balanced_per_class = length(sink_idx)
+  n_stage1_training           = nrow(stage1_training_data)
 )
 saveRDS(model_bundle, file.path(output_dir, "source_magnitude_model_bundle.rds"))
 
@@ -631,6 +630,12 @@ saveRDS(model_bundle, file.path(output_dir, "source_magnitude_model_bundle.rds")
 write.csv(comparison_class,       file.path(output_dir, "comparison_class_skill.csv"),      row.names = FALSE)
 write.csv(comparison_magnitude,   file.path(output_dir, "comparison_magnitude_skill.csv"),  row.names = FALSE)
 write.csv(cal_skill_A,            file.path(output_dir, "probability_calibration_skill.csv"), row.names = FALSE)
+write.csv(skill_per_class,        file.path(output_dir, "class_skill_per_class.csv"),        row.names = FALSE)
+write.csv(cbind(observed = rownames(confusion_class3), confusion_class3),
+          file.path(output_dir, "class_confusion_matrix_oob.csv"), row.names = FALSE)
+write.csv(stage1_training_data %>% select(SITE_ID, EcoType, Year, month, monthly_flux_gC_m2_month,
+            exchange_class, p_sink_oob, p_fluct_oob, p_source_oob, predicted_class_oob),
+          file.path(output_dir, "class_oob_predictions.csv"), row.names = FALSE)
 write.csv(importance_A,           file.path(output_dir, "rf_class_variable_importance.csv"),  row.names = FALSE)
 write.csv(importance_mag,         file.path(output_dir, "rf_magnitude_variable_importance.csv"), row.names = FALSE)
 write.csv(magnitude_model_skill,  file.path(output_dir, "magnitude_model_skill.csv"),         row.names = FALSE)
@@ -648,23 +653,28 @@ write.csv(data.frame(
   rf_max_depth          = rf_max_depth,
   rf_sample_frac        = rf_sample_frac,
   rf_seed               = rf_seed,
-  calibration_method    = "isotonic_regression_on_OOB",
+  calibration_method    = "one-vs-rest isotonic regression on OOB, renormalised",
+  sign_offset_band_gC_m2_yr = sign_offset_band,
+  band_month_gC_m2_month    = band_month,
   stage1_training        = sprintf(
-    "1:1 balanced (n=%d sink + %d source = %d total; from %d non-Arid site-months; %d Arid site-months excluded, forced to P(source)=0)",
-    length(sink_idx), length(sink_idx), 2 * length(sink_idx),
-    nrow(stage1_training_data), sum(monthly_training$is_arid == 1))
+    "three-class, class-weighted (n=%d non-Arid site-months: %s; %d Arid site-months excluded, forced to Weak-sink)",
+    nrow(stage1_training_data),
+    paste(names(table(stage1_training_data$exchange_class)), table(stage1_training_data$exchange_class),
+          sep = "=", collapse = ", "),
+    sum(monthly_training$is_arid == 1))
 ), file.path(output_dir, "model_fit_parameters.csv"), row.names = FALSE)
 
 # ── Summary text ──────────────────────────────────────────────────────────────
 
 capture.output({
   cat("Source-probability and magnitude models — fitting and testing\n\n")
-  cat(sprintf("Stage 1: weighted RF | n=%d | n_trees=%d | min.node.size=%d | max.depth=%d | sample.frac=%.1f\n",
+  cat(sprintf("Stage 1: three-class class-weighted RF | n=%d | n_trees=%d | min.node.size=%d | max.depth=%d | sample.frac=%.1f\n",
     nrow(monthly_training), n_trees, rf_min_node_size, rf_max_depth, rf_sample_frac))
-  cat("Calibration: isotonic regression on OOB predictions\n\n")
+  cat("Calibration: one-vs-rest isotonic regression on OOB predictions, renormalised\n\n")
+  cat("Monthly classes: site-specific 95% subsampling intervals (06c)\n\n")
 
   cat("─── Stage 1 Classification Skill ───\n")
-  print(comparison_class)
+  print(comparison_class); print(skill_per_class); print(confusion_class3)
 
   cat("\n─── Stage 2 Magnitude Skill (OOB, held-out) ───\n")
   print(comparison_magnitude)
@@ -701,23 +711,21 @@ fig_theme <- theme_bw(base_size = 12) +
 ecotype_colors <- c(Forest = "#1B7837", Grassland = "#D9B86C",
                     Shrubland = "#C2A5CF", Arid = "#D95F02")
 
-# Fig 3: Classification skill (AUC, Tjur R², sensitivity, specificity)
-p3 <- comparison_class %>%
-  filter(!is.na(auc)) %>%
-  pivot_longer(c(auc, tjur_r2, accuracy, sensitivity, specificity),
-               names_to = "metric", values_to = "value") %>%
-  filter(!is.na(value)) %>%
-  mutate(metric = factor(metric,
-    levels = c("auc","tjur_r2","accuracy","sensitivity","specificity"),
-    labels = c("AUC","Tjur R²","Accuracy","Sensitivity","Specificity")),
-    model_short = model) %>%
-  ggplot(aes(x = value, y = metric, fill = model_short)) +
-  geom_col(position = position_dodge(0.7), width = 0.6, alpha = 0.85, show.legend = FALSE) +
+# Fig 3: Classification skill — per-class recall/precision/AUC + overall
+p3 <- skill_per_class %>%
+  select(class, recall, precision, auc_ovr) %>%
+  pivot_longer(-class, names_to = "metric", values_to = "value") %>%
+  mutate(metric = recode(metric, recall = "Recall", precision = "Precision", auc_ovr = "AUC (one-vs-rest)"),
+         class = factor(class, levels = exchange_levels)) %>%
+  ggplot(aes(x = value, y = metric, fill = class)) +
+  geom_col(position = position_dodge(0.75), width = 0.7, alpha = 0.85) +
   scale_x_continuous(limits = c(0, 1.05), expand = c(0, 0)) +
-  scale_fill_manual(values = c("Continuous" = "#009688")) +
-  labs(title = "Stage 1 Classification Skill",
+  scale_fill_manual(values = c("Weak-sink" = "#2166AC", "Fluctuating" = "#4D4D4D", "Weak-source" = "#B2182B")) +
+  labs(title = "Stage 1 three-class skill (OOB)",
+       subtitle = sprintf("Accuracy %.2f | balanced accuracy %.2f | kappa %.2f | macro AUC %.2f",
+                          skill_A$accuracy, skill_A$balanced_accuracy, skill_A$kappa, skill_A$auc),
        x = "Value", y = NULL, fill = NULL) +
-  fig_theme + theme(legend.position = "top")
+  fig_theme
 
 ggsave(file.path(figure_dir, "Fig3_classification_skill.png"),
   p3, width = 7, height = 4.5, units = "in", dpi = 300, bg = "white")
@@ -743,9 +751,10 @@ make_mag_plot <- function(model_label, tag) {
          x = "Observed (g C m⁻² mo⁻¹)", y = "Fitted (g C m⁻² mo⁻¹, OOB)") +
     fig_theme
 }
-fig5 <- plot_grid(make_mag_plot("Weak-sink","A"), make_mag_plot("Weak-source","B"), ncol = 2)
+fig5 <- plot_grid(make_mag_plot("Weak-sink","A"), make_mag_plot("Fluctuating","B"),
+                  make_mag_plot("Weak-source","C"), ncol = 3)
 ggsave(file.path(figure_dir, "Fig5_magnitude_models.png"),
-  fig5, width = 9, height = 4.5, units = "in", dpi = 300, bg = "white")
+  fig5, width = 13.5, height = 4.5, units = "in", dpi = 300, bg = "white")
 
 message("Source-probability and magnitude model fitting complete. Bundle saved to: ",
   file.path(output_dir, "source_magnitude_model_bundle.rds"))

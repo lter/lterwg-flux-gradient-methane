@@ -5,7 +5,7 @@
 library(data.table)
 library(neonUtilities)
 
-root <- Sys.getenv("LOCALDIR_CH4", "/Volumes/MaloneLab/Research/FluxGradient/METHANE")
+root <- Sys.getenv("LOCALDIR_CH4", file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE"))
 repo <- Sys.getenv("DIRREPO_CH4", getwd())
 cache <- Sys.getenv("SOIL_CACHE_DIR", file.path(dirname(repo), "NEON_SoilMoisture_cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

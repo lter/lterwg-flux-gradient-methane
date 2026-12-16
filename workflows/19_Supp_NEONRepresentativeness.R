@@ -102,11 +102,11 @@ if (!requireNamespace("RANN", quietly = TRUE))
 # ── Paths (mirrors 12_SourceProp_MagnitudeModels.R and 13_Global_SpatialUpscalingRF.R) ──
 
 localdir.ch4 <- Sys.getenv("LOCALDIR_CH4",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/Methane")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE"))
 spatial_dir <- Sys.getenv("MONTHLY_UPSCALING_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly"))
 rf_dir <- Sys.getenv("MONTHLY_RF_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly_RF")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly_RF"))
 
 # output_dir holds the RF-model prerequisites this script READS (variable
 # importance CSVs, era5_template.tif) and the MAT/MAP climatology cache it
@@ -117,11 +117,11 @@ output_dir <- file.path(rf_dir, "OUTPUT")
 # supplemental text) are written separately, to the shared METHANE-level
 # OUTPUT folder rather than the RF-model-internal one above.
 results_dir <- Sys.getenv("METHANE_OUTPUT_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/OUTPUT")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/OUTPUT"))
 # Figure lives with the rest of the METHANE-level supplemental figures,
 # not under Upscaling_Monthly_RF/FIGURES with the RF-model figures.
 figure_dir <- Sys.getenv("METHANE_FIGURE_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/FIGURES")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/FIGURES"))
 data_dir   <- file.path(rf_dir, "DATA")
 dir.create(output_dir,  showWarnings = FALSE, recursive = TRUE)
 dir.create(results_dir, showWarnings = FALSE, recursive = TRUE)

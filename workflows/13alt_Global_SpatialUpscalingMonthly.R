@@ -17,12 +17,12 @@ library(cowplot)
 
 localdir.ch4 <- Sys.getenv(
   "LOCALDIR_CH4",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/Methane"
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE")
 )
 
 spatial_dir <- Sys.getenv(
   "MONTHLY_UPSCALING_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly"
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly")
 )
 
 if (!dir.exists(localdir.ch4)) {

@@ -14,7 +14,7 @@ library(patchwork)
 library(jsonlite)
 library(data.table)
 
-if (!exists("localdir"))     localdir     <- "/Volumes/MaloneLab/Research/FluxGradient"
+if (!exists("localdir"))     localdir     <- Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient")
 if (!exists("localdir.ch4")) localdir.ch4 <- file.path(localdir, "METHANE")
 setwd(localdir.ch4)
 
@@ -40,6 +40,10 @@ if (length(missing_files) > 0) {
 }
 
 behavior_levels <- c("Weak-sink", "Fluctuating", "Weak-source")
+# Site classes are assigned from each site's own subsampling uncertainty in
+# 06c_NEON_SubsampleUncertainty.R (no validation-tower band). Here the class is
+# the year-sign classification; 06c overwrites era5_annual_behavior.
+sign_offset_band <- 0
 # Color convention: blue = sink (uptake), grey = fluctuating, red = source (emission)
 behavior_colors <- c(
   "Weak-sink"   = "#2166AC",
@@ -559,6 +563,14 @@ rf_predictors_pop <- c(
   "climatological_CH4_mgC_30min",
   "sin_hour", "cos_hour", "doy", "month", "season", "EcoType"
 )
+# Reviewer check (circularity of CH4-derived priors): CH4_GAPFILL_PRIORS=false drops the site
+# climatological CH4 predictor and uses the population RF everywhere (no SITE_ID), so the fill is
+# driven by ERA5 covariates, time and ecosystem type only. Default (unset/true) = production model.
+gapfill_priors <- !identical(tolower(Sys.getenv("CH4_GAPFILL_PRIORS", "true")), "false")
+if (!gapfill_priors) {
+  rf_predictors_pop <- setdiff(rf_predictors_pop, "climatological_CH4_mgC_30min")
+  message("CH4_GAPFILL_PRIORS=false: no climatological CH4 predictor, population RF only (no SITE_ID)")
+}
 rf_predictors_site <- c(rf_predictors_pop, "SITE_ID")
 
 training_rf <- training_data %>%
@@ -693,6 +705,9 @@ fit_plot_data <- training_fit %>%
   slice_sample(n = min(10000, nrow(training_fit)))
 
 write.csv(fit_plot_data, "OUTPUT/NEON_ERA5_halfhour_gapfill_fit_plot_data.csv", row.names = FALSE)
+# Full OOB residuals for the site-level subsampling uncertainty (06c)
+data.table::fwrite(training_fit %>% transmute(SITE_ID, Year, month, Date, season, residual_site),
+                   "OUTPUT/NEON_ERA5_halfhour_oob_residuals.csv.gz")
 
 
 # ── Partial dependence (marginal effects) for the population RF ───────────────
@@ -823,7 +838,7 @@ prediction_data <- gapfill_data %>%
   left_join(site_training_counts %>% mutate(SITE_ID = as.character(SITE_ID)), by = "SITE_ID") %>%
   mutate(
     n_training_obs  = replace_na(n_training_obs, 0L),
-    use_site_model  = SITE_ID_original %in% model_site_levels &
+    use_site_model  = gapfill_priors & SITE_ID_original %in% model_site_levels &
                       n_training_obs >= min_training_obs_per_site,
     # Ensure SITE_ID factor has the same levels as training for the site RF
     SITE_ID_rf = factor(
@@ -1072,13 +1087,23 @@ era5_mean_annual_budget <- era5_annual_budget %>%
     mean_era5_model_only_annual_budget_gC_m2_yr = mean(model_only_annual_budget_gC_m2_yr, na.rm = TRUE)
   ) %>%
   mutate(
-    era5_annual_behavior = case_when(
+    # Sign-consistency class across years (pre-v3b definition, kept for reference)
+    era5_annual_behavior_yearsign = case_when(
       era5_prop_source_years >= 1 ~ "Weak-source",
       era5_prop_source_years <= 0 ~ "Weak-sink",
       TRUE ~ "Fluctuating"
     ),
+    # Sign-robust class: a site is a source/sink only if every year has the same
+    # sign AND the mean annual budget exceeds the FG-EC validation offset band.
+    # Otherwise "Fluctuating" (= sign not robust).
+    sign_offset_band_gC_m2_yr = sign_offset_band,
+    within_offset_band = abs(mean_era5_gapfilled_annual_budget_gC_m2_yr) <= sign_offset_band,
+    era5_annual_behavior = if_else(within_offset_band, "Fluctuating", era5_annual_behavior_yearsign),
+    era5_annual_behavior_yearsign = factor(era5_annual_behavior_yearsign, levels = behavior_levels),
     era5_annual_behavior = factor(era5_annual_behavior, levels = behavior_levels)
   )
+message(sprintf("Sign-robust classes (offset band +/-%.2f g C m-2 yr-1): %s", sign_offset_band,
+  paste(names(table(era5_mean_annual_budget$era5_annual_behavior)), table(era5_mean_annual_budget$era5_annual_behavior), sep = "=", collapse = ", ")))
 
 model_standardized_budget <- read.csv(model_standardized_budget_file) %>%
   transmute(
@@ -1492,7 +1517,7 @@ writeLines(
     "## Reference Annual vs ERA5 Annual-Budget Class",
     "- Reference annual classes are from lookup-filled daily annual budgets produced by `flow.30min.analysis.R`.",
     "- ERA5 annual class is based on the fraction of gapfilled site-years with a positive annual budget.",
-    "- Weak-source: 100% of years positive; Weak-sink: 0% positive years; otherwise Fluctuating.",
+    "- Year-sign class here (100% / 0% positive years); final site classes come from each site's subsampling interval in 06c_NEON_SubsampleUncertainty.R.",
     "### ERA5 Annual-Budget Behavior Counts",
     era5_annual_behavior_counts,
     "### Reference-vs-ERA5 Class Changes",

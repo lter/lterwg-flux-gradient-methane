@@ -22,7 +22,7 @@ library(patchwork)
 library(colorspace)
 
 # ── Output directory ──────────────────────────────────────────────────────────
-supp_fig_dir <- "/Volumes/MaloneLab/Research/FluxGradient/METHANE/FIGURES"
+supp_fig_dir <- file.path(Sys.getenv("LOCALDIR_CH4", file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE")), "FIGURES")
 dir.create(supp_fig_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ── Ensure NEON gapfilled 30-min data is loaded (not validation version) ─────

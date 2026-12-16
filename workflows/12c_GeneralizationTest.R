@@ -66,6 +66,8 @@ library(ranger)
 library(cowplot)
 source(file.path(if (exists("DirRepo.ch4")) DirRepo.ch4 else ".",
                  "functions/dry_sink_analogs.R"))
+source(file.path(if (exists("DirRepo.ch4")) DirRepo.ch4 else ".",
+                 "functions/stage1_three_class.R"))
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 # Same raw inputs as 12_SourceProp_MagnitudeModels.R — this script rebuilds
@@ -73,9 +75,9 @@ source(file.path(if (exists("DirRepo.ch4")) DirRepo.ch4 else ".",
 # leave-one-site-out test needs to refit everything per fold anyway.
 
 localdir.ch4 <- Sys.getenv("LOCALDIR_CH4",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/Methane")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE"))
 rf_dir <- Sys.getenv("MONTHLY_RF_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly_RF")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly_RF"))
 
 if (!dir.exists(localdir.ch4)) stop("CH4 data directory not found: ", localdir.ch4)
 
@@ -233,8 +235,12 @@ monthly_training <- era5_30min %>%
   filter(is.finite(weak_source), is.finite(mean_ERA5_Tair_C), is.finite(mean_ERA5_VSWC),
          is.finite(MAP), is.finite(MAT), is.finite(aridity_index))
 
+monthly_training <- monthly_training %>%
+  inner_join(load_month_classes(localdir.ch4), by = c("SITE_ID", "Year", "month"))
+band_month <- max(abs(monthly_training$monthly_flux_gC_m2_month[monthly_training$exchange_class == "Fluctuating"]))
+
 class_predictors <- c("EcoType","mean_ERA5_Tair_C","mean_ERA5_VSWC","MAP","MAT","aridity_index")
-mag_predictors   <- c("z_Tair","z_VSWC","z_MAP","z_MAT","source_probability","is_arid","EcoType")
+mag_predictors   <- c("z_Tair","z_VSWC","z_MAP","z_MAT","source_probability","sink_probability","is_arid","EcoType")
 
 sites         <- sort(unique(monthly_training$SITE_ID))
 n_arid_sites  <- monthly_training %>% filter(is_arid == 1) %>% distinct(SITE_ID) %>% nrow()
@@ -248,40 +254,36 @@ message(sprintf(
 # ── One LOSO fold: refit Stage 1 + Stage 2 excluding one site, predict it ─────
 
 run_loso_fold <- function(train_data, test_data, fold_site) {
-  # is_arid is a static per-SITE flag (derived from site-level MAT/MAP
-  # normals, not from month-to-month flux), so every row of a held-out
-  # site's test_data shares the same value.
   is_arid_fold <- isTRUE(test_data$is_arid[1] == 1)
 
-  # Stage 1 refit: Arid site-months are excluded from training entirely,
-  # mirroring 12_SourceProp_MagnitudeModels.R's production design (see the
-  # header note — both NEON Arid-analog sites are 100% weak-source, an
-  # unrepresentative sample for a learned P(source) pattern). This holds
-  # regardless of which site is held out.
+  # Stage 1 refit (three-class, class-weighted) on non-Arid training months;
+  # calibration fit on this fold's own OOB probabilities only.
   stage1_train_f <- train_data %>% filter(is_arid == 0)
-
-  set.seed(rf_seed)
-  sink_idx_f   <- which(stage1_train_f$weak_source == 0)
-  source_idx_f <- which(stage1_train_f$weak_source == 1)
-  if (length(sink_idx_f) < 2 || length(source_idx_f) < 2) {
-    message(sprintf("  %s: too few non-Arid sink/source months in training fold (%d sink, %d source) to balance Stage 1 — fold skipped.",
-      fold_site, length(sink_idx_f), length(source_idx_f)))
+  if (length(unique(stage1_train_f$exchange_class)) < 3) {
+    message(sprintf("  %s: fewer than 3 classes in training fold — fold skipped.", fold_site))
     return(NULL)
   }
-  bal_idx_f        <- c(sink_idx_f, sample(source_idx_f, length(sink_idx_f)))
-  balanced_train_f <- stage1_train_f[bal_idx_f, ]
+  rf3_f  <- fit_rf_class3(stage1_train_f, class_predictors, n_trees = n_trees, min_node = rf_min_node_size,
+                          max_depth = rf_max_depth, sample_frac = rf_sample_frac, seed = rf_seed)
+  cal3_f <- fit_calibration_class3(rf3_f$predictions, stage1_train_f$exchange_class)
+  prior_f <- class_prior(stage1_train_f$exchange_class)
 
-  rf_model_A_f <- fit_rf_prob_model(balanced_train_f, class_predictors, use_case_weights = FALSE)
-  iso_cal_A_f  <- fit_isotonic_calibration(rf_model_A_f$predictions[, "1"], balanced_train_f$weak_source)
+  p_train <- matrix(NA_real_, nrow(train_data), 3, dimnames = list(NULL, exchange_levels))
+  p_train[train_data$is_arid == 0, ] <- oob_calibrated_class3(rf3_f, cal3_f, stage1_train_f)
+  p_train <- force_arid_class3(p_train, train_data$is_arid)
+  p_test  <- force_arid_class3(predict_class3(rf3_f, cal3_f, test_data), test_data$is_arid)
 
-  # source_probability: forced to 0 for Arid rows (never modeled by Stage
-  # 1), calibrated Stage-1 prediction otherwise — mirrors production.
-  train_data <- train_data %>%
-    mutate(source_probability = if_else(is_arid == 1, 0,
-      calibrate_isotonic(iso_cal_A_f, predict_rf_prob(rf_model_A_f, train_data))))
-  test_data <- test_data %>%
-    mutate(source_probability = if_else(is_arid == 1, 0,
-      calibrate_isotonic(iso_cal_A_f, predict_rf_prob(rf_model_A_f, test_data))))
+  train_data <- train_data %>% mutate(source_probability = p_train[, "Weak-source"],
+                                      sink_probability   = p_train[, "Weak-sink"])
+  test_data  <- test_data  %>% mutate(source_probability = p_test[, "Weak-source"],
+                                      sink_probability   = p_test[, "Weak-sink"],
+                                      fluct_probability  = p_test[, "Fluctuating"])
+
+  class_pred <- test_data %>%
+    transmute(SITE_ID, EcoType, Year, month, is_arid, monthly_flux_gC_m2_month, exchange_class,
+              p_sink = sink_probability, p_fluct = fluct_probability, p_source = source_probability,
+              predicted_class = argmax_class(p_test, prior_f),
+              prior_sink = prior_f[1], prior_fluct = prior_f[2], prior_source = prior_f[3])
 
   std_f <- list(
     Tair = make_standardizer(train_data$mean_ERA5_Tair_C),
@@ -292,79 +294,50 @@ run_loso_fold <- function(train_data, test_data, fold_site) {
   train_data <- apply_standardizers(train_data, std_f)
   test_data  <- apply_standardizers(test_data,  std_f)
 
-  # Stage 2 training: both magnitude models exclude Arid's own site-months,
-  # mirroring production (source model never reaches Arid; sink model
-  # extrapolates to Arid from Forest/Grassland/Shrubland instead of
-  # learning from Arid's own — entirely source-labeled — months).
-  sink_train_f   <- train_data %>% filter(EcoType != "Arid", weak_source == 0, monthly_flux_gC_m2_month <= 0)
-  source_train_f <- train_data %>% filter(EcoType != "Arid", weak_source == 1, monthly_flux_gC_m2_month >  0)
-
-  sink_model_f <- if (nrow(sink_train_f) >= min_fold_training_rows) {
-    fit_rf_magnitude_model(sink_train_f, "Weak-sink", mag_predictors)
-  } else {
-    message(sprintf("  %s: only %d non-Arid Weak-sink training months (< %d) — sink model not fit for this fold.",
-      fold_site, nrow(sink_train_f), min_fold_training_rows))
-    NULL
+  fit_or_null <- function(dat, state) {
+    if (nrow(dat) >= min_fold_training_rows) return(fit_rf_magnitude_class3(dat, state, mag_predictors, n_trees, rf_seed))
+    message(sprintf("  %s: only %d non-Arid %s training months (< %d) — model not fit.",
+                    fold_site, nrow(dat), state, min_fold_training_rows)); NULL
   }
+  models <- list(
+    "Weak-sink"   = fit_or_null(train_data %>% filter(EcoType != "Arid", exchange_class == "Weak-sink"),   "Weak-sink"),
+    "Fluctuating" = fit_or_null(train_data %>% filter(EcoType != "Arid", exchange_class == "Fluctuating"), "Fluctuating"),
+    "Weak-source" = fit_or_null(train_data %>% filter(EcoType != "Arid", exchange_class == "Weak-source"), "Weak-source"))
 
   if (is_arid_fold) {
-    # Held-out site IS Arid (JORN or SRER): production always routes Arid
-    # cells through the sink model regardless of the site's own observed
-    # sign, so score it the same way — a genuine holdout, since this fold's
-    # sink model never saw ANY Arid site's months (Arid is excluded from
-    # Stage 2 training in every fold, not just this one).
-    if (is.null(sink_model_f)) {
-      message(sprintf("  %s: Arid fold has no sink model to force predictions through — fold skipped.", fold_site))
-      return(NULL)
-    }
     dry_model_f <- fit_dry_sink_analogs(train_data)
     stopifnot(!fold_site %in% dry_model_f$donors$SITE_ID)
     dry_prediction_f <- predict_dry_sink_analogs(dry_model_f, test_data)
-    return(test_data %>%
+    mag <- test_data %>%
       mutate(magnitude_model = "Weak-sink (forced, Arid)",
-             predicted_flux_gC_m2_month = dry_prediction_f$flux) %>%
-      select(SITE_ID, EcoType, Year, month, is_arid, weak_source, magnitude_model,
-             monthly_flux_gC_m2_month, predicted_flux_gC_m2_month))
+             predicted_flux_gC_m2_month = dry_prediction_f$flux,
+             chain_predicted_flux_gC_m2_month = dry_prediction_f$flux) %>%
+      select(SITE_ID, EcoType, Year, month, is_arid, exchange_class, magnitude_model,
+             monthly_flux_gC_m2_month, predicted_flux_gC_m2_month, chain_predicted_flux_gC_m2_month)
+    return(list(mag = mag, cls = class_pred))
   }
-
-  # Held-out site is NOT Arid: route each test month through whichever
-  # model matches its own observed sign, as before.
-  source_model_f <- if (nrow(source_train_f) >= min_fold_training_rows) {
-    fit_rf_magnitude_model(source_train_f, "Weak-source", mag_predictors)
-  } else {
-    message(sprintf("  %s: only %d non-Arid Weak-source training months (< %d) — source model not fit for this fold.",
-      fold_site, nrow(source_train_f), min_fold_training_rows))
-    NULL
+  if (any(vapply(models, is.null, logical(1)))) {
+    message(sprintf("  %s: a magnitude model is missing — magnitude scoring skipped.", fold_site))
+    return(list(mag = NULL, cls = class_pred))
   }
-
-  sink_test_f   <- test_data %>% filter(weak_source == 0, monthly_flux_gC_m2_month <= 0)
-  source_test_f <- test_data %>% filter(weak_source == 1, monthly_flux_gC_m2_month >  0)
-
-  preds <- list()
-  if (nrow(sink_test_f) > 0 && !is.null(sink_model_f)) {
-    preds$sink <- sink_test_f %>%
-      mutate(magnitude_model = "Weak-sink",
-             predicted_flux_gC_m2_month = pmin(predict_rf_magnitude(sink_model_f, sink_test_f), 0))
-  } else if (nrow(sink_test_f) > 0) {
-    message(sprintf("  %s: %d Weak-sink test months skipped (no fold-specific sink model).", fold_site, nrow(sink_test_f)))
-  }
-  if (nrow(source_test_f) > 0 && !is.null(source_model_f)) {
-    preds$source <- source_test_f %>%
-      mutate(magnitude_model = "Weak-source",
-             predicted_flux_gC_m2_month = pmax(predict_rf_magnitude(source_model_f, source_test_f), 0))
-  } else if (nrow(source_test_f) > 0) {
-    message(sprintf("  %s: %d Weak-source test months skipped (no fold-specific source model).", fold_site, nrow(source_test_f)))
-  }
-
-  if (length(preds) == 0) return(NULL)
-  bind_rows(preds) %>%
-    select(SITE_ID, EcoType, Year, month, is_arid, weak_source, magnitude_model,
-           monthly_flux_gC_m2_month, predicted_flux_gC_m2_month)
+  pred_k <- sapply(exchange_levels, function(k) {
+    v <- predict_magnitude_class3(models[[k]], test_data, band_month)
+    if (k == "Weak-sink") pmin(v, 0) else if (k == "Weak-source") pmax(v, 0) else v
+  })
+  pred_k <- matrix(pred_k, ncol = 3, dimnames = list(NULL, exchange_levels))
+  mag <- test_data %>%
+    mutate(magnitude_model = as.character(exchange_class),
+           predicted_flux_gC_m2_month = pred_k[cbind(seq_len(n()), match(as.character(exchange_class), exchange_levels))],
+           # Full chain: unseen-site Stage 1 probabilities x Stage 2 magnitudes
+           chain_predicted_flux_gC_m2_month = rowSums(p_test * pred_k)) %>%
+    select(SITE_ID, EcoType, Year, month, is_arid, exchange_class, magnitude_model,
+           monthly_flux_gC_m2_month, predicted_flux_gC_m2_month, chain_predicted_flux_gC_m2_month)
+  list(mag = mag, cls = class_pred)
 }
 
 # ── Run all folds ───────────────────────────────────────────────────────────
 
-loso_predictions <- map(seq_along(sites), function(i) {
+loso_folds <- map(seq_along(sites), function(i) {
   s <- sites[i]
   message(sprintf("Fold %d/%d: holding out %s...", i, length(sites), s))
   run_loso_fold(
@@ -372,7 +345,42 @@ loso_predictions <- map(seq_along(sites), function(i) {
     test_data  = monthly_training %>% filter(SITE_ID == s),
     fold_site  = s
   )
-}) %>% bind_rows()
+})
+loso_predictions  <- bind_rows(map(loso_folds, "mag"))
+class_loso_pred   <- bind_rows(map(loso_folds, "cls"))
+
+# Stage 1 three-class skill on unseen sites (non-Arid; Arid is forced)
+cl_na <- class_loso_pred %>% filter(is_arid == 0)
+class_loso <- skill_class3(as.matrix(cl_na[, c("p_sink", "p_fluct", "p_source")]) %>%
+                             `colnames<-`(exchange_levels),
+                           cl_na$exchange_class, "Three-class", "Leave-one-site-out (unseen site)",
+                           prior = colMeans(cl_na[, c("prior_sink", "prior_fluct", "prior_source")]))
+class_loso_by_ecotype <- cl_na %>% group_by(EcoType) %>%
+  group_modify(~ skill_class3(as.matrix(.x[, c("p_sink", "p_fluct", "p_source")]) %>% `colnames<-`(exchange_levels),
+                              .x$exchange_class, "Three-class", "LOSO",
+                              prior = colMeans(.x[, c("prior_sink", "prior_fluct", "prior_source")]))$overall) %>% ungroup()
+write.csv(class_loso_pred,        file.path(output_dir, "class_loso_predictions.csv"), row.names = FALSE)
+write.csv(class_loso$overall,     file.path(output_dir, "class_loso_skill_overall.csv"), row.names = FALSE)
+write.csv(class_loso$per_class,   file.path(output_dir, "class_loso_skill_per_class.csv"), row.names = FALSE)
+write.csv(cbind(observed = rownames(class_loso$confusion), class_loso$confusion),
+          file.path(output_dir, "class_loso_confusion_matrix.csv"), row.names = FALSE)
+write.csv(class_loso_by_ecotype,  file.path(output_dir, "class_loso_skill_by_ecotype.csv"), row.names = FALSE)
+print(class_loso$overall); print(class_loso$per_class); print(class_loso$confusion)
+
+# Full-chain skill (unseen-site Stage 1 x Stage 2), monthly and site-annual
+chain_skill <- bind_rows(
+  loso_predictions %>% summarise(scale = "monthly", n = n(),
+    r = cor(monthly_flux_gC_m2_month, chain_predicted_flux_gC_m2_month, use = "complete.obs"),
+    rmse = sqrt(mean((chain_predicted_flux_gC_m2_month - monthly_flux_gC_m2_month)^2, na.rm = TRUE)),
+    bias = mean(chain_predicted_flux_gC_m2_month - monthly_flux_gC_m2_month, na.rm = TRUE)),
+  loso_predictions %>% group_by(SITE_ID) %>%
+    summarise(obs = mean(monthly_flux_gC_m2_month) * 12, pred = mean(chain_predicted_flux_gC_m2_month) * 12,
+              .groups = "drop") %>%
+    summarise(scale = "site mean annual (g C m-2 yr-1)", n = n(), r = cor(obs, pred),
+              rmse = sqrt(mean((pred - obs)^2)), bias = mean(pred - obs),
+              sign_agreement = mean(sign(pred) == sign(obs))))
+write.csv(chain_skill, file.path(output_dir, "chain_loso_skill.csv"), row.names = FALSE)
+print(chain_skill)
 
 message(sprintf("LOSO complete: %d held-out site-months scored across %d sites.",
   nrow(loso_predictions), n_distinct(loso_predictions$SITE_ID)))
@@ -450,7 +458,7 @@ narrative_lines <- c(sprintf(
   length(sites), length(sites), n_arid_sites, arid_ai_threshold
 ))
 
-for (ml in c("Weak-sink", "Weak-source")) {
+for (ml in c("Weak-sink", "Fluctuating", "Weak-source")) {
   loso_row <- loso_skill_overall %>% filter(magnitude_model == ml)
   if (nrow(loso_row) == 0) next
   oob_row <- if (!is.null(oob_skill)) oob_skill %>% filter(magnitude_model == ml) else NULL
@@ -526,12 +534,13 @@ make_loso_plot <- function(model_label, tag) {
 
 fig_loso <- plot_grid(
   make_loso_plot("Weak-sink",   "A"),
-  make_loso_plot("Weak-source", "B"),
-  ncol = 2
+  make_loso_plot("Fluctuating", "B"),
+  make_loso_plot("Weak-source", "C"),
+  ncol = 3
 )
 
 ggsave(file.path(figure_dir, "Fig_LOSO_magnitude_models.png"),
-  fig_loso, width = 9, height = 4.5, units = "in", dpi = 300, bg = "white")
+  fig_loso, width = 14, height = 4.5, units = "in", dpi = 300, bg = "white")
 
 message("Leave-one-site-out generalization test complete. Outputs written to: ", output_dir)
 message(loso_narrative_text)

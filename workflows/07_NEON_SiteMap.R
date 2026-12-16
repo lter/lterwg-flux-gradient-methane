@@ -10,7 +10,7 @@ load( fs::path(localdir.ch4 ,paste0("SITE_DATA_FILTERED_Final_RSHP_ENSEMBLE_Tota
 # See what is in the attribute table for the datasets:
 
 # Location and IGBP are needed
-meta.val <- read.csv( fs::path('/Volumes/MaloneLab/Research/FluxGradient/',paste0("/metadata_validation.csv"))) %>% rename(Tower_Measurement_HT = Measurement_HT)
+meta.val <- read.csv( fs::path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"),paste0("/metadata_validation.csv"))) %>% rename(Tower_Measurement_HT = Measurement_HT)
 
 val.sites.shp <- meta.val %>% st_as_sf(coords = c("LONGITUDE", "LATITUDE"),
                                        crs = 4326) 
@@ -76,7 +76,7 @@ library(tidyverse)
 library(sf)
 library(rnaturalearth)
 
-metadata <- read.csv('/Volumes/MaloneLab/Research/FluxGradient/Ameriflux_NEON field-sites.csv') %>% 
+metadata <- read.csv(file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "Ameriflux_NEON field-sites.csv")) %>% 
   mutate(EcoType = case_when( Vegetation.Abbreviation..IGBP. == 'ENF' ~ 'Forest',
                               Vegetation.Abbreviation..IGBP. == 'DBF' ~ 'Forest', 
                               Vegetation.Abbreviation..IGBP. == 'MF' ~ 'Forest',

@@ -14,11 +14,11 @@ library(patchwork)
 
 localdir.ch4 <- Sys.getenv(
   "LOCALDIR_CH4",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/Methane"
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE")
 )
 localdir <- Sys.getenv(
   "LOCALDIR_FLUXGRADIENT",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient"
+  unset = Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient")
 )
 
 if (!dir.exists(localdir.ch4)) {

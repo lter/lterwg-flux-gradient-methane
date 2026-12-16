@@ -55,7 +55,7 @@ library(cowplot)
 # When sourced from 13_Global_SpatialUpscalingRF.R, output_dir and
 # figure_dir are already defined — use them directly.
 if (!exists("output_dir")) {
-  rf_dir     <- "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly_RF"
+  rf_dir     <- file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly_RF")
   output_dir <- file.path(rf_dir, "OUTPUT")
 }
 if (!exists("figure_dir")) {
@@ -134,6 +134,7 @@ gC_m2_yr_to_tg_ch4 <- function(flux_gC_m2_yr, area_mha) {
 approach_colors <- c(
   "Continuous"     = "#009688",  # material teal
   "Dichotomous"    = "#9C27B0",  # material purple (distinct from pale shrubland lavender)
+  "Categorical"    = "#9C27B0",
   "All-Sink"       = "#E91E63"   # material pink (distinct from dark source red)
 )
 
@@ -148,6 +149,13 @@ ecotype_colors <- c(
 
 sink_col   <- "#2166AC"
 source_col <- "#B2182B"
+fluct_col  <- "#4D4D4D"
+class3_cols <- c("Weak-sink" = sink_col, "Fluctuating" = fluct_col, "Weak-source" = source_col)
+class3_levels <- names(class3_cols)
+# Most probable class from the three Stage 1 probabilities
+# Balanced rule: divide by the Stage 1 training class frequencies (13 writes class_prior.csv)
+prior3 <- read.csv(file.path(output_dir, "class_prior.csv"))$prior
+argmax3 <- function(ps, pf, pq) class3_levels[max.col(sweep(cbind(ps, pf, pq), 2, prior3, "/"), ties.method = "first")]
 gmb_col    <- "#2166AC"
 
 fig_theme <- theme_bw(base_size = 12) +
@@ -206,30 +214,30 @@ annual_cell_A_2025 <- cp %>%
   group_by(cell, x, y) %>%
   summarise(
     mean_source_prob_A    = mean(source_prob_A, na.rm = TRUE),
-    annual_exchange_class = if_else(mean(source_prob_A, na.rm = TRUE) >= 0.5,
-                                    "Weak-source", "Weak-sink"),
+    mean_sink_prob        = mean(sink_prob, na.rm = TRUE),
+    mean_fluct_prob       = mean(fluct_prob, na.rm = TRUE),
     .groups = "drop"
-  )
+  ) %>%
+  mutate(annual_exchange_class = argmax3(mean_sink_prob, mean_fluct_prob, mean_source_prob_A))
 
 # Annual source/sink area time series (Model A classified at P≥0.5)
 annual_source_area <- cp %>%
   group_by(Year, cell) %>%
   summarise(
     area_mha          = first(area_mha),
-    frac_source_months = mean(source_prob_A >= 0.5, na.rm = TRUE),
+    frac_source_months = mean(argmax3(sink_prob, fluct_prob, source_prob_A) == "Weak-source"),
+    frac_fluct_months  = mean(argmax3(sink_prob, fluct_prob, source_prob_A) == "Fluctuating"),
+    frac_sink_months   = mean(argmax3(sink_prob, fluct_prob, source_prob_A) == "Weak-sink"),
     .groups = "drop"
-  ) %>%
-  mutate(
-    source_area = area_mha * frac_source_months,
-    sink_area   = area_mha * (1 - frac_source_months)
   ) %>%
   group_by(Year) %>%
   summarise(
-    `Weak-source` = sum(source_area, na.rm = TRUE),
-    `Weak-sink`   = sum(sink_area,   na.rm = TRUE),
+    `Weak-source` = sum(area_mha * frac_source_months, na.rm = TRUE),
+    `Fluctuating` = sum(area_mha * frac_fluct_months,  na.rm = TRUE),
+    `Weak-sink`   = sum(area_mha * frac_sink_months,   na.rm = TRUE),
     .groups = "drop"
   ) %>%
-  pivot_longer(c(`Weak-source`, `Weak-sink`), names_to = "class", values_to = "area_mha")
+  pivot_longer(c(`Weak-source`, `Fluctuating`, `Weak-sink`), names_to = "class", values_to = "area_mha")
 
 # Dichotomous annual exchange-class area, ALL years (generalizes
 # annual_cell_A_2025's 2025-only classification to every year: a cell's
@@ -247,9 +255,11 @@ annual_cell_A_dichotomous <- cp %>%
   summarise(
     area_mha            = first(area_mha),
     mean_source_prob_A   = mean(source_prob_A, na.rm = TRUE),
+    mean_sink_prob       = mean(sink_prob, na.rm = TRUE),
+    mean_fluct_prob      = mean(fluct_prob, na.rm = TRUE),
     .groups = "drop"
   ) %>%
-  mutate(annual_exchange_class = if_else(mean_source_prob_A >= 0.5, "Weak-source", "Weak-sink"))
+  mutate(annual_exchange_class = argmax3(mean_sink_prob, mean_fluct_prob, mean_source_prob_A))
 
 annual_dichotomous_area <- annual_cell_A_dichotomous %>%
   group_by(Year, annual_exchange_class) %>%
@@ -270,7 +280,7 @@ write.csv(annual_dichotomous_area, file.path(output_dir, "annual_dichotomous_exc
 write.csv(annual_dichotomous_area_summary, file.path(output_dir, "annual_dichotomous_exchange_class_area_summary.csv"), row.names = FALSE)
 
 message(sprintf(
-  "Dichotomous exchange-class area (2000-2025): Weak-source mean = %.0f Mha (CV = %.2f%%), Weak-sink mean = %.0f Mha (CV = %.2f%%)",
+  "Annual exchange-class area (2000-2025): Weak-source mean = %.0f Mha (CV = %.2f%%), Weak-sink mean = %.0f Mha (CV = %.2f%%)",
   annual_dichotomous_area_summary$mean_area_mha[annual_dichotomous_area_summary$annual_exchange_class == "Weak-source"],
   annual_dichotomous_area_summary$cv_pct[annual_dichotomous_area_summary$annual_exchange_class == "Weak-source"],
   annual_dichotomous_area_summary$mean_area_mha[annual_dichotomous_area_summary$annual_exchange_class == "Weak-sink"],
@@ -410,18 +420,16 @@ p1b <- annual_cell_A_2025 %>%
 class_raster <- template
 names(class_raster) <- "class"
 values(class_raster) <- NA_real_
-class_raster[annual_cell_A_2025$cell] <- if_else(
-  annual_cell_A_2025$annual_exchange_class == "Weak-source", 2, 1)
+class_raster[annual_cell_A_2025$cell] <- match(annual_cell_A_2025$annual_exchange_class, class3_levels)
 class_map_df <- as.data.frame(class_raster, xy = TRUE, na.rm = TRUE) %>%
   mutate(annual_exchange_class = factor(class,
-    levels = c(1, 2), labels = c("Weak-sink", "Weak-source")))
+    levels = 1:3, labels = class3_levels))
 
 p1c_base <- class_map_df %>%
   ggplot(aes(x = x, y = y, fill = annual_exchange_class)) +
   geom_tile(width = res(template)[1], height = res(template)[2]) +
   coord_equal(expand = FALSE) +
-  scale_fill_manual(values   = c("Weak-sink" = sink_col, "Weak-source" = source_col),
-                    na.value = "transparent") +
+  scale_fill_manual(values   = class3_cols, na.value = "transparent") +
   labs(title = "D.",
        x = "Longitude", y = "Latitude", fill = NULL) +
   map_theme +
@@ -440,7 +448,7 @@ p1d <- annual_source_area %>%
   ggplot(aes(x = Year, y = area_mha / 100, color = class)) +
   geom_line(linewidth = 0.9) + geom_point(size = 1.6) +
   scale_x_continuous(breaks = seq(2000, 2025, by = 5)) +
-  scale_color_manual(values = c("Weak-sink" = sink_col, "Weak-source" = source_col)) +
+  scale_color_manual(values = class3_cols) +
   labs(title = "E.",
        x = "Year", y = "Area (100 Mha)", color = NULL) +
   fig_theme
@@ -532,7 +540,7 @@ p2c <- flux_seasonal %>%
   scale_linetype_manual(
     values = c("Continuous" = "solid", "Balanced" = "dashed", "Constrained" = "dotted"),
     labels = c("Continuous"  = "Continuous",
-               "Balanced"    = "Dichotomous",
+               "Balanced"    = "Categorical",
                "Constrained" = "All-Sink")
   ) +
   facet_wrap(~EcoType_plot, scales = "free_y", ncol = 2) +

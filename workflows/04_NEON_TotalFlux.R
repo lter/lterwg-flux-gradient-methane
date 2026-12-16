@@ -15,7 +15,12 @@ read_storage_ch4 <- function(site) {
   if (!length(f)) { message("  no storage file for ", site); return(NULL) }
   d <- rbindlist(lapply(seq_along(f), function(k)
     fread(f[k], select = c("gas", "time_halfhour_storage_end", "storage_flux_filled"), showProgress = FALSE)[gas == "CH4"][, period := k]))
-  d <- d[, .(time.rounded = as.POSIXct(as.character(time_halfhour_storage_end), format = "%Y-%m-%d %H:%M:%S", tz = "UTC"),
+  # fread usually returns POSIXct (UTC) already. Do not go through as.character(): since R 4.3 it drops
+  # "00:00:00" at midnight, and a fixed-format parse then loses every UTC-midnight half-hour.
+  tt <- d$time_halfhour_storage_end
+  if (!inherits(tt, "POSIXct"))
+    tt <- as.POSIXct(as.character(tt), tz = "UTC", tryFormats = c("%Y-%m-%d %H:%M:%OS", "%Y-%m-%dT%H:%M:%OS", "%Y-%m-%d"))
+  d <- d[, .(time.rounded = lubridate::with_tz(tt, "UTC"),
              storage_flux_filled = as.numeric(storage_flux_filled), period)]
   setorder(d, time.rounded, -period)
   d <- unique(d[!is.na(time.rounded)], by = "time.rounded")[, period := NULL]

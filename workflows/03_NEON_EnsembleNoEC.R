@@ -283,7 +283,7 @@ if (is.null(sites.run)) {
                            c("SITE_DATA_FILTERED_CH4.Rdata", paste0("SITES_", c("MBR", "AE", "WP"), "_9min_FILTER_CH4.Rdata"))))
   for (f in old.files) if (file.exists(f) && !file.exists(file.path(arch, basename(f)))) file.copy(f, file.path(arch, basename(f)))
   out.ens <- file.path(localdir.ch4, "SITE_DATA_FILTERED_Final_RSHP_ENSEMBLE.Rdata")
-  fdir <- file.path(localdir.ch4, "NEON_GradientFlux_Data_Filter")
+  fdir <- file.path(localdir.ch4, "NEON_GradientFlux_Data_Filter"); dir.create(fdir, recursive = TRUE, showWarnings = FALSE)
 } else {
   out.ens <- file.path(localdir.ch4, "SITE_DATA_FILTERED_Final_RSHP_ENSEMBLE_TEST.Rdata")
   fdir <- file.path(localdir.ch4, "NEON_GradientFlux_Data_Filter_TEST"); dir.create(fdir, showWarnings = FALSE)

@@ -13,7 +13,7 @@ library(jsonlite)
 
 spatial_dir <- Sys.getenv(
   "MONTHLY_UPSCALING_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly"
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly")
 )
 
 era5_dir <- file.path(spatial_dir, "DATA", "era5_land_monthly")

@@ -5,7 +5,7 @@
 #   (1) FG flux (flux-gradient method, from flow.30min.analysis.VAL.R)
 #   (2) EC flux (eddy covariance reference, parallel pipeline)
 # Both gap-fill products are then used to compute annual budgets and a direct
-# FG vs. EC comparison at the 30-min and annual scale.
+# FG vs. EC comparison at the 30-min, monthly and annual scale.
 #
 # Requires:
 #   OUTPUT/VAL_30min_ch4_model_data.csv      (from flow.30min.analysis.VAL.R)
@@ -19,6 +19,8 @@
 #   VAL_ERA5_mean_annual_budget.csv
 #   VAL_ERA5_FG_vs_EC_30min_stats.csv
 #   VAL_ERA5_FG_vs_EC_annual.csv
+#   VAL_ERA5_FG_vs_EC_monthly.csv             — monthly FG/EC sums + observed coverage
+#   VAL_ERA5_FG_vs_EC_scale_stats.csv         — agreement at 30-min, monthly, annual
 #   VAL_ERA5_rf_oob_fit_metrics.csv
 #   VAL_ERA5_rf_sign_sensitivity.csv
 #   VAL_ERA5_halfhour_gapfill_model_summary.txt
@@ -637,6 +639,86 @@ fg_ec_annual <- mean_annual %>%
 
 write.csv(fg_ec_annual, "OUTPUT/VAL_ERA5_FG_vs_EC_annual.csv", row.names = FALSE)
 
+# ── FG vs EC at 30-min, monthly and annual scales ────────────────────────────
+# Both FG and EC are gap-filled independently above (site RF on ERA5 drivers),
+# so monthly/annual sums can be compared over the full record. Because a sum
+# from a sparsely observed period is mostly model prediction, each period
+# carries its observed coverage, and agreement is reported for all periods
+# and for periods where BOTH FG and EC have at least min_cov_* observed
+# half-hours. 30-min stats use paired observed half-hours only (no gap-fill).
+min_cov_monthly <- 0.10   # fraction of half-hours observed (FG and EC) per month
+min_cov_annual  <- 0.25   # fraction of half-hours observed (FG and EC) per year
+
+monthly_by_month <- era5_gapfilled_30min %>%
+  group_by(SITE_ID, Year, month) %>%
+  summarise(
+    n_30min          = n(),
+    n_FG_obs         = sum(FG_obs_flag, na.rm = TRUE),
+    n_EC_obs         = sum(EC_obs_flag, na.rm = TRUE),
+    n_both_obs       = sum(FG_obs_flag & EC_obs_flag, na.rm = TRUE),
+    FG_coverage      = n_FG_obs / n_30min,
+    EC_coverage      = n_EC_obs / n_30min,
+    FG_gC_m2_month   = sum(FG_gapfilled, na.rm = TRUE) / 1000,
+    EC_gC_m2_month   = sum(EC_gapfilled, na.rm = TRUE) / 1000,
+    .groups = "drop"
+  ) %>%
+  mutate(
+    FG_minus_EC      = FG_gC_m2_month - EC_gC_m2_month,
+    sign_agree       = sign(FG_gC_m2_month) == sign(EC_gC_m2_month),
+    meets_min_cov    = FG_coverage >= min_cov_monthly & EC_coverage >= min_cov_monthly
+  )
+
+write.csv(monthly_by_month, "OUTPUT/VAL_ERA5_FG_vs_EC_monthly.csv", row.names = FALSE)
+
+agree_stats <- function(df, fg, ec) {
+  fg <- df[[fg]]; ec <- df[[ec]]
+  ok <- is.finite(fg) & is.finite(ec); fg <- fg[ok]; ec <- ec[ok]
+  n <- length(fg)
+  tibble::tibble(
+    n          = n,
+    r_pearson  = if (n >= 3) suppressWarnings(cor(fg, ec)) else NA_real_,
+    ols_slope  = if (n >= 3) unname(coef(lm(fg ~ ec))[2]) else NA_real_,
+    mean_bias  = if (n > 0) mean(fg - ec) else NA_real_,
+    rmse       = if (n > 0) sqrt(mean((fg - ec)^2)) else NA_real_,
+    FG_sum     = sum(fg),
+    EC_sum     = sum(ec),
+    FG_EC_ratio = if (n > 0) sum(fg) / sum(ec) else NA_real_,
+    sign_agreement = if (n > 0) mean(sign(fg) == sign(ec)) else NA_real_
+  )
+}
+
+by_site_and_all <- function(df, fg, ec) {
+  bind_rows(
+    df %>% group_by(SITE_ID) %>% group_modify(~ agree_stats(.x, fg, ec)) %>% ungroup(),
+    agree_stats(df, fg, ec) %>% mutate(SITE_ID = "ALL")
+  )
+}
+
+paired_30min <- era5_gapfilled_30min %>%
+  filter(FG_obs_flag, EC_obs_flag, is.finite(CH4_FG_obs), is.finite(CH4_EC_obs))
+
+fg_ec_scale_stats <- bind_rows(
+  by_site_and_all(paired_30min, "CH4_FG_obs", "CH4_EC_obs") %>%
+    mutate(scale = "30min", subset = "paired observed half-hours", units = "mg C m-2 30min-1"),
+  by_site_and_all(monthly_by_month, "FG_gC_m2_month", "EC_gC_m2_month") %>%
+    mutate(scale = "monthly", subset = "all months (gap-filled)", units = "g C m-2 month-1"),
+  by_site_and_all(filter(monthly_by_month, meets_min_cov), "FG_gC_m2_month", "EC_gC_m2_month") %>%
+    mutate(scale = "monthly",
+           subset = paste0("months with FG & EC coverage >= ", min_cov_monthly),
+           units = "g C m-2 month-1"),
+  by_site_and_all(annual_by_year, "FG_annual_gC_m2_yr", "EC_annual_gC_m2_yr") %>%
+    mutate(scale = "annual", subset = "all years (gap-filled)", units = "g C m-2 yr-1"),
+  by_site_and_all(filter(annual_by_year, FG_coverage >= min_cov_annual,
+                         EC_coverage >= min_cov_annual),
+                  "FG_annual_gC_m2_yr", "EC_annual_gC_m2_yr") %>%
+    mutate(scale = "annual",
+           subset = paste0("years with FG & EC coverage >= ", min_cov_annual),
+           units = "g C m-2 yr-1")
+) %>%
+  dplyr::select(scale, subset, SITE_ID, everything())
+
+write.csv(fg_ec_scale_stats, "OUTPUT/VAL_ERA5_FG_vs_EC_scale_stats.csv", row.names = FALSE)
+
 # ── Summary report ────────────────────────────────────────────────────────────
 capture.output(
   {
@@ -651,6 +733,9 @@ capture.output(
 
     cat("\n## 30-min FG vs EC agreement (observed half-hours only)\n")
     print(fg_ec_30min_stats)
+
+    cat("\n## FG vs EC agreement by time scale (30-min observed; monthly/annual gap-filled)\n")
+    print(as.data.frame(fg_ec_scale_stats), digits = 3)
 
     cat("\n## Sign stability (bootstrap)\n")
     print(sign_sensitivity %>%

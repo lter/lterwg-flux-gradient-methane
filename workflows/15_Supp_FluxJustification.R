@@ -33,7 +33,7 @@ library(ggrepel)
 
 # -- Paths --------------------------------------------------------------------
 
-localdir.ch4 <- "/Volumes/MaloneLab/Research/FluxGradient/METHANE"
+localdir.ch4 <- Sys.getenv("LOCALDIR_CH4", file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE"))
 setwd(localdir.ch4)
 
 dir.create("FIGURES", showWarnings = FALSE)

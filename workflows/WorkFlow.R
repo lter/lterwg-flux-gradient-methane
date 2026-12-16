@@ -13,8 +13,10 @@ DirRepo.ch4 <- "/Users/sm3466/Library/CloudStorage/Dropbox-YSE/Sparkle Malone/Re
 DirRepo.eval <- "/Users/sm3466/Dropbox-YSE/Sparkle Malone/Research/FluxGradient/lterwg-flux-gradient-eval"
 
 setwd(DirRepo.ch4)
-localdir     <- '/Volumes/MaloneLab/Research/FluxGradient'
-localdir.ch4 <- '/Volumes/MaloneLab/Research/FluxGradient/METHANE'
+localdir     <- Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient")
+localdir.ch4 <- Sys.getenv("LOCALDIR_CH4", file.path(localdir, "METHANE"))
+# One validation directory for all downstream consumers (12d and 17).
+Sys.setenv(LOCALDIR_VAL = Sys.getenv("LOCALDIR_VAL", file.path(localdir, "Validation_Sites")))
 DnldFromGoogleDrive <- FALSE # TRUE = grab files from Google Drive; FALSE = use local copies
 
 email <- 'sparklelmalone@gmail.com'
@@ -94,6 +96,16 @@ source(fs::path(DirRepo.ch4, 'workflows/05_NEON_FluxAnalysis.R'))
 message('Step 06: ERA5 half-hourly gap-fill...')
 source(fs::path(DirRepo.ch4, 'workflows/06_NEON_ERA5Gapfill.R'))
 
+# 06c Site-specific subsampling uncertainty -> monthly and site exchange classes
+message('Step 06c: subsampling uncertainty and exchange classes...')
+source(fs::path(DirRepo.ch4, 'workflows/06c_NEON_SubsampleUncertainty.R'))
+# 05 again so its tables use the 06c site classes
+source(fs::path(DirRepo.ch4, 'workflows/05_NEON_FluxAnalysis.R'))
+
+# 06b Site data-coverage flags (limited data / low coverage), used to mark sites in Figure 1 etc.
+message('Step 06b: data-coverage flags...')
+source(fs::path(DirRepo.ch4, 'workflows/06b_NEON_DataCoverageFlags.R'))
+
 # 07 Site map figure (methods)
 message('Step 07: Site map...')
 source(fs::path(DirRepo.ch4, 'workflows/07_NEON_SiteMap.R'))
@@ -134,6 +146,11 @@ source(fs::path(DirRepo.ch4, 'workflows/12b_Model_FIGURES_RF.R'))
 # out if a quick re-run of the pipeline is all that's needed.
 message('Step 12c: Leave-one-site-out generalization test...')
 source(fs::path(DirRepo.ch4, 'workflows/12c_GeneralizationTest.R'))
+
+# 12d Monthly class separability (validation EC vs GF classes, NEON class
+# shares, Stage 1 OOB/LOSO skill) — supplement for the three-class Stage 1.
+message('Step 12d: Monthly class separability supplement...')
+source(fs::path(DirRepo.ch4, 'workflows/12d_Supp_MonthlyClassSeparability.R'))
 
 # 13 Random Forest spatial upscaling (monthly, three flux-expression approaches)
 # — applies the models 12 just fit to the global grid; does not fit anything itself

@@ -29,7 +29,7 @@ library(cowplot)
 if (!exists("output_dir")) {
   spatial_dir <- Sys.getenv(
     "MONTHLY_UPSCALING_DIR",
-    unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly"
+    unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly")
   )
 
   # Which trial to use — set UPSCALING_TRIAL_SUBDIR to a specific sub-directory

@@ -9,16 +9,15 @@
 #
 # Three flux expression approaches, sharing the same Stage 1/Stage 2 models:
 #
+#   Stage 1 is a three-class model (Weak-sink / Fluctuating / Weak-source;
+#   functions/stage1_three_class.R).
+#
 #   Approach 1 — Continuous:
-#     flux = P(source) × source_mag + (1 − P(source)) × sink_mag
+#     flux = P(source) x source_mag + P(fluct) x fluct_mag + P(sink) x sink_mag
 #     No hard threshold; probability-weighted blend.
 #
-#   Approach 2 — Dichotomous:
-#     Hard threshold at the bundle's binary_threshold (currently 0.5); assigns
-#     cell entirely to source or sink flux. A separate nested monthly audit
-#     supports ~0.85 for forest only. Uniform 0.85 is a transfer sensitivity,
-#     not yet a production change, and must be re-evaluated after NEON flux
-#     gapfills are recalculated.
+#   Approach 2 — Categorical (column name "balanced" kept for compatibility):
+#     each cell-month takes the flux of its most probable class.
 #
 #   Approach 3 — All-Sink (theoretical maximum sink):
 #     Every upland cell is assigned the sink magnitude regardless of
@@ -48,13 +47,15 @@ library(terra)
 library(ranger)
 source(file.path(if (exists("DirRepo.ch4")) DirRepo.ch4 else ".",
                  "functions/dry_sink_analogs.R"))
+source(file.path(if (exists("DirRepo.ch4")) DirRepo.ch4 else ".",
+                 "functions/stage1_three_class.R"))
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 
 spatial_dir <- Sys.getenv("MONTHLY_UPSCALING_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly"))
 rf_dir <- Sys.getenv("MONTHLY_RF_DIR",
-  unset = "/Volumes/MaloneLab/Research/FluxGradient/METHANE/Upscaling_Monthly_RF")
+  unset = file.path(Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient"), "METHANE/Upscaling_Monthly_RF"))
 
 if (!dir.exists(spatial_dir)) stop("GLM directory not found (needed for comparison): ", spatial_dir)
 
@@ -112,8 +113,15 @@ if (length(modis_files_check) == 0)
 message("Loading fitted models from ", model_bundle_file, " ...")
 model_bundle <- readRDS(model_bundle_file)
 
-rf_model_A              <- model_bundle$rf_model_A
-iso_cal_A                <- model_bundle$iso_cal_A
+rf_model_class3         <- model_bundle$rf_model_class3
+cal_class3               <- model_bundle$cal_class3
+fluct_mag_model          <- model_bundle$fluct_mag_model
+band_month               <- model_bundle$band_month
+prior_class3             <- model_bundle$class_prior
+write.csv(data.frame(class = exchange_levels, prior = prior_class3),
+          file.path(output_dir, "class_prior.csv"), row.names = FALSE)
+if (is.null(rf_model_class3) || is.null(fluct_mag_model))
+  stop("Model bundle is from the binary Stage 1; re-run 12_SourceProp_MagnitudeModels.R.")
 sink_mag_model            <- model_bundle$sink_mag_model
 dry_sink_analog_model     <- model_bundle$dry_sink_analog_model
 if (is.null(dry_sink_analog_model)) stop("Refit step 12 to create the dry weak-sink analog model.")
@@ -359,13 +367,14 @@ for (year in years_to_process) {
     # Arid direction is deliberately forced to sink for the extreme scenario.
     # Magnitudes are empirical dry weak-sink analogs below; non-Arid cells
     # retain the fitted sink/source RF magnitude models.
-    dat$source_prob_A_raw <- predict_rf_prob(rf_model_A, dat)
-    dat$source_prob_A     <- if_else(dat$is_arid == 1, 0,
-                                     calibrate_isotonic(iso_cal_A, dat$source_prob_A_raw))
+    p3 <- force_arid_class3(predict_class3(rf_model_class3, cal_class3, dat), dat$is_arid)
+    dat$sink_prob     <- p3[, "Weak-sink"]
+    dat$fluct_prob    <- p3[, "Fluctuating"]
+    dat$source_prob_A <- p3[, "Weak-source"]
 
     # Stage 2 uses Model A probability as predictor
-    dat <- dat %>% mutate(source_probability = source_prob_A)
-    dat$predicted_sink_flux   <- pmin(predict_rf_magnitude(sink_mag_model,   dat), 0)
+    dat <- dat %>% mutate(source_probability = source_prob_A, sink_probability = sink_prob)
+    dat$predicted_sink_flux   <- pmin(predict_magnitude_class3(sink_mag_model, dat), 0)
     dat$dry_sink_method <- "not_forced_arid"
     dat$dry_sink_climate_supported <- NA
     dat$dry_sink_season_matched <- NA
@@ -377,13 +386,15 @@ for (year in years_to_process) {
       dat$dry_sink_climate_supported[arid_rows] <- analog$climate_supported
       dat$dry_sink_season_matched[arid_rows] <- analog$season_matched
     }
-    dat$predicted_source_flux <- pmax(predict_rf_magnitude(source_mag_model, dat), 0)
+    dat$predicted_source_flux <- pmax(predict_magnitude_class3(source_mag_model, dat), 0)
+    dat$predicted_fluct_flux  <- predict_magnitude_class3(fluct_mag_model, dat, band_month)
+    dat$predicted_fluct_flux[arid_rows] <- 0
 
     monthly_cell_predictions[[idx]] <- dat %>%
       select(Year, cell, x, y, month, EcoType, is_arid, area_mha,
              inundation_fraction, upland_area_fraction,
-             source_prob_A,
-             predicted_sink_flux, predicted_source_flux,
+             sink_prob, fluct_prob, source_prob_A,
+             predicted_sink_flux, predicted_fluct_flux, predicted_source_flux,
              dry_sink_method, dry_sink_climate_supported, dry_sink_season_matched)
     idx <- idx + 1L
   }
@@ -402,12 +413,15 @@ write.csv(dry_sink_support, file.path(output_dir, "forced_arid_dry_sink_support.
 cell_preds <- cell_preds %>%
   mutate(
     flux_continuous  = source_prob_A * predicted_source_flux +
-                       (1 - source_prob_A) * predicted_sink_flux,
+                       fluct_prob    * predicted_fluct_flux +
+                       sink_prob     * predicted_sink_flux,
     tg_continuous    = gC_m2_yr_to_tg_ch4(flux_continuous, area_mha),
 
-    # Approach 2: Dichotomous — same Model A probabilities, hard threshold at 0.5
-    flux_balanced    = if_else(source_prob_A >= binary_threshold,
-                               predicted_source_flux, predicted_sink_flux),
+    # Approach 2: Categorical — flux of the most probable class
+    predicted_class  = as.character(argmax_class(cbind(sink_prob, fluct_prob, source_prob_A), prior_class3)),
+    flux_balanced    = case_when(predicted_class == "Weak-source" ~ predicted_source_flux,
+                                 predicted_class == "Fluctuating" ~ predicted_fluct_flux,
+                                 TRUE                             ~ predicted_sink_flux),
     tg_balanced      = gC_m2_yr_to_tg_ch4(flux_balanced, area_mha)
   )
 
@@ -432,7 +446,8 @@ message("Running GMB threshold sensitivity sweep (diagnostic)...")
 gmb_sensitivity <- map_dfr(gmb_threshold_grid, function(p) {
   cell_preds %>%
     mutate(tg = gC_m2_yr_to_tg_ch4(
-      if_else(source_prob_A >= p, predicted_source_flux, predicted_sink_flux),
+      if_else(source_prob_A >= p, predicted_source_flux,
+              if_else(fluct_prob >= sink_prob, predicted_fluct_flux, predicted_sink_flux)),
       area_mha)) %>%
     group_by(Year) %>%
     summarise(annual_tg = sum(tg, na.rm = TRUE), .groups = "drop") %>%
@@ -463,7 +478,7 @@ annual_budget_long <- annual_budget %>%
                names_to = "approach", values_to = "annual_tg_ch4_yr") %>%
   mutate(approach = recode(approach,
     continuous_tg_ch4_yr  = "Continuous",
-    balanced_tg_ch4_yr    = "Dichotomous",
+    balanced_tg_ch4_yr    = "Categorical",
     constrained_tg_ch4_yr = "All-Sink"
   ))
 
@@ -503,8 +518,8 @@ terra::writeRaster(template, file.path(output_dir, "era5_template.tif"), overwri
 capture.output({
   cat("RF spatial upscaling — three-approach comparison\n\n")
   cat("Models loaded from: ", model_bundle_file, "\n\n", sep = "")
-  cat("Approach 1 — Continuous: P(source)-weighted flux blend (no hard threshold)\n")
-  cat(sprintf("Approach 2 — Dichotomous: hard threshold at P(source) >= %.2f\n", binary_threshold))
+  cat("Approach 1 — Continuous: three-class probability-weighted flux blend\n")
+  cat("Approach 2 — Categorical: flux of the most probable class\n")
   cat(sprintf("Approach 3 — All-Sink: all cells assigned sink flux (theoretical maximum sink)\n"))
   cat(sprintf("  GMB sensitivity floor: %.1f Tg/yr at P* = %.2f; GMB target (%.0f) never reached\n\n",
     budget_floor, P_star_nearest, gmb_soil_sink_tg_ch4_yr))
@@ -526,6 +541,8 @@ fig_theme <- theme_bw(base_size = 12) +
 approach_colors <- c(
   "Continuous"     = "#009688",  # material teal
   "Dichotomous"    = "#9C27B0",  # material purple
+  "Categorical"    = "#9C27B0",
+  "All-Sink"       = "#E07B39",
   "GMB-Dichotomous" = "#E91E63"   # material pink
 )
 gmb_line_color <- "#2166AC"
