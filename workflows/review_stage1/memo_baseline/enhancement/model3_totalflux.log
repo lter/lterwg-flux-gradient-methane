@@ -1,0 +1,20 @@
+                                    model  r_asinh    rho  MAE_all  MedAE_all  MAE_weak  rho_weak  AUC_weaksrc_vs_weaksink  monthly_rho
+0   Soil + wetland + plant + productivity    0.375  0.351    5.142      3.036     1.595     0.300                    0.617        0.293
+1                     Soil + productivity    0.206  0.169    5.280      2.839     1.580     0.298                    0.621        0.214
+2                          Soil sink only   -0.068 -0.066    6.531      3.127     2.381     0.389                    0.643        0.037
+3                          Soil + wetland    0.347  0.486    5.787      2.956     2.260     0.409                    0.631        0.391
+4                  Soil + wetland + plant    0.405  0.424    5.218      2.344     1.854     0.358                    0.653        0.309
+5       Soil + wetland + plant + Vertisol    0.425  0.444    5.522      2.501     1.904     0.373                    0.653        0.317
+6                          Soil + wetness    0.135  0.127    5.618      3.031     1.876     0.114                    0.581        0.242
+7                  Soil + plant transport    0.399  0.439    5.238      2.270     1.791     0.369                    0.653        0.294
+8                  Soil + wetness + plant    0.230  0.248    5.513      2.833     1.800     0.238                    0.629        0.243
+9       Soil + wetness + plant + Vertisol    0.221  0.254    5.807      3.066     1.804     0.203                    0.613        0.255
+10                           Ecotype mean    0.069 -0.275    6.380      3.749     4.197    -0.616                    0.290       -0.308
+11            Random forest (same inputs)    0.316  0.255    6.454      3.829     4.179     0.196                    0.645        0.139
+{'a_wetland': np.float64(25.503), 'b_sat': np.float64(12.533), 'sat0': np.float64(0.479), 'c_root': np.float64(1.029), 'c_wetplant': np.float64(10.421), 'd_vertisol': np.float64(1.0), 'q10': np.float64(1.0), 'e_productivity': np.float64(2.601)}
+                 obs     S     W     P     V  pred
+cls                                               
+strong sink    -2.76 -0.64  0.00  0.09  3.28  2.72
+strong source  15.68 -0.76  1.99  0.68  3.24  5.14
+weak sink      -0.52 -0.78  0.27  0.10  2.08  1.66
+weak source     2.24 -0.66  0.38  0.14  2.62  2.47

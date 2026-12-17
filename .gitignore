@@ -91,3 +91,7 @@ bouchet
 
 # Files to ignore:
 Cover Letter_Nature.docx
+# Credentials (never commit)
+*Earthdata*Token*
+.earthdata_token
+.secrets/

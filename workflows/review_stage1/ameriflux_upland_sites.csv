@@ -1,0 +1,35 @@
+SITE_ID,IGBP,name,lat,lon,res,desc,include,reason,flag,group,method
+BR-Npw,WSA,Northern Pantanal Wetland,-16.498,-56.412,HH,The site is located in the northern Pantanal in central South America. The site is subject to seasonal flooding with distinct wet seasons (N,False,Pantanal wetland,,,EC
+BR-Xpw,GRA,XomanoFlux,-16.373,-56.461,HH,"The site is located in the northern Pantanal, in central South America. The site is a grazing area used for cattle ranching and is subject t",False,seasonally flooded Pantanal pasture,,,EC
+CA-Cbo,DBF,"Ontario - Mixed Deciduous, Borden Forest Site",44.3184,-79.9341,HH,Mixed deciduous forest from natural regrowth.,True,,,,EC
+CA-HPC,ENF,Havikpak Creek,68.3203,-133.5188,HH,"Southern Arctic boreal woodland (Picea mariana) site with sparse needleleaf vegetation > 2m, continuous permafrost",True,,,tundra/permafrost,EC
+CA-Mtk,GRA,Mittimatalik (Pond Inlet) Tundra,72.6695,-77.9981,HH,"Mesic to dry tundra with dwarf shrubs, grasses, forbs, and moss vegitation. Thin organic soil layer of 10 cm with sandy soils.",True,,,tundra/permafrost,EC
+CA-RSB,BSV,Resolute Bay Polar Desert,74.7279,-94.8985,HH,Polar desert on a gentle slope. Sparse grases and forbs in lower lying areas between microtopography in ice wedge polygon formations.,True,,,tundra/permafrost,EC
+CA-SCC,ENF,Scotty Creek Landscape,61.3079,-121.2992,HH,The Scotty Creek flux tower is located in an organic-rich  boreal forest-wetland landscape about 50 km south of Fort Simpson in the Taiga Pl,False,forest-peatland landscape,,,EC
+CA-SMC,ENF,Smith Creek,63.1534,-123.2522,HH,"Boreal forest-peatland landscape with discontinuous permafrost, 19 km southeast of Wrigley, NT, Canada",False,forest-peatland landscape,,,EC
+CA-TVC,OSH,Trail Valley Creek,68.7462,-133.5017,HH,"Southern Arctic tundra site, erect-shrub tundra, tundra dominated by low shrubs <40 cm, continuous permafrost",True,,,tundra/permafrost,EC
+US-A03,BSV,ARM-AMF3-Oliktok,70.4953,-149.8823,HH,"This site is located at ARM AMF3 site near Point Oliktok, AK",True,,coastal tundra,tundra/permafrost,EC
+US-A10,BSV,ARM-NSA-Barrow,71.3242,-156.6149,HH,"This site is located at ARM North Slope of Alaska site near Barrow, AK",False,"wet polygonal tundra (Barrow), as NEON BARR",,,EC
+US-ABa,GRA,Archbold grazed seminative pasture,27.1301,-81.2011,HH,Grazing since the early 1900s. Prescribed fire every 2-3 years. There is no record of any soil amendments or fertilizer applied. Soils are s,True,,grazed pasture,,EC
+US-ABb,GRA,Archbold ungrazed seminative pasture,27.1346,-81.2031,HH,Semi-native pasture used for grazing since the early 1900's. Prescribed fire every 2-3 years. There is no record of any soil amendments of f,True,,seminative pasture,,EC
+US-ABc,GRA,Archbold grazed improved pasture,27.1633,-81.1873,HH,"This site is an improved pasture, regularly fertilized (nitrogen, ~26 kg/ha every 2 years) and limed (~229 kg/ha every 5 years, and historic",True,,fertilized improved pasture,,EC
+US-ABd,GRA,Archbold ungrazed improved pasture,27.1699,-81.2152,HH,"This site is an improved pasture, regularly fertilized (nitrogen, ~26 kg/ha every 2 years) and limed (~229 kg/ha every 5 years;  and histori",True,,fertilized improved pasture,,EC
+US-AMS,GRA,Argonne Testbed for Multiscale Observational Science (ATMOS),41.7018,-87.9963,HH,"This tower is located at Argonne National Laboratory approximately 2 km north of the Des
+Plaines river and 115 m NNW from the ATMOS meteorol",True,,,,EC
+US-BZS,ENF,Bonanza Creek Black Spruce,64.6963,-148.3235,HH,"Mature black spruce boreal forest with cold, permafrost soils on a peat plateau. In the Tanana lowlands in interior Alaska. Primary wind dir",True,,permafrost black spruce on peat plateau,,EC
+US-CAK,GRA,Council Alaska Tundra,64.8618,-163.7002,HH,"Subarctic tussock tundra, discontinuous permafrost",True,,same location as US-NGC (merged),tundra/permafrost,EC
+US-EML,OSH,"Eight Mile Lake Permafrost thaw gradient, Healy Alaska.",63.8784,-149.2536,HH,Tundra permafrost degrading,True,,,tundra/permafrost,EC
+US-Ho1,ENF,Howland Forest (main tower),45.204,-68.7402,HH,"Closed conifer forest, minimal disturbance. References: Fernandez et al. (1993),  Canadian Journal of Soil Science 73 317-328.  Hollinger et",True,,,,EC
+US-ICh,OSH,Imnavait Creek Watershed Heath Tundra,68.6068,-149.2958,HH,"The Imnavait Creek Watershed Heath Tundra (Ridge Station) is located near Imnavait Creek in Alaska, north of the Brooks Range in the Kuparuk",True,,,tundra/permafrost,EC
+US-ICt,OSH,Imnavait Creek Watershed Tussock Tundra,68.6063,-149.3041,HH,"The Imnavait Creek Watershed Tussock Tundra (Biocomplexity Station) is located near Imnavait Creek in Alaska, north of the Brooks Range in t",True,,,tundra/permafrost,EC
+US-JRn,GRA,WV Jacks Run,39.6789,-80.1646,HH,"CO2 and CH4 fluxes. Site located in a mowed grass meddow patch surrounded by forest, on a hilltop.",True,,,,EC
+US-NC2,ENF,NC_Loblolly Plantation,35.803,-76.6685,HH,The North Carolina Loblolly Pine site is located in a pine plantation amongst the mixed forests of the North Carolina lower coastal plain. D,True,,drained loblolly plantation,,EC
+US-NC5,ENF,NC Butner Farm,36.1565,-78.7878,HH,"The US-NC5 flux tower is located within an 80-year-old mixed pine-hardwood forest at the Umstead Research Farm in Butner, North Carolina. Th",True,,,,EC
+US-NGC,GRA,NGEE Arctic Council,64.8618,-163.7002,HH,"Subarctic tussock tundra, discontinuous permafrost",True,,,tundra/permafrost,EC
+US-ONA,GRA,Florida pine flatwoods,27.3836,-81.9509,HH,"Florida Pine flatwoods, continuously with native pastures. Soils are predominantly Spodosols, subject to periodic flooding.",True,,flatwoods; periodic flooding,,EC
+US-PAS,GRA,"Florida, Paspalum notatum pasture",27.3944,-81.951,HH,"Florida cultivated grass (Paspalum notatum) pasture rotationally stocked year-round. Soils are predominatly spodosols, subject to periodoc f",True,,pasture; periodic flooding,,EC
+US-PFa,MF,Park Falls/WLEF,45.9451,-90.2732,HR,The flux footprint encompasses a  highly heterogeneous landscape of upland forests and wetlands (forested and nonforested).  The forests are,True,,tall tower; wetlands in footprint,,EC
+US-Sne,GRA,Sherman Island Restored Wetland,38.0369,-121.7547,HH,A new restored wetland on the old Sherman Pasture site. The new tower is about 67m northwest (300deg) of the old tower site (US-Snd).  On Ja,False,restored wetland,,,EC
+US-Snf,GRA,Sherman Barn,38.0402,-121.7272,HH,"The Sherman Barn is pasture site on Sherman Island, that is managed by the California Department of Water Resources (DWR). A flux tower equi",False,pasture on drained peat island,,,EC
+US-TLR,MF,Timberlake Observatory for Wetland Restoration (TOWeR),35.9168,-76.1463,HH,"This tower is located in Timberlake Forest, a restored forested wetland located 4 km from Albermarle Sound on the North Carolina coast.  The",False,restored forested wetland,,,EC
+US-Uaf,ENF,"University of Alaska, Fairbanks",64.8663,-147.8555,HH,"This tower is located near Smith Lake, University of Alaska, Fairbanks. The open black spruce is dominated on discontinuous permafrost.",True,,also validation tower,,EC

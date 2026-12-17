@@ -1,0 +1,103 @@
+claim,computed,text,tol,ok
+weak-source sites,35.0,35.0,0.0,True
+weak-sink sites,9.0,9.0,0.0,True
+strong-source sites,20.0,20.0,0.0,True
+strong-sink sites,7.0,7.0,0.0,True
+chamber records net uptake (%),91.43546441495778,91.0,0.5,True
+chamber median,-0.5775,-0.58,0.005,True
+MeMo classes min,-1.236986301369863,-1.24,0.005,True
+MeMo classes max,-0.2157534246575342,-0.22,0.005,True
+median site flux,2.1779143247678165,2.2,0.05,True
+weak-sink sites in chamber IQR,7.0,7.0,0.0,True
+sites above MeMo,63.0,63.0,0.0,True
+share above (%),88.73239436619718,89.0,0.5,True
+median departure,2.7306540507952137,2.73,0.005,True
+median dep weak sink,0.3361376185727947,0.34,0.005,True
+median dep weak source,2.686492647882728,2.69,0.005,True
+median dep strong source,10.11089511332055,10.11,0.005,True
+median dep strong sink,-1.2370055261379789,-1.24,0.005,True
+forest share above (%),82.5,82.0,0.5,True
+grassland share above (%),100.0,100.0,0.5,True
+shrubland share above (%),91.66666666666666,92.0,0.5,True
+variables tested (Holm family),15.0,15.0,0.0,True
+wet cover rho,0.4504882892907463,0.45,0.005,True
+wet cover Holm p,0.0012116255176833,0.001,0.0005,True
+max |rho| saturation/WAD2M,0.113011401743796,0.11,0.005,True
+open water rho,0.2768318592602406,0.28,0.005,True
+water table rho,0.2652350294813593,0.27,0.005,True
+root reach rho,0.327133218547141,0.33,0.005,True
+weak sites n,44.0,44.0,0.0,True
+weak veg rho min,0.311768851303735,0.31,0.005,True
+weak veg rho max,0.3425087108013938,0.34,0.005,True
+veg index rho,0.391261451726568,0.39,0.005,True
+veg index p,0.008633541395476,0.009,0.0005,True
+veg index Holm p,0.1295031209321401,0.13,0.005,True
+wet+high veg median,5.9715627235482405,5.97,0.005,True
+wet+high veg n,12.0,12.0,0.0,True
+wet+high veg share above,1.0,1.0,0.0,True
+wet+mid veg median (smallest),0.6586832867238674,0.66,0.005,True
+smallest tercile median,0.6586832867238674,0.66,0.005,True
+all towers northern hemisphere,1.0,1.0,0.0,True
+dry+low veg median,0.9018680937365174,0.9,0.005,True
+observed site-months,2520.0,2520.0,0.0,True
+observed towers,68.0,68.0,0.0,True
+months above (%),81.78571428571428,82.0,0.5,True
+median site share,0.8300000000000001,0.83,0.005,True
+sites above every month,12.0,12.0,0.0,True
+sites above < half,11.0,11.0,0.0,True
+share strong sink,0.4,0.4,0.005,True
+share weak sink,0.5964912280701754,0.6,0.005,True
+share weak source,0.8333333333333334,0.83,0.005,True
+share strong source,0.9622641509433962,0.96,0.005,True
+EC monthly min (%),83.87096774193549,84.0,0.5,True
+EC monthly max (%),92.95774647887323,93.0,0.5,True
+GF monthly min (%),65.09433962264151,65.0,0.5,True
+GF monthly max (%),83.03571428571429,83.0,0.5,True
+ICC (%),44.12585668349179,44.0,0.5,True
+wet cover between,0.2787746704990371,0.28,0.005,True
+lo,0.0458621177882719,0.05,0.005,True
+hi,0.5116872232098023,0.51,0.005,True
+T anom,0.2312283011259587,0.23,0.005,True
+lo,0.1300971210623544,0.13,0.005,True
+hi,0.332359481189563,0.33,0.005,True
+sat anom,0.0897371459245425,0.09,0.005,True
+lo,0.0315429730987856,0.03,0.005,True
+hi,0.1479313187502995,0.15,0.005,True
+Fw anom,-0.0879118887318048,-0.09,0.005,True
+lo,-0.1462918565647643,-0.15,0.005,True
+hi,-0.0295319208988454,-0.03,0.005,True
+LAI anom,-0.2809578591034166,-0.28,0.005,True
+lo,-0.3775050514992126,-0.38,0.005,True
+hi,-0.1844106667076206,-0.18,0.005,True
+leaf-on diff,0.3586977880301897,0.36,0.005,True
+leaf-on sites,58.0,58.0,0.0,True
+leaf-on p,0.2534555457675761,0.25,0.005,True
+frozen diff,-0.5327936567742824,-0.53,0.005,True
+frozen sites,35.0,35.0,0.0,True
+frozen p,0.3259497779654339,0.33,0.005,True
+GF median dep,2.5222937472429905,2.52,0.005,True
+EC median dep,3.123992131910587,3.12,0.005,True
+GF vs EC p,0.27407096332429914,0.27,0.005,True
+offset -1 share (%),78.87323943661971,79.0,0.5,True
+offset -2 share (%),69.01408450704226,69.0,0.5,True
+offset to centre GF,-2.5222937472429905,-2.5,0.05,True
+wet rho min over offsets,0.3636231428214008,0.36,0.005,True
+wet rho max,0.5337426517619598,0.53,0.005,True
+veg rho min over offsets,0.1307692307692308,0.13,0.005,True
+veg rho max,0.391261451726568,0.39,0.005,True
+upland area,92.60084107685772,92.6,0.05,True
+soil sink,-36.77380225315372,-36.8,0.05,True
+Tg per unit,45.14078968930651,45.1,0.05,True
+uniform cancel,0.8146468527967542,0.8,0.05,True
+weak-sink uniform Tg,15.173517546658855,15.0,0.5,True
+no-wet median,0.9086109182354708,0.91,0.005,True
+no-wet n,26.0,26.0,0.0,True
+no-wet uniform Tg,41.01541436947506,41.0,0.5,True
+all-sites uniform Tg,123.26388022119964,123.0,0.5,True
+scenario everywhere,51.47080196875193,51.5,0.05,True
+scenario AOA,12.57864604569249,12.6,0.05,True
+scenario NEON AOA,-14.62458639306519,-14.6,0.05,True
+scenario hot spots,-25.08354088765464,-25.1,0.05,True
+strong sources with wet cover,17.0,17.0,0.0,True
+towers with wet cover (%),63.38028169014085,63.0,0.5,True
+all 4 blocks sampled (%),98.61111111111111,98.6,0.05,True

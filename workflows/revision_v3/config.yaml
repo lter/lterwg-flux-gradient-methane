@@ -1,0 +1,74 @@
+# Inputs for workflows/revision_v3 (run with: python run_all.py [--data-root PATH] [--out PATH]).
+# Paths are relative to data_root, the METHANE_v3b_bouchet folder on the MaloneLab server.
+# sha256 values are filled by `python run_all.py --pin` and checked on every run.
+
+data_root: /Volumes/MaloneLab/Research/FluxGradient/METHANE_v3b_bouchet
+out: revision_v3_repro/outputs
+inputs:
+  MONTHLY_PKL_ORIG:
+    path: revision_v3_repro/inputs/monthly_snapshot_20261120.pkl
+    note: total-flux site-month table (enh_memo/monthly.pkl in review_stage1/ec_storage/products/total_flux_products.tar.gz), re-saved under pandas 2
+    sha256: b480da77ee4d8c1412e0bebfbb16acdece0849fe69c6f35627349e1b2d82a8a4
+  SITES_MEMO_ORIG:
+    path: revision_v3_repro/inputs/sites_memo_snapshot_20261120.csv
+    note: memo/sites_memo.csv from the same snapshot
+    sha256: 5cb88b5a39c5f5b55344e3c3e9dda1cd6397fc5d03567e4bbbc8ac9965901169
+  GLOBAL_POINTS_ORIG:
+    path: revision_v3_repro/inputs/global_points_terms_wad2m_adj_snapshot_20261120.csv
+    note: 4,537 global upland points with W, V terms (snapshot glob_memo/)
+    sha256: b4a1187ec28a8862fca64d0a6962b68bf09de2a9ef95cd39be5a71ad3e9a25b6
+  GLOBAL_AOA_ORIG:
+    path: revision_v3_repro/inputs/global_points_aoa_snapshot_20261120.csv
+    note: area of applicability per point (snapshot rem/)
+    sha256: c875df5ee031c8866c152eda227398a84a6982a54d6ce46ae13d00fe1b3f9fe5
+  EC_DIR:
+    path: revision_v3_repro/inputs/ec
+    note: observed EC total flux per tower (snapshot ec/)
+    dir: true
+    sha256: 6dc781943b9d4a1b92b64cb8a1c1978276e60943d3341cfb4727d0bd32827ed3
+  LAI_MONTHLY:
+    path: revision_v3_repro/inputs/glob_lai_monthly_rebuilt.csv
+    note: monthly MODIS LAI at the global points, made by 19_global_monthly_lai.py (needs network; not rerun)
+    sha256: 251359b297c40e1ddf87111714ea8338e14809960b12050865c212b48d1b19c6
+  MEMO_VALUES:
+    path: METHANE/OUTPUT/process_model_upland_CH4_uptake_values.csv
+    note: MeMo v1.0 class uptake values (Murguia-Flores et al. 2018, Table 9)
+    sha256: 89919fa25509f6714d48ea07146ea87e3b37ab9f9e75aff39dad9a60a5312af3
+  EC_DAILY:
+    path: revision_v3_repro/inputs/ec/ec_daily_observed.csv.gz
+    note: observed EC daily table from the snapshot ec/ folder (the server copy in review_stage1/ec_uplands differs)
+    sha256: 439960b6d9e095cb5134aac87ab7d296b3752a84539a8bd48a8d591ec811cd6e
+  MATRIX_SITE:
+    path: review_stage1/soilsink_matrix/matrix_site_data_total.csv
+    sha256: dad9381737663c22716e72c4ca89cb1576333e69d36e2a52dc15da252d9a65e4
+  GF_30MIN:
+    path: review_stage1/diel_seasonal/storage_check/gf_components.csv.gz
+    sha256: 4a3ef21db12176ecfb2cc6e2f11ccf428dc5614f0f36891285e5e137df3516a7
+  MODIS_SITE:
+    path: review_stage1/upscaling_path/site_modis_annual.csv
+    sha256: 0a0568c58654acd57b2bc55114ccc9933f0cb2f00ba2ffb55348dd945504a283
+  NEON_SWC:
+    path: review_stage1/month_sign_neon_swc.csv
+    sha256: 48de44302fdfb7238f549b82d6ec1ad990f45597656ea82d9197b3b121e690c5
+  AMF_DIR:
+    path: review_stage1/ameriflux
+    dir: true
+    sha256: 34128b622062b3a0f60bc9a1b1f69759f9b3b27414629ffd30d44bdd791e08e7
+  NEON_ERA5:
+    path: METHANE/OUTPUT/NEON_ERA5_gapfilled_30min.csv.gz
+    sha256: ca520a66a8452ec5033461a7a3b8082373d0498b81a36d325acf50c82e285b25
+  ECOSTRESS_SITE:
+    path: review_stage1/ecostress/site_ecostress.csv
+    sha256: 897c3afe7095f21fb71741aa195923bd45f1129f25cd1679f1b32ab0f72cedfc
+  MEGAPIT:
+    path: review_stage1/megapit_site_metrics.csv
+    sha256: e7258fb700742961cc015d4c1e3d7303b1731e0d8f08956aa6f8f597900fa65e
+  MEMBER_MEANS:
+    path: review_stage1/rerun_1124/member_means.csv
+    sha256: daba61b83c456ab2f86d0d11e100d18006c51d651806d495b8ad361e37305464
+  FLUXNET_SITES:
+    path: review_stage1/fluxnetch4_upland_sites.csv
+    sha256: e7fda98b7016f8f4cf809fae82e95e83038352175847a3fe11e269852779b8ab
+  FIG3_LONG_ORIG:
+    path: review_stage1/fig3_soilsink_benchmarks/fig3_long.csv
+    sha256: 268941f8e953f8cf3ca2ec5f8692ee225647571870a35139e2055dd18a8c162a

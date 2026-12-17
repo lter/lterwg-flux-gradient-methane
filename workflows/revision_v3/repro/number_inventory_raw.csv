@@ -1,0 +1,791 @@
+section,subsection,para,token,context,value,in_06
+Abstract,,21,11,"er the global methane budget (GMB) as a soil-uptake term of 11–49 Tg CH₄ yr⁻¹, estimate",11.0,True
+Abstract,,21,49,"the global methane budget (GMB) as a soil-uptake term of 11–49 Tg CH₄ yr⁻¹, estimated f",49.0,True
+Abstract,,21,71,"tes. We compared total CH₄ flux (turbulent plus storage) at 71 upland towers, 42 Nation",71.0,False
+Abstract,,21,42,"otal CH₄ flux (turbulent plus storage) at 71 upland towers, 42 National Ecological Obse",42.0,True
+Abstract,,21,29,"ological Observatory Network (NEON) gradient-flux sites and 29 eddy-covariance towers, ",29.0,False
+Abstract,,21,63, the soil sink. Tower fluxes exceeded the MeMo soil sink at 63 of 71 sites (median depa,63.0,True
+Abstract,,21,71,oil sink. Tower fluxes exceeded the MeMo soil sink at 63 of 71 sites (median departure ,71.0,False
+Abstract,,21,+2.7,eded the MeMo soil sink at 63 of 71 sites (median departure +2.7 mg C m⁻² d⁻¹) and in 82%,2.7,False
+Abstract,,21,82%," 63 of 71 sites (median departure +2.7 mg C m⁻² d⁻¹) and in 82% of 2,520 observed site-m",82.0,True
+Abstract,,21,"2,520","71 sites (median departure +2.7 mg C m⁻² d⁻¹) and in 82% of 2,520 observed site-months, in",2520.0,True
+Abstract,,21,1,artures were largest where wetland or open water lay within 1 km of the tower (Spearma,1.0,True
+Abstract,,21,0.45,"nd or open water lay within 1 km of the tower (Spearman ρ = 0.45), were larger in months ",0.45,True
+Abstract,,21,0.8,"te classes. As a thought experiment, a uniform departure of 0.8 mg C m⁻² d⁻¹ over 92.6 m",0.8,True
+Abstract,,21,92.6,"ht experiment, a uniform departure of 0.8 mg C m⁻² d⁻¹ over 92.6 million km² of non-cropl",92.6,True
+Introduction,,23,28,"s after carbon dioxide, with a global warming potential of ~28-34 times that of CO₂ ove",28.0,True
+Introduction,,23,34,"fter carbon dioxide, with a global warming potential of ~28-34 times that of CO₂ over a",34.0,True
+Introduction,,23,100,global warming potential of ~28-34 times that of CO₂ over a 100-year horizon (Reisinger ,100.0,True
+Introduction,,23,2010,times that of CO₂ over a 100-year horizon (Reisinger et al. 2010; Peters et al. 2011; Aza,2010.0,False
+Introduction,,23,2011,er a 100-year horizon (Reisinger et al. 2010; Peters et al. 2011; Azar and Johansson 2012,2011.0,False
+Introduction,,23,2012,isinger et al. 2010; Peters et al. 2011; Azar and Johansson 2012; Boucher 2012; Forster e,2012.0,False
+Introduction,,23,2012, 2010; Peters et al. 2011; Azar and Johansson 2012; Boucher 2012; Forster et al. 2021). A,2012.0,False
+Introduction,,23,2021,2011; Azar and Johansson 2012; Boucher 2012; Forster et al. 2021). Atmospheric methane co,2021.0,False
+Introduction,,23,2.5,ospheric methane concentrations have increased to more than 2.5 times their pre-industri,2.5,True
+Introduction,,23,1998,re-industrial levels and continue to rise (Etheridge et al. 1998; Nisbet et al. 2016; Sau,1998.0,False
+Introduction,,23,2016, and continue to rise (Etheridge et al. 1998; Nisbet et al. 2016; Saunois et al. 2020a). ,2016.0,False
+Introduction,,23,2020," (Etheridge et al. 1998; Nisbet et al. 2016; Saunois et al. 2020a). Yet, substantial unce",2020.0,False
+Introduction,,23,2020,nks that regulate the global methane budget (Saunois et al. 2020a). Among the most consis,2020.0,False
+Introduction,,23,84,ated ecosystems that do not regularly experience flooding (~84- 105 M km2 globally)(Guo,84.0,True
+Introduction,,23,105, ecosystems that do not regularly experience flooding (~84- 105 M km2 globally)(Guo et a,105.0,False
+Introduction,,23,2023,ly experience flooding (~84- 105 M km2 globally)(Guo et al. 2023) — are a net sink for at,2023.0,False
+Introduction,,23,2007,"3) — are a net sink for atmospheric CH₄ (Dutaur and Verchot 2007), removing an estimated ",2007.0,False
+Introduction,,23,11,"pheric CH₄ (Dutaur and Verchot 2007), removing an estimated 11 to 49 Tg CH₄ yr⁻¹  throu",11.0,True
+Introduction,,23,49," CH₄ (Dutaur and Verchot 2007), removing an estimated 11 to 49 Tg CH₄ yr⁻¹  through mic",49.0,True
+Introduction,,23,2001,  through microbial oxidation in the soil (Le Mer and Roger 2001; Dutaur and Verchot 2007,2001.0,False
+Introduction,,23,2007,tion in the soil (Le Mer and Roger 2001; Dutaur and Verchot 2007; Ito and Inatomi 2012; S,2007.0,False
+Introduction,,23,2012,er and Roger 2001; Dutaur and Verchot 2007; Ito and Inatomi 2012; Saunois et al. 2025; Ch,2012.0,False
+Introduction,,23,2025,taur and Verchot 2007; Ito and Inatomi 2012; Saunois et al. 2025; Cheng et al. 2026). To ,2025.0,False
+Introduction,,23,2026,07; Ito and Inatomi 2012; Saunois et al. 2025; Cheng et al. 2026). To represent the sourc,2026.0,False
+Introduction,,23,38,"(GMB), terms are included for onshore geological processes (38 [13–53] Tg CH₄ yr⁻1), wi",38.0,False
+Introduction,,23,13,"), terms are included for onshore geological processes (38 [13–53] Tg CH₄ yr⁻1), wild a",13.0,False
+Introduction,,23,53,"terms are included for onshore geological processes (38 [13–53] Tg CH₄ yr⁻1), wild anim",53.0,False
+Introduction,,23,1,"uded for onshore geological processes (38 [13–53] Tg CH₄ yr⁻1), wild animals (2 [1–3] ",1.0,True
+Introduction,,23,2,"eological processes (38 [13–53] Tg CH₄ yr⁻1), wild animals (2 [1–3] Tg CH₄ yr⁻1), term",2.0,True
+Introduction,,23,1,"ogical processes (38 [13–53] Tg CH₄ yr⁻1), wild animals (2 [1–3] Tg CH₄ yr⁻1), termite",1.0,True
+Introduction,,23,3,"ical processes (38 [13–53] Tg CH₄ yr⁻1), wild animals (2 [1–3] Tg CH₄ yr⁻1), termites ",3.0,False
+Introduction,,23,1,"s (38 [13–53] Tg CH₄ yr⁻1), wild animals (2 [1–3] Tg CH₄ yr⁻1), termites (10 [4–16] Tg",1.0,True
+Introduction,,23,10,"Tg CH₄ yr⁻1), wild animals (2 [1–3] Tg CH₄ yr⁻1), termites (10 [4–16] Tg CH₄ yr⁻1), and",10.0,False
+Introduction,,23,4,"H₄ yr⁻1), wild animals (2 [1–3] Tg CH₄ yr⁻1), termites (10 [4–16] Tg CH₄ yr⁻1), and pe",4.0,False
+Introduction,,23,16," yr⁻1), wild animals (2 [1–3] Tg CH₄ yr⁻1), termites (10 [4–16] Tg CH₄ yr⁻1), and perma",16.0,False
+Introduction,,23,1,"nimals (2 [1–3] Tg CH₄ yr⁻1), termites (10 [4–16] Tg CH₄ yr⁻1), and permafrost soils (",1.0,True
+Introduction,,23,0,"1), termites (10 [4–16] Tg CH₄ yr⁻1), and permafrost soils (0–1 Tg CH₄ yr⁻1; 2010–2019",0.0,False
+Introduction,,23,1,", termites (10 [4–16] Tg CH₄ yr⁻1), and permafrost soils (0–1 Tg CH₄ yr⁻1; 2010–2019 m",1.0,True
+Introduction,,23,1,"10 [4–16] Tg CH₄ yr⁻1), and permafrost soils (0–1 Tg CH₄ yr⁻1; 2010–2019 means and ran",1.0,True
+Introduction,,23,2010,"[4–16] Tg CH₄ yr⁻1), and permafrost soils (0–1 Tg CH₄ yr⁻1; 2010–2019 means and ranges) (",2010.0,False
+Introduction,,23,2019,"] Tg CH₄ yr⁻1), and permafrost soils (0–1 Tg CH₄ yr⁻1; 2010–2019 means and ranges) (Sauno",2019.0,False
+Introduction,,23,2025,–1 Tg CH₄ yr⁻1; 2010–2019 means and ranges) (Saunois et al. 2025).  The role of vegetatio,2025.0,False
+Introduction,,23,2025,"is assumed to be small in upland ecosystems (Saunois et al. 2025). As a result, the soil ",2025.0,False
+Introduction,,23,2007,eaningfully reduce atmospheric concentrations (Allan et al. 2007; Murguia-Flores et al. 2,2007.0,False
+Introduction,,23,2021,ic concentrations (Allan et al. 2007; Murguia-Flores et al. 2021). Our understanding of u,2021.0,False
+Introduction,,23,2010,epresent the upland terrestrial budget (Schrier-Uijl et al. 2010; Yu et al. 2013; Barba e,2010.0,False
+Introduction,,23,2013,and terrestrial budget (Schrier-Uijl et al. 2010; Yu et al. 2013; Barba et al. 2019; Cove,2013.0,False
+Introduction,,23,2019,get (Schrier-Uijl et al. 2010; Yu et al. 2013; Barba et al. 2019; Covey and Megonigal 201,2019.0,False
+Introduction,,23,2019,010; Yu et al. 2013; Barba et al. 2019; Covey and Megonigal 2019; Hill and Vargas 2022; G,2019.0,False
+Introduction,,23,2022,arba et al. 2019; Covey and Megonigal 2019; Hill and Vargas 2022; Gauci et al. 2024).,2022.0,False
+Introduction,,23,2024,ovey and Megonigal 2019; Hill and Vargas 2022; Gauci et al. 2024).,2024.0,False
+Introduction,,24,1982,"slands, shrublands, and croplands worldwide (Harriss et al. 1982; Keller et al. 1983; Sei",1982.0,False
+Introduction,,24,1983,and croplands worldwide (Harriss et al. 1982; Keller et al. 1983; Seiler et al. 1984; Con,1983.0,False
+Introduction,,24,1984,ide (Harriss et al. 1982; Keller et al. 1983; Seiler et al. 1984; Conrad et al. 1989; Ste,1984.0,False
+Introduction,,24,1989,1982; Keller et al. 1983; Seiler et al. 1984; Conrad et al. 1989; Steudler et al. 1989; K,1989.0,False
+Introduction,,24,1989,83; Seiler et al. 1984; Conrad et al. 1989; Steudler et al. 1989; Keller et al. 1990; Con,1989.0,False
+Introduction,,24,1990,84; Conrad et al. 1989; Steudler et al. 1989; Keller et al. 1990; Conrad 1995; Whalen 200,1990.0,False
+Introduction,,24,1995, al. 1989; Steudler et al. 1989; Keller et al. 1990; Conrad 1995; Whalen 2005; Nazaries e,1995.0,False
+Introduction,,24,2005,eudler et al. 1989; Keller et al. 1990; Conrad 1995; Whalen 2005; Nazaries et al. 2013). ,2005.0,False
+Introduction,,24,2013,ller et al. 1990; Conrad 1995; Whalen 2005; Nazaries et al. 2013). Independent studies es,2013.0,False
+Introduction,,24,1991,anging from tenths to several mg CH₄ m⁻² d⁻¹ (Mosier et al. 1991; Striegl et al. 1992; Ad,1991.0,False
+Introduction,,24,1992, several mg CH₄ m⁻² d⁻¹ (Mosier et al. 1991; Striegl et al. 1992; Adamsen and King 1993; ,1992.0,False
+Introduction,,24,1993, (Mosier et al. 1991; Striegl et al. 1992; Adamsen and King 1993; Groffman and Pouyat 200,1993.0,False
+Introduction,,24,2009,egl et al. 1992; Adamsen and King 1993; Groffman and Pouyat 2009). Chamber studies show t,2009.0,False
+Introduction,,24,1999,ess-model representations of methanotrophy (Ridgwell et al. 1999; Murguia-Flores et al. 2,1999.0,False
+Introduction,,24,2018, methanotrophy (Ridgwell et al. 1999; Murguia-Flores et al. 2018). Regional and global ex,2018.0,False
+Introduction,,24,2020,tional-scale anthropogenic emission sources (Saunois et al. 2020b). Confidence in this es,2020.0,False
+Introduction,,25,1996,ed support for the terrestrial soil-sink (Hanson and Hanson 1996; Conrad 1996; Segers 199,1996.0,False
+Introduction,,25,1996,r the terrestrial soil-sink (Hanson and Hanson 1996; Conrad 1996; Segers 1998; Smith et a,1996.0,False
+Introduction,,25,1998,rial soil-sink (Hanson and Hanson 1996; Conrad 1996; Segers 1998; Smith et al. 2000; Le M,1998.0,False
+Introduction,,25,2000,son and Hanson 1996; Conrad 1996; Segers 1998; Smith et al. 2000; Le Mer and Roger 2001; ,2000.0,False
+Introduction,,25,2001,nrad 1996; Segers 1998; Smith et al. 2000; Le Mer and Roger 2001; Dutaur and Verchot 2007,2001.0,False
+Introduction,,25,2007,"mith et al. 2000; Le Mer and Roger 2001; Dutaur and Verchot 2007), the inclusion of this ",2007.0,False
+Introduction,,25,1997, may temporarily reverse net uptake (Prieme and Christensen 1997; Smith et al. 2000). Spa,1997.0,False
+Introduction,,25,2000,verse net uptake (Prieme and Christensen 1997; Smith et al. 2000). Spatial heterogeneity ,2000.0,False
+Introduction,,25,2007,gets introduces compounding uncertainty (Dutaur and Verchot 2007; Määttä et al. 2026). Th,2007.0,False
+Introduction,,25,2026,ounding uncertainty (Dutaur and Verchot 2007; Määttä et al. 2026). These limitations do n,2026.0,False
+Introduction,,26,10,y integrating flux signals over large footprints (typically 10⁴-10⁵ m²) that simultaneo,10.0,False
+Introduction,,26,10,tegrating flux signals over large footprints (typically 10⁴-10⁵ m²) that simultaneously,10.0,False
+Introduction,,26,2019,"ments, documented by the FLUXNET-CH₄ synthesis (Knox et al. 2019; Delwiche et al. 2021), ",2019.0,False
+Introduction,,26,2021,"he FLUXNET-CH₄ synthesis (Knox et al. 2019; Delwiche et al. 2021), has confirmed the domi",2021.0,False
+Introduction,,26,2022,nticipated from chamber campaigns alone (Rey-Sanchez et al. 2022; Määttä et al. 2026). St,2022.0,False
+Introduction,,26,2026,ber campaigns alone (Rey-Sanchez et al. 2022; Määttä et al. 2026). Studies at individual ,2026.0,False
+Introduction,,26,1992,in ways that chamber measurements miss (Whiting and Chanton 1992; Pangala et al. 2013; Pa,1992.0,False
+Introduction,,26,2013,measurements miss (Whiting and Chanton 1992; Pangala et al. 2013; Pangala et al. 2017; Ba,2013.0,False
+Introduction,,26,2017,iting and Chanton 1992; Pangala et al. 2013; Pangala et al. 2017; Barba et al. 2019; Cove,2017.0,False
+Introduction,,26,2019,992; Pangala et al. 2013; Pangala et al. 2017; Barba et al. 2019; Covey and Megonigal 201,2019.0,False
+Introduction,,26,2019,Pangala et al. 2017; Barba et al. 2019; Covey and Megonigal 2019; Machacova et al. 2021; ,2019.0,False
+Introduction,,26,2021,rba et al. 2019; Covey and Megonigal 2019; Machacova et al. 2021; Kohl et al. 2023; Määtt,2021.0,False
+Introduction,,26,2023,ovey and Megonigal 2019; Machacova et al. 2021; Kohl et al. 2023; Määttä et al. 2026). Mo,2023.0,False
+Introduction,,26,2026,"019; Machacova et al. 2021; Kohl et al. 2023; Määttä et al. 2026). More broadly, ecosyste",2026.0,False
+Introduction,,26,2010,et CH₄ exchange than soil-sink studies (Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang,2010.0,False
+Introduction,,26,2012,n soil-sink studies (Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang et al. 2013; Yu et,2012.0,False
+Introduction,,26,2013,s (Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang et al. 2013; Yu et al. 2013; Hill an,2013.0,False
+Introduction,,26,2013,et al. 2010; Zhang et al. 2012; Wang et al. 2013; Yu et al. 2013; Hill and Vargas 2022; M,2013.0,False
+Introduction,,26,2022,al. 2012; Wang et al. 2013; Yu et al. 2013; Hill and Vargas 2022; McNicol et al. 2023).,2022.0,False
+Introduction,,26,2023, 2013; Yu et al. 2013; Hill and Vargas 2022; McNicol et al. 2023).,2023.0,False
+Introduction,,27,2022,"ower representation across upland ecosystems (Malone et al. 2022; Watts et al. 2026), low",2022.0,False
+Introduction,,27,2026," across upland ecosystems (Malone et al. 2022; Watts et al. 2026), low signal-to-noise ra",2026.0,False
+Introduction,,27,2015,"w signal-to-noise ratios in flux estimates (Langford et al. 2015; Deventer et al. 2019), ",2015.0,False
+Introduction,,27,2019,"os in flux estimates (Langford et al. 2015; Deventer et al. 2019), and instrument detecti",2019.0,False
+Introduction,,27,2019,ear the magnitude of typical upland fluxes (Deventer et al. 2019). To improve inference d,2019.0,False
+Introduction,,27,47," (NEON), which operates standardized tower installations at 47 sites spanning a broad r",47.0,False
+Introduction,,27,0.1," EC; its profile analyzer samples CH₄ at several heights at 0.1 Hz, which supports gradi",0.1,True
+Introduction,,27,"2026,","ted against EC in a companion dataset paper (Malone et al., 2026, ESSD, in review). We res",2026.0,False
+Introduction,,27,42,"n review). We restricted this analysis to upland sites (n = 42), excluding wetlands and",42.0,True
+Introduction,,27,29,"or wetland and agricultural emissions separately, and added 29 upland EC towers to exte",29.0,False
+Introduction,,27,71, to extend the range of climates and ecosystems. With these 71 sites we asked three que,71.0,False
+Results,Upland towers span weak and strong sources and sinks,30,−1,"d each site by its mean total CH₄ flux into strong sinks (≤ −1 mg C m⁻² d⁻¹), weak sink",-1.0,True
+Results,Upland towers span weak and strong sources and sinks,30,−1,"CH₄ flux into strong sinks (≤ −1 mg C m⁻² d⁻¹), weak sinks (−1 to 0), weak sources (0 t",-1.0,True
+Results,Upland towers span weak and strong sources and sinks,30,0,"ux into strong sinks (≤ −1 mg C m⁻² d⁻¹), weak sinks (−1 to 0), weak sources (0 to 5) ",0.0,False
+Results,Upland towers span weak and strong sources and sinks,30,0,"ks (≤ −1 mg C m⁻² d⁻¹), weak sinks (−1 to 0), weak sources (0 to 5) and strong sources",0.0,False
+Results,Upland towers span weak and strong sources and sinks,30,5," −1 mg C m⁻² d⁻¹), weak sinks (−1 to 0), weak sources (0 to 5) and strong sources (> 5",5.0,False
+Results,Upland towers span weak and strong sources and sinks,30,5,"inks (−1 to 0), weak sources (0 to 5) and strong sources (> 5). Of the 71 upland sites",5.0,False
+Results,Upland towers span weak and strong sources and sinks,30,71," 0), weak sources (0 to 5) and strong sources (> 5). Of the 71 upland sites, 35 were we",71.0,False
+Results,Upland towers span weak and strong sources and sinks,30,35," (0 to 5) and strong sources (> 5). Of the 71 upland sites, 35 were weak sources (49%),",35.0,True
+Results,Upland towers span weak and strong sources and sinks,30,49%,"ources (> 5). Of the 71 upland sites, 35 were weak sources (49%), 9 weak sinks (13%), 20",49.0,True
+Results,Upland towers span weak and strong sources and sinks,30,9," (> 5). Of the 71 upland sites, 35 were weak sources (49%), 9 weak sinks (13%), 20 str",9.0,True
+Results,Upland towers span weak and strong sources and sinks,30,13%," 71 upland sites, 35 were weak sources (49%), 9 weak sinks (13%), 20 strong sources (28%",13.0,False
+Results,Upland towers span weak and strong sources and sinks,30,20,"land sites, 35 were weak sources (49%), 9 weak sinks (13%), 20 strong sources (28%) and",20.0,True
+Results,Upland towers span weak and strong sources and sinks,30,28%," weak sources (49%), 9 weak sinks (13%), 20 strong sources (28%) and 7 strong sinks (10%",28.0,True
+Results,Upland towers span weak and strong sources and sinks,30,7,"rces (49%), 9 weak sinks (13%), 20 strong sources (28%) and 7 strong sinks (10%). No s",7.0,True
+Results,Upland towers span weak and strong sources and sinks,30,10%,"ak sinks (13%), 20 strong sources (28%) and 7 strong sinks (10%). No site was a source o",10.0,False
+Results,Upland towers span weak and strong sources and sinks,30,1, No site was a source or a sink on every observed day (Fig. 1). A site's class was set,1.0,True
+Results,Upland towers span weak and strong sources and sinks,30,0.85,eatable from year to year at a site (intraclass correlation 0.85 across 201 site-years). ,0.85,False
+Results,Upland towers span weak and strong sources and sinks,30,201, year to year at a site (intraclass correlation 0.85 across 201 site-years). Part of the,201.0,False
+Results,Upland towers span weak and strong sources and sinks,30,2,ere small relative to the differences between classes (Fig. 2); the clearest diel feat,2.0,True
+Results,Upland towers span weak and strong sources and sinks,31,1,Fig. 1. Upland sites switch bet,1.0,True
+Results,Upland towers span weak and strong sources and sinks,31,120,re of source days sets their class. (a) Day class for up to 120 observed days at each of,120.0,False
+Results,Upland towers span weak and strong sources and sinks,31,68,s. (a) Day class for up to 120 observed days at each of the 68 sites with observed days,68.0,True
+Results,Upland towers span weak and strong sources and sinks,31,−1,"sses use the same thresholds at every scale: strong sink (≤ −1 mg C m⁻² d⁻¹), weak sink",-1.0,True
+Results,Upland towers span weak and strong sources and sinks,31,−1,"at every scale: strong sink (≤ −1 mg C m⁻² d⁻¹), weak sink (−1 to 0), weak source (0 to",-1.0,True
+Results,Upland towers span weak and strong sources and sinks,31,0,"ry scale: strong sink (≤ −1 mg C m⁻² d⁻¹), weak sink (−1 to 0), weak source (0 to 5) a",0.0,False
+Results,Upland towers span weak and strong sources and sinks,31,0,"sink (≤ −1 mg C m⁻² d⁻¹), weak sink (−1 to 0), weak source (0 to 5) and strong source ",0.0,False
+Results,Upland towers span weak and strong sources and sinks,31,5,"(≤ −1 mg C m⁻² d⁻¹), weak sink (−1 to 0), weak source (0 to 5) and strong source (> 5)",5.0,False
+Results,Upland towers span weak and strong sources and sinks,31,5,"k sink (−1 to 0), weak source (0 to 5) and strong source (> 5). Days count with ≥ 6 me",5.0,False
+Results,Upland towers span weak and strong sources and sinks,31,6, source (0 to 5) and strong source (> 5). Days count with ≥ 6 measured half-hours (GF),6.0,False
+Results,Upland towers span weak and strong sources and sinks,31,50%,ce (> 5). Days count with ≥ 6 measured half-hours (GF) or ≥ 50% of half-hours (EC).,50.0,False
+Results,Upland towers span weak and strong sources and sinks,32,2,Fig. 2. Diel and seasonal patte,2.0,True
+Results,Upland towers span weak and strong sources and sinks,32,20, across sites of each hourly or monthly value (sites with ≥ 20 observed half-hours in t,20.0,True
+Results,Upland towers span weak and strong sources and sinks,32,1,tes with ≥ 20 observed half-hours in the bin); ribbons are ±1 SE across sites; the leg,1.0,True
+Results,Upland towers span weak and strong sources and sinks,32,06,ng classes are dashed. Shading in the hour panels marks the 06–09 h morning transition.,6.0,False
+Results,Upland towers span weak and strong sources and sinks,32,09,classes are dashed. Shading in the hour panels marks the 06–09 h morning transition. Al,9.0,True
+Results,Towers sit above the modelled soil sink,34,−1.24,"and soil sink, which placed uplands in the weak-sink range (−1.24 to −0.22 mg C m⁻² d⁻¹; F",-1.24,True
+Results,Towers sit above the modelled soil sink,34,−0.22,"sink, which placed uplands in the weak-sink range (−1.24 to −0.22 mg C m⁻² d⁻¹; Fig. 3). F",-0.22,True
+Results,Towers sit above the modelled soil sink,34,3,s in the weak-sink range (−1.24 to −0.22 mg C m⁻² d⁻¹; Fig. 3). Fig. 3 also shows annu,3.0,False
+Results,Towers sit above the modelled soil sink,34,3,weak-sink range (−1.24 to −0.22 mg C m⁻² d⁻¹; Fig. 3). Fig. 3 also shows annual-mean s,3.0,False
+Results,Towers sit above the modelled soil sink,34,+2.2,stem type and in both measurement systems (median site flux +2.2 mg C m⁻² d⁻¹). Weak-sink,2.2,True
+Results,Towers sit above the modelled soil sink,34,+0.34,"es were the exception, with a median departure from MeMo of +0.34 mg C m⁻² d⁻¹. We therefo",0.34,True
+Results,Towers sit above the modelled soil sink,35,3,Fig. 3. Ecosystem-scale CH₄ flu,3.0,False
+Results,Towers sit above the modelled soil sink,35,42, flux (turbulent plus storage; ERA5-Land gap-filled) at the 42 GF and 29 EC towers of t,42.0,True
+Results,Towers sit above the modelled soil sink,35,29,bulent plus storage; ERA5-Land gap-filled) at the 42 GF and 29 EC towers of this study.,29.0,False
+Results,Towers sit above the modelled soil sink,35,15,"del values and the three towers with an aridity index below 15 (de Martonne index, MAP/",15.0,True
+Results,Towers sit above the modelled soil sink,35,10,"th an aridity index below 15 (de Martonne index, MAP/(MAT + 10), computed only where MA",10.0,False
+Results,Towers sit above the modelled soil sink,35,−10,"e Martonne index, MAP/(MAT + 10), computed only where MAT > −10 °C). (b) Kernel density ",-10.0,False
+Results,Towers sit above the modelled soil sink,35,−1,"es (dark grey). Background shading marks the strong-sink (≤ −1 mg C m⁻² d⁻¹), weak-sink",-1.0,True
+Results,Towers sit above the modelled soil sink,35,−1,"ading marks the strong-sink (≤ −1 mg C m⁻² d⁻¹), weak-sink (−1 to 0), weak-source (0 to",-1.0,True
+Results,Towers sit above the modelled soil sink,35,0,"marks the strong-sink (≤ −1 mg C m⁻² d⁻¹), weak-sink (−1 to 0), weak-source (0 to 5) a",0.0,False
+Results,Towers sit above the modelled soil sink,35,0,"sink (≤ −1 mg C m⁻² d⁻¹), weak-sink (−1 to 0), weak-source (0 to 5) and strong-source ",0.0,False
+Results,Towers sit above the modelled soil sink,35,5,"(≤ −1 mg C m⁻² d⁻¹), weak-sink (−1 to 0), weak-source (0 to 5) and strong-source (> 5)",5.0,False
+Results,Towers sit above the modelled soil sink,35,5,"k-sink (−1 to 0), weak-source (0 to 5) and strong-source (> 5) ranges used throughout.",5.0,False
+Results,Where sites depart from the soil sink,37,63,"Tower flux was above the MeMo soil sink at 63 of 71 sites (89%), with ",63.0,True
+Results,Where sites depart from the soil sink,37,71,"Tower flux was above the MeMo soil sink at 63 of 71 sites (89%), with a medi",71.0,False
+Results,Where sites depart from the soil sink,37,89%,"Tower flux was above the MeMo soil sink at 63 of 71 sites (89%), with a median departur",89.0,True
+Results,Where sites depart from the soil sink,37,+2.73,"il sink at 63 of 71 sites (89%), with a median departure of +2.73 mg C m⁻² d⁻¹ (Fig. 4). T",2.73,True
+Results,Where sites depart from the soil sink,37,4," (89%), with a median departure of +2.73 mg C m⁻² d⁻¹ (Fig. 4). The median departure w",4.0,False
+Results,Where sites depart from the soil sink,37,+0.34,re of +2.73 mg C m⁻² d⁻¹ (Fig. 4). The median departure was +0.34 mg C m⁻² d⁻¹ at weak-sin,0.34,True
+Results,Where sites depart from the soil sink,37,+2.69,"median departure was +0.34 mg C m⁻² d⁻¹ at weak-sink sites, +2.69 at weak-source sites, +1",2.69,True
+Results,Where sites depart from the soil sink,37,+10.11,"g C m⁻² d⁻¹ at weak-sink sites, +2.69 at weak-source sites, +10.11 at strong-source sites a",10.11,True
+Results,Where sites depart from the soil sink,37,−1.24,".69 at weak-source sites, +10.11 at strong-source sites and −1.24 at strong-sink sites, an",-1.24,True
+Results,Where sites depart from the soil sink,37,82%,"-sink sites, and the share of sites above the soil sink was 82% in forests, 100% in gras",82.0,True
+Results,Where sites depart from the soil sink,37,100%," the share of sites above the soil sink was 82% in forests, 100% in grasslands and 92% in",100.0,True
+Results,Where sites depart from the soil sink,37,92%,"ve the soil sink was 82% in forests, 100% in grasslands and 92% in shrublands.",92.0,True
+Results,Where sites depart from the soil sink,38,4,[Insert new Fig. 4 here: fig4_where.png],4.0,False
+Results,Where sites depart from the soil sink,39,4,Fig. 4. Where upland towers dep,4.0,False
+Results,Where sites depart from the soil sink,39,1, sink against the fraction of wetland and open water within 1 km of the tower (n = 71;,1.0,True
+Results,Where sites depart from the soil sink,39,71,ion of wetland and open water within 1 km of the tower (n = 71; Spearman ρ = 0.45); the,71.0,False
+Results,Where sites depart from the soil sink,39,0.45,d open water within 1 km of the tower (n = 71; Spearman ρ = 0.45); the departure axis is ,0.45,True
+Results,Where sites depart from the soil sink,39,−1,1; Spearman ρ = 0.45); the departure axis is linear between −1 and 1 mg C m⁻² d⁻¹ and l,-1.0,True
+Results,Where sites depart from the soil sink,39,1,rman ρ = 0.45); the departure axis is linear between −1 and 1 mg C m⁻² d⁻¹ and logarit,1.0,True
+Results,Where sites depart from the soil sink,39,67,"ir interaction, with measurement method as a covariate (n = 67; bars are 95% confidence",67.0,True
+Results,Where sites depart from the soil sink,39,95%,"n, with measurement method as a covariate (n = 67; bars are 95% confidence intervals fro",95.0,False
+Results,Where sites depart from the soil sink,40,1,": wetness, as the fraction of wetland and open water within 1 km of the tower; vegetat",1.0,True
+Results,Where sites depart from the soil sink,40,0.46,"s associated with larger departures (rank-scale coefficient 0.46, 95% CI 0.21–0.71, Holm-",0.46,True
+Results,Where sites depart from the soil sink,40,95%,"ciated with larger departures (rank-scale coefficient 0.46, 95% CI 0.21–0.71, Holm-adjus",95.0,False
+Results,Where sites depart from the soil sink,40,0.21,"with larger departures (rank-scale coefficient 0.46, 95% CI 0.21–0.71, Holm-adjusted p = ",0.21,True
+Results,Where sites depart from the soil sink,40,0.71,"larger departures (rank-scale coefficient 0.46, 95% CI 0.21–0.71, Holm-adjusted p = 0.001",0.71,True
+Results,Where sites depart from the soil sink,40,0.001,"scale coefficient 0.46, 95% CI 0.21–0.71, Holm-adjusted p = 0.001, n = 67; Fig. 4). Vegeta",0.001,True
+Results,Where sites depart from the soil sink,40,67,"icient 0.46, 95% CI 0.21–0.71, Holm-adjusted p = 0.001, n = 67; Fig. 4). Vegetation (0.",67.0,True
+Results,Where sites depart from the soil sink,40,4,"46, 95% CI 0.21–0.71, Holm-adjusted p = 0.001, n = 67; Fig. 4). Vegetation (0.18, −0.0",4.0,False
+Results,Where sites depart from the soil sink,40,0.18,"0.71, Holm-adjusted p = 0.001, n = 67; Fig. 4). Vegetation (0.18, −0.03 to 0.40) and the ",0.18,True
+Results,Where sites depart from the soil sink,40,−0.03,"Holm-adjusted p = 0.001, n = 67; Fig. 4). Vegetation (0.18, −0.03 to 0.40) and the interac",-0.03,True
+Results,Where sites depart from the soil sink,40,0.40,"sted p = 0.001, n = 67; Fig. 4). Vegetation (0.18, −0.03 to 0.40) and the interaction (0.",0.4,True
+Results,Where sites depart from the soil sink,40,0.64,". 4). Vegetation (0.18, −0.03 to 0.40) and the interaction (0.64, −0.16 to 1.45) pointed ",0.64,True
+Results,Where sites depart from the soil sink,40,−0.16,"Vegetation (0.18, −0.03 to 0.40) and the interaction (0.64, −0.16 to 1.45) pointed in the ",-0.16,True
+Results,Where sites depart from the soil sink,40,1.45,"n (0.18, −0.03 to 0.40) and the interaction (0.64, −0.16 to 1.45) pointed in the same dir",1.45,True
+Results,Where sites depart from the soil sink,40,0.19, same direction but were not significant (Holm-adjusted p = 0.19 for both); wet cover tra,0.19,True
+Results,Where sites depart from the soil sink,40,0.77," closely at the more productive half of sites (Spearman ρ = 0.77, n = 33) than at the les",0.77,False
+Results,Where sites depart from the soil sink,40,33,"t the more productive half of sites (Spearman ρ = 0.77, n = 33) than at the less produc",33.0,True
+Results,Where sites depart from the soil sink,40,0.29,"man ρ = 0.77, n = 33) than at the less productive half (ρ = 0.29, n = 34). Together, the ",0.29,False
+Results,Where sites depart from the soil sink,40,34,"77, n = 33) than at the less productive half (ρ = 0.29, n = 34). Together, the three te",34.0,True
+Results,Where sites depart from the soil sink,40,28%,"alf (ρ = 0.29, n = 34). Together, the three terms explained 28% of the variation in rank",28.0,True
+Results,Where sites depart from the soil sink,40,1, ranked departures. Sites with wetland or open water within 1 km departed by a median ,1.0,True
+Results,Where sites depart from the soil sink,40,+4.27,h wetland or open water within 1 km departed by a median of +4.27 mg C m⁻² d⁻¹ (96% of 45 ,4.27,True
+Results,Where sites depart from the soil sink,40,96%,ter within 1 km departed by a median of +4.27 mg C m⁻² d⁻¹ (96% of 45 sites above the so,96.0,True
+Results,Where sites depart from the soil sink,40,45,hin 1 km departed by a median of +4.27 mg C m⁻² d⁻¹ (96% of 45 sites above the soil sin,45.0,True
+Results,Where sites depart from the soil sink,40,+0.91,"(96% of 45 sites above the soil sink), and sites without by +0.91 (77% of 26 sites). Other",0.91,True
+Results,Where sites depart from the soil sink,40,77%," 45 sites above the soil sink), and sites without by +0.91 (77% of 26 sites). Other wetn",77.0,True
+Results,Where sites depart from the soil sink,40,26,"es above the soil sink), and sites without by +0.91 (77% of 26 sites). Other wetness me",26.0,True
+Results,Where sites depart from the soil sink,40,0.24,"on with wet area counted as saturated (Methods) was weaker (0.24, −0.08 to 0.55), ECOSTRE",0.24,True
+Results,Where sites depart from the soil sink,40,−0.08,"h wet area counted as saturated (Methods) was weaker (0.24, −0.08 to 0.55), ECOSTRESS surf",-0.08,True
+Results,Where sites depart from the soil sink,40,0.55,"a counted as saturated (Methods) was weaker (0.24, −0.08 to 0.55), ECOSTRESS surface-temp",0.55,True
+Results,Where sites depart from the soil sink,40,0.20," patches added nothing once wet cover was included (all p ≥ 0.20), and mapped water-table",0.2,True
+Results,Where sites depart from the soil sink,40,2.07,"on of their mean departure (random-effects meta-regression, 2.07 on the asinh scale, 95% ",2.07,True
+Results,Where sites depart from the soil sink,40,95%,"e (random-effects meta-regression, 2.07 on the asinh scale, 95% CI 0.98–3.17, Holm-adjus",95.0,False
+Results,Where sites depart from the soil sink,40,0.98,"om-effects meta-regression, 2.07 on the asinh scale, 95% CI 0.98–3.17, Holm-adjusted p = ",0.98,True
+Results,Where sites depart from the soil sink,40,3.17,"fects meta-regression, 2.07 on the asinh scale, 95% CI 0.98–3.17, Holm-adjusted p = 0.001",3.17,True
+Results,Where sites depart from the soil sink,40,0.001,".07 on the asinh scale, 95% CI 0.98–3.17, Holm-adjusted p = 0.001, 63 sites) or when all 2",0.001,True
+Results,Where sites depart from the soil sink,40,63,"the asinh scale, 95% CI 0.98–3.17, Holm-adjusted p = 0.001, 63 sites) or when all 2,413",63.0,True
+Results,Where sites depart from the soil sink,40,"2,413","I 0.98–3.17, Holm-adjusted p = 0.001, 63 sites) or when all 2,413 observed site-months wer",2413.0,False
+Results,Where sites depart from the soil sink,40,2.05,"d site-months were fitted with a random intercept per site (2.05, 0.91–3.19, Holm-adjuste",2.05,True
+Results,Where sites depart from the soil sink,40,0.91,"-months were fitted with a random intercept per site (2.05, 0.91–3.19, Holm-adjusted p = ",0.91,True
+Results,Where sites depart from the soil sink,40,3.19,"hs were fitted with a random intercept per site (2.05, 0.91–3.19, Holm-adjusted p = 0.001",3.19,True
+Results,Where sites depart from the soil sink,40,0.001,"ndom intercept per site (2.05, 0.91–3.19, Holm-adjusted p = 0.001); vegetation and the int",0.001,True
+Results,Where sites depart from the soil sink,40,0.38,the interaction remained non-significant (Holm-adjusted p ≥ 0.38). The variance between s,0.38,True
+Results,Where sites depart from the soil sink,40,30,lm-adjusted p ≥ 0.38). The variance between sites was about 30 times the sampling varia,30.0,False
+Results,When sites depart from the soil sink,42,30,"ying on gap filling, we used only site-months with at least 30 measured half-hours on a",30.0,False
+Results,When sites depart from the soil sink,42,3,"ite-months with at least 30 measured half-hours on at least 3 days (2,520 site-months ",3.0,False
+Results,When sites depart from the soil sink,42,"2,520","hs with at least 30 measured half-hours on at least 3 days (2,520 site-months at 68 towers",2520.0,True
+Results,When sites depart from the soil sink,42,68,"easured half-hours on at least 3 days (2,520 site-months at 68 towers). Fluxes exceeded",68.0,True
+Results,When sites depart from the soil sink,42,82%,site-months at 68 towers). Fluxes exceeded the soil sink in 82% of these months (Fig. 5),82.0,True
+Results,When sites depart from the soil sink,42,5, Fluxes exceeded the soil sink in 82% of these months (Fig. 5). The median site exceed,5.0,False
+Results,When sites depart from the soil sink,42,83%, months (Fig. 5). The median site exceeded the soil sink in 83% of its months; 12 sites ,83.0,True
+Results,When sites depart from the soil sink,42,12,he median site exceeded the soil sink in 83% of its months; 12 sites exceeded it in eve,12.0,True
+Results,When sites depart from the soil sink,42,11, 83% of its months; 12 sites exceeded it in every month and 11 in fewer than half. The ,11.0,True
+Results,When sites depart from the soil sink,42,0.40,"ewer than half. The share of months above the soil sink was 0.40 at strong-sink sites, 0.",0.4,True
+Results,When sites depart from the soil sink,42,0.60,"f months above the soil sink was 0.40 at strong-sink sites, 0.60 at weak-sink sites, 0.83",0.6,True
+Results,When sites depart from the soil sink,42,0.83,"ink was 0.40 at strong-sink sites, 0.60 at weak-sink sites, 0.83 at weak-source sites and",0.83,True
+Results,When sites depart from the soil sink,42,0.96,"tes, 0.60 at weak-sink sites, 0.83 at weak-source sites and 0.96 at strong-source sites. ",0.96,True
+Results,When sites depart from the soil sink,42,84,-source sites. Departures occurred in every calendar month: 84–93% of eddy-covariance s,84.0,True
+Results,When sites depart from the soil sink,42,93%,urce sites. Departures occurred in every calendar month: 84–93% of eddy-covariance site-,93.0,True
+Results,When sites depart from the soil sink,42,65,y calendar month: 84–93% of eddy-covariance site-months and 65–83% of gradient-flux sit,65.0,True
+Results,When sites depart from the soil sink,42,83%,alendar month: 84–93% of eddy-covariance site-months and 65–83% of gradient-flux site-mo,83.0,True
+Results,When sites depart from the soil sink,42,5,ux site-months were above the soil sink in each month (Fig. 5a).,5.0,False
+Results,When sites depart from the soil sink,43,5,[Insert new Fig. 5 here: fig5_when.png],5.0,False
+Results,When sites depart from the soil sink,44,5,Fig. 5. When upland towers depa,5.0,False
+Results,When sites depart from the soil sink,44,"2,520"," depart from the soil sink, from observed site-months only (2,520 site-months at 68 towers",2520.0,True
+Results,When sites depart from the soil sink,44,68," sink, from observed site-months only (2,520 site-months at 68 towers with at least 30 ",68.0,True
+Results,When sites depart from the soil sink,44,30,"e-months only (2,520 site-months at 68 towers with at least 30 measured half-hours on a",30.0,False
+Results,When sites depart from the soil sink,44,3, 68 towers with at least 30 measured half-hours on at least 3 days). (a) Share of site,3.0,False
+Results,When sites depart from the soil sink,44,95%,lative leaf area and air temperature within sites; bars are 95% confidence intervals. Of,95.0,False
+Results,When sites depart from the soil sink,44,42%,"onfidence intervals. Of the variance in monthly departures, 42% lay between sites. In (b",42.0,True
+Results,When sites depart from the soil sink,44,0.5,"ircles GF, open triangles EC). Dashed lines mark a share of 0.5 (a, b) and no effect (c)",0.5,False
+Results,When sites depart from the soil sink,45,42%,"an seasonal events. In a mixed model of monthly departures, 42% of the variance lay betw",42.0,True
+Results,When sites depart from the soil sink,45,5,"hly departures, 42% of the variance lay between sites (Fig. 5c). For wetness in this m",5.0,False
+Results,When sites depart from the soil sink,45,65%,d by the towers' own soil-moisture sensors where available (65% of site-months) and by E,65.0,True
+Results,When sites depart from the soil sink,45,1," by ERA5-Land otherwise, with wetland and open water within 1 km counted as saturated ",1.0,True
+Results,When sites depart from the soil sink,45,0.35,counted as saturated (Methods). Wetter sites departed more (0.35 per standard deviation o,0.35,True
+Results,When sites depart from the soil sink,45,95%,"arted more (0.35 per standard deviation on the asinh scale, 95% CI 0.02–0.68). Within si",95.0,False
+Results,When sites depart from the soil sink,45,0.02,"ore (0.35 per standard deviation on the asinh scale, 95% CI 0.02–0.68). Within sites, dep",0.02,True
+Results,When sites depart from the soil sink,45,0.68,"0.35 per standard deviation on the asinh scale, 95% CI 0.02–0.68). Within sites, departur",0.68,True
+Results,When sites depart from the soil sink,45,0.14,"n sites, departures were larger in months that were wetter (0.14, 0.09–0.20) or warmer (0",0.14,True
+Results,When sites depart from the soil sink,45,0.09,"s, departures were larger in months that were wetter (0.14, 0.09–0.20) or warmer (0.26, 0",0.09,True
+Results,When sites depart from the soil sink,45,0.20,"partures were larger in months that were wetter (0.14, 0.09–0.20) or warmer (0.26, 0.16–0",0.2,True
+Results,When sites depart from the soil sink,45,0.26,"ger in months that were wetter (0.14, 0.09–0.20) or warmer (0.26, 0.16–0.36) than the sit",0.26,True
+Results,When sites depart from the soil sink,45,0.16," months that were wetter (0.14, 0.09–0.20) or warmer (0.26, 0.16–0.36) than the site's av",0.16,True
+Results,When sites depart from the soil sink,45,0.36,"hs that were wetter (0.14, 0.09–0.20) or warmer (0.26, 0.16–0.36) than the site's average",0.36,True
+Results,When sites depart from the soil sink,45,−0.26,"e's average month, and smaller in months that were greener (−0.26, −0.35 to −0.16). Greenn",-0.26,True
+Results,When sites depart from the soil sink,45,−0.35,"rage month, and smaller in months that were greener (−0.26, −0.35 to −0.16). Greenness and",-0.35,True
+Results,When sites depart from the soil sink,45,−0.16,"h, and smaller in months that were greener (−0.26, −0.35 to −0.16). Greenness and temperat",-0.16,True
+Results,When sites depart from the soil sink,45,0.83,"e rise together through the growing season (within-site r = 0.83), so the two effects par",0.83,True
+Results,When sites depart from the soil sink,45,−0.08,n months when the root zone was wetter than field capacity (−0.08 against −0.32; interacti,-0.08,True
+Results,When sites depart from the soil sink,45,−0.32,"the root zone was wetter than field capacity (−0.08 against −0.32; interaction +0.25, p < ",-0.32,True
+Results,When sites depart from the soil sink,45,+0.25,"etter than field capacity (−0.08 against −0.32; interaction +0.25, p < 0.001), but this wa",0.25,True
+Results,When sites depart from the soil sink,45,0.001,"field capacity (−0.08 against −0.32; interaction +0.25, p < 0.001), but this was not robus",0.001,True
+Results,When sites depart from the soil sink,45,95%,"0.001), but this was not robust to differences among sites (95% CI −0.08 to 0.52 when si",95.0,False
+Results,When sites depart from the soil sink,45,−0.08, but this was not robust to differences among sites (95% CI −0.08 to 0.52 when sites were ,-0.08,True
+Results,When sites depart from the soil sink,45,0.52, was not robust to differences among sites (95% CI −0.08 to 0.52 when sites were resample,0.52,True
+Results,When sites depart from the soil sink,45,0.10," tower, years wetter than the site's average departed more (0.10 per standard deviation o",0.1,True
+Results,When sites depart from the soil sink,45,95%," more (0.10 per standard deviation of between-year wetness, 95% CI 0.04–0.16, p = 0.002;",95.0,False
+Results,When sites depart from the soil sink,45,0.04,"0.10 per standard deviation of between-year wetness, 95% CI 0.04–0.16, p = 0.002; 218 sit",0.04,True
+Results,When sites depart from the soil sink,45,0.16,"per standard deviation of between-year wetness, 95% CI 0.04–0.16, p = 0.002; 218 site-yea",0.16,True
+Results,When sites depart from the soil sink,45,0.002,"rd deviation of between-year wetness, 95% CI 0.04–0.16, p = 0.002; 218 site-years at 49 si",0.002,True
+Results,When sites depart from the soil sink,45,218,"ation of between-year wetness, 95% CI 0.04–0.16, p = 0.002; 218 site-years at 49 sites),",218.0,True
+Results,When sites depart from the soil sink,45,49,"ear wetness, 95% CI 0.04–0.16, p = 0.002; 218 site-years at 49 sites), whereas warmer y",49.0,True
+Results,When sites depart from the soil sink,45,−0.03," 218 site-years at 49 sites), whereas warmer years did not (−0.03, −0.12 to 0.06). Individ",-0.03,True
+Results,When sites depart from the soil sink,45,−0.12,"te-years at 49 sites), whereas warmer years did not (−0.03, −0.12 to 0.06). Individual rai",-0.12,True
+Results,When sites depart from the soil sink,45,0.06,"at 49 sites), whereas warmer years did not (−0.03, −0.12 to 0.06). Individual rain events",0.06,True
+Results,When sites depart from the soil sink,45,10, detectable response at eddy-covariance towers: flux in the 10 days after heavy rain di,10.0,False
+Results,When sites depart from the soil sink,45,5,lux in the 10 days after heavy rain did not differ from the 5 days before (+0.18 mg C ,5.0,False
+Results,When sites depart from the soil sink,45,+0.18,"ays after heavy rain did not differ from the 5 days before (+0.18 mg C m⁻² d⁻¹, 95% CI −1.",0.18,True
+Results,When sites depart from the soil sink,45,95%," did not differ from the 5 days before (+0.18 mg C m⁻² d⁻¹, 95% CI −1.21 to 1.57; 85 eve",95.0,False
+Results,When sites depart from the soil sink,45,−1.21,"t differ from the 5 days before (+0.18 mg C m⁻² d⁻¹, 95% CI −1.21 to 1.57; 85 events at 18",-1.21,True
+Results,When sites depart from the soil sink,45,1.57,"from the 5 days before (+0.18 mg C m⁻² d⁻¹, 95% CI −1.21 to 1.57; 85 events at 18 towers)",1.57,True
+Results,When sites depart from the soil sink,45,85,"he 5 days before (+0.18 mg C m⁻² d⁻¹, 95% CI −1.21 to 1.57; 85 events at 18 towers); th",85.0,True
+Results,When sites depart from the soil sink,45,18,"ore (+0.18 mg C m⁻² d⁻¹, 95% CI −1.21 to 1.57; 85 events at 18 towers); the decline at ",18.0,True
+Results,When sites depart from the soil sink,45,−1.87," events at 18 towers); the decline at gradient-flux towers (−1.87, 27 events at 9 towers) ",-1.87,True
+Results,When sites depart from the soil sink,45,27," at 18 towers); the decline at gradient-flux towers (−1.87, 27 events at 9 towers) rest",27.0,True
+Results,When sites depart from the soil sink,45,9,"); the decline at gradient-flux towers (−1.87, 27 events at 9 towers) rests on sparsel",9.0,True
+Results,When sites depart from the soil sink,45,+0.36,"nths did not differ from leaf-off months (median difference +0.36 mg C m⁻² d⁻¹, 58 sites, ",0.36,True
+Results,When sites depart from the soil sink,45,58,"from leaf-off months (median difference +0.36 mg C m⁻² d⁻¹, 58 sites, p = 0.25), nor fr",58.0,True
+Results,When sites depart from the soil sink,45,0.25,"months (median difference +0.36 mg C m⁻² d⁻¹, 58 sites, p = 0.25), nor frozen from thawed",0.25,True
+Results,When sites depart from the soil sink,45,−0.53,"⁻² d⁻¹, 58 sites, p = 0.25), nor frozen from thawed months (−0.53, 35 sites, p = 0.33). Th",-0.53,True
+Results,When sites depart from the soil sink,45,35," 58 sites, p = 0.25), nor frozen from thawed months (−0.53, 35 sites, p = 0.33). The wi",35.0,True
+Results,When sites depart from the soil sink,45,0.33," 0.25), nor frozen from thawed months (−0.53, 35 sites, p = 0.33). The within-site effect",0.33,True
+Results,When sites depart from the soil sink,46,43%,"ained by the drivers we could measure. Without any drivers, 43% of the variation in mont",43.0,True
+Results,When sites depart from the soil sink,46,57%,n in monthly departures (asinh scale) lay between sites and 57% within sites. Wet cover ,57.0,True
+Results,When sites depart from the soil sink,46,1,e) lay between sites and 57% within sites. Wet cover within 1 km accounted for 19% of ,1.0,True
+Results,When sites depart from the soil sink,46,19%,s and 57% within sites. Wet cover within 1 km accounted for 19% of the between-site vari,19.0,True
+Results,When sites depart from the soil sink,46,2%,in 1 km accounted for 19% of the between-site variation and 2% of the within-site varia,2.0,True
+Results,When sites depart from the soil sink,46,2%," wetness, temperature, and greenness together accounted for 2%. About 90% of the variat",2.0,True
+Results,When sites depart from the soil sink,46,90%,"temperature, and greenness together accounted for 2%. About 90% of the variation therefo",90.0,True
+Results,When sites depart from the soil sink,46,34%, About 90% of the variation therefore remained unexplained: 34% between sites and 56% wi,34.0,True
+Results,When sites depart from the soil sink,46,56%,ation therefore remained unexplained: 34% between sites and 56% within. The within-site ,56.0,True
+Results,When sites depart from the soil sink,46,0.1%, site left out of the fit (out-of-site variance explained ≤ 0.1%; predicted peak month wi,0.1,True
+Results,When sites depart from the soil sink,46,33,"edicted peak month within one month of the observed peak at 33–39% of 51 sites), and th",33.0,True
+Results,When sites depart from the soil sink,46,39%,"cted peak month within one month of the observed peak at 33–39% of 51 sites), and the gr",39.0,True
+Results,When sites depart from the soil sink,46,51,"ak month within one month of the observed peak at 33–39% of 51 sites), and the greennes",51.0,True
+Results,When sites depart from the soil sink,46,−0.43,"1 sites), and the greenness effect was confined to forests (−0.43, 95% CI −0.73 to −0.13; ",-0.43,True
+Results,When sites depart from the soil sink,46,95%,"), and the greenness effect was confined to forests (−0.43, 95% CI −0.73 to −0.13; grass",95.0,False
+Results,When sites depart from the soil sink,46,−0.73,"the greenness effect was confined to forests (−0.43, 95% CI −0.73 to −0.13; grasslands +0.",-0.73,True
+Results,When sites depart from the soil sink,46,−0.13,"ness effect was confined to forests (−0.43, 95% CI −0.73 to −0.13; grasslands +0.04, −0.39",-0.13,True
+Results,When sites depart from the soil sink,46,+0.04,"nfined to forests (−0.43, 95% CI −0.73 to −0.13; grasslands +0.04, −0.39 to 0.47; shrublan",0.04,True
+Results,When sites depart from the soil sink,46,−0.39,"to forests (−0.43, 95% CI −0.73 to −0.13; grasslands +0.04, −0.39 to 0.47; shrublands −0.0",-0.39,True
+Results,When sites depart from the soil sink,46,0.47,"s (−0.43, 95% CI −0.73 to −0.13; grasslands +0.04, −0.39 to 0.47; shrublands −0.03, −0.32",0.47,True
+Results,When sites depart from the soil sink,46,−0.03,"−0.73 to −0.13; grasslands +0.04, −0.39 to 0.47; shrublands −0.03, −0.32 to 0.26). Beyond ",-0.03,True
+Results,When sites depart from the soil sink,46,−0.32,"o −0.13; grasslands +0.04, −0.39 to 0.47; shrublands −0.03, −0.32 to 0.26). Beyond wet gro",-0.32,True
+Results,When sites depart from the soil sink,46,0.26,"grasslands +0.04, −0.39 to 0.47; shrublands −0.03, −0.32 to 0.26). Beyond wet ground, a s",0.26,True
+Results,When sites depart from the soil sink,46,26,"Beyond wet ground, a smaller departure remained even at the 26 sites without mapped wet",26.0,True
+Results,When sites depart from the soil sink,46,+0.91,"ained even at the 26 sites without mapped wet cover (median +0.91 mg C m⁻² d⁻¹, 77% above ",0.91,True
+Results,When sites depart from the soil sink,46,77%," sites without mapped wet cover (median +0.91 mg C m⁻² d⁻¹, 77% above the soil sink), wh",77.0,True
+Results,When sites depart from the soil sink,46,25,t bias. At these sites departure was related to none of the 25 site variables we could ,25.0,True
+Results,When sites depart from the soil sink,46,−0.06,"n, water-table depth, climate, peak leaf area (Spearman ρ = −0.06, n = 24), GPP (−0.18), e",-0.06,True
+Results,When sites depart from the soil sink,46,24,"ble depth, climate, peak leaf area (Spearman ρ = −0.06, n = 24), GPP (−0.18), evapotran",24.0,True
+Results,When sites depart from the soil sink,46,−0.18," climate, peak leaf area (Spearman ρ = −0.06, n = 24), GPP (−0.18), evapotranspiration (−0",-0.18,True
+Results,When sites depart from the soil sink,46,−0.26,"earman ρ = −0.06, n = 24), GPP (−0.18), evapotranspiration (−0.26), rooting depth and ECOS",-0.26,True
+Results,When sites depart from the soil sink,46,0.28," depth and ECOSTRESS surface-temperature patches (all |ρ| ≤ 0.28, Holm-adjusted p = 1; Su",0.28,True
+Results,When sites depart from the soil sink,46,1,"face-temperature patches (all |ρ| ≤ 0.28, Holm-adjusted p = 1; Supplementary Informati",1.0,True
+Results,When sites depart from the soil sink,46,26,"m-adjusted p = 1; Supplementary Information), although with 26 sites only correlations ",26.0,True
+Results,When sites depart from the soil sink,46,0.4,"rmation), although with 26 sites only correlations of about 0.4 or larger could be detec",0.4,True
+Results,When sites depart from the soil sink,46,−0.03,"tter months did not depart more at sites without wet cover (−0.03, 95% CI −0.20 to 0.13), ",-0.03,True
+Results,When sites depart from the soil sink,46,95%,"nths did not depart more at sites without wet cover (−0.03, 95% CI −0.20 to 0.13), unlik",95.0,False
+Results,When sites depart from the soil sink,46,−0.20,"d not depart more at sites without wet cover (−0.03, 95% CI −0.20 to 0.13), unlike sites w",-0.2,True
+Results,When sites depart from the soil sink,46,0.13,"art more at sites without wet cover (−0.03, 95% CI −0.20 to 0.13), unlike sites with wet ",0.13,True
+Results,When sites depart from the soil sink,46,+0.21,"(−0.03, 95% CI −0.20 to 0.13), unlike sites with wet cover (+0.21, 0.14–0.28), whereas war",0.21,True
+Results,When sites depart from the soil sink,46,0.14," 95% CI −0.20 to 0.13), unlike sites with wet cover (+0.21, 0.14–0.28), whereas warmer mo",0.14,True
+Results,When sites depart from the soil sink,46,0.28,"CI −0.20 to 0.13), unlike sites with wet cover (+0.21, 0.14–0.28), whereas warmer months ",0.28,True
+Results,When sites depart from the soil sink,46,+0.24,"1, 0.14–0.28), whereas warmer months departed more at both (+0.24, 0.01–0.47, and +0.21, 0",0.24,True
+Results,When sites depart from the soil sink,46,0.01,"–0.28), whereas warmer months departed more at both (+0.24, 0.01–0.47, and +0.21, 0.03–0.",0.01,True
+Results,When sites depart from the soil sink,46,0.47,"), whereas warmer months departed more at both (+0.24, 0.01–0.47, and +0.21, 0.03–0.38). ",0.47,True
+Results,When sites depart from the soil sink,46,+0.21," warmer months departed more at both (+0.24, 0.01–0.47, and +0.21, 0.03–0.38). Departure f",0.21,True
+Results,When sites depart from the soil sink,46,0.03," months departed more at both (+0.24, 0.01–0.47, and +0.21, 0.03–0.38). Departure from we",0.03,True
+Results,When sites depart from the soil sink,46,0.38,"hs departed more at both (+0.24, 0.01–0.47, and +0.21, 0.03–0.38). Departure from wet gro",0.38,True
+Results,How far the measurements constrain the departures,48,0.85,nt and eddy-covariance fluxes agreed for monthly means (r = 0.85) but not for half-hourly,0.85,False
+Results,How far the measurements constrain the departures,48,3,o depended on which inlet pair was used (Supplementary Note 3). We therefore use them ,3.0,False
+Results,How far the measurements constrain the departures,49,+2.52,"were similar to those at the eddy-covariance towers (median +2.52 and +3.12 mg C m⁻² d⁻¹, ",2.52,True
+Results,How far the measurements constrain the departures,49,+3.12,"ar to those at the eddy-covariance towers (median +2.52 and +3.12 mg C m⁻² d⁻¹, Mann–Whitn",3.12,True
+Results,How far the measurements constrain the departures,49,0.30,"wers (median +2.52 and +3.12 mg C m⁻² d⁻¹, Mann–Whitney p = 0.30); because the two sets o",0.3,True
+Results,How far the measurements constrain the departures,49,16,fixed amount and recomputed the results (Supplementary Fig. 16). If gradient fluxes rea,16.0,False
+Results,How far the measurements constrain the departures,49,1,"he results (Supplementary Fig. 16). If gradient fluxes read 1 mg C m⁻² d⁻¹ too high, 7",1.0,True
+Results,How far the measurements constrain the departures,49,79%," Fig. 16). If gradient fluxes read 1 mg C m⁻² d⁻¹ too high, 79% of all sites would remai",79.0,True
+Results,How far the measurements constrain the departures,49,2,"high, 79% of all sites would remain above the soil sink; at 2 mg C m⁻² d⁻¹, 70%. Only ",2.0,True
+Results,How far the measurements constrain the departures,49,70%," sites would remain above the soil sink; at 2 mg C m⁻² d⁻¹, 70%. Only a bias of 2.5 mg C",70.0,True
+Results,How far the measurements constrain the departures,49,2.5,"above the soil sink; at 2 mg C m⁻² d⁻¹, 70%. Only a bias of 2.5 mg C m⁻² d⁻¹ would cente",2.5,True
+Results,How far the measurements constrain the departures,49,0.37,"association with wet cover held at every offset tested (ρ = 0.37–0.53), whereas the veget",0.37,True
+Results,How far the measurements constrain the departures,49,0.53,"iation with wet cover held at every offset tested (ρ = 0.37–0.53), whereas the vegetation",0.53,True
+Results,How far the measurements constrain the departures,49,0.14,ereas the vegetation association at weak sites did not (ρ = 0.14–0.40).,0.14,True
+Results,How far the measurements constrain the departures,49,0.40, the vegetation association at weak sites did not (ρ = 0.14–0.40).,0.4,True
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2019,ral inputs and wet microsites between collars (Barba et al. 2019; Covey and Megonigal 201,2019.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2019,tes between collars (Barba et al. 2019; Covey and Megonigal 2019; Gauci et al. 2024). The,2019.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2024, (Barba et al. 2019; Covey and Megonigal 2019; Gauci et al. 2024). The departures are the,2024.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2019," the limitations of ecosystem measurements (Deventer et al. 2019), though this would not ",2019.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2010,gradients and microsite hot/cold spots (Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang,2010.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2012,site hot/cold spots (Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang et al. 2013; Desai,2012.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2013,s (Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang et al. 2013; Desai et al. 2015; Vain,2013.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2015,al. 2010; Zhang et al. 2012; Wang et al. 2013; Desai et al. 2015; Vainio et al. 2021; Hil,2015.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2021,l. 2012; Wang et al. 2013; Desai et al. 2015; Vainio et al. 2021; Hill and Vargas 2022). ,2021.0,False
+Discussion,Uplands depart from the soil sink at the ecosystem scale,52,2022,013; Desai et al. 2015; Vainio et al. 2021; Hill and Vargas 2022). While chambers sample ,2022.0,False
+Discussion,Uplands and wetlands lie on a gradient,54,1,from the soil sink was mapped wetland and open water within 1 km. The largest departur,1.0,True
+Discussion,Uplands and wetlands lie on a gradient,54,17,"rubland towers with wetland in or beside the footprint, and 17 of the 20 strong sources",17.0,True
+Discussion,Uplands and wetlands lie on a gradient,54,20,"wers with wetland in or beside the footprint, and 17 of the 20 strong sources had some ",20.0,True
+Discussion,Uplands and wetlands lie on a gradient,54,26,t cover. Yet departures did not stop at mapped wetland: the 26 sites with no mapped wet,26.0,True
+Discussion,Uplands and wetlands lie on a gradient,54,1,apped wetland: the 26 sites with no mapped wet cover within 1 km still had a median de,1.0,True
+Discussion,Uplands and wetlands lie on a gradient,54,+0.91,"apped wet cover within 1 km still had a median departure of +0.91 mg C m⁻² d⁻¹, and within",0.91,True
+Discussion,What wetness and vegetation explain,56,2024,"le, while woody surfaces can also take up CH₄ (Gauci et al. 2024). Within sites, months g",2024.0,False
+Discussion,Global implications: a thought experiment,58,92.6,ompare the scale of the departures with the soil sink. Over 92.6 million km² of non-cropl,92.6,True
+Discussion,Global implications: a thought experiment,58,−36.8,"d uplands outside WAD2M wetlands, MeMo gives a soil sink of −36.8 Tg CH₄ yr⁻¹, close to th",-36.8,True
+Discussion,Global implications: a thought experiment,58,1," −36.8 Tg CH₄ yr⁻¹, close to the GMB soil-uptake term. Each 1 mg C m⁻² d⁻¹ of departur",1.0,True
+Discussion,Global implications: a thought experiment,58,45.1," m⁻² d⁻¹ of departure applied uniformly to that area equals 45.1 Tg CH₄ yr⁻¹, so a unifor",45.1,True
+Discussion,Global implications: a thought experiment,58,0.8,"hat area equals 45.1 Tg CH₄ yr⁻¹, so a uniform departure of 0.8 mg C m⁻² d⁻¹ would cance",0.8,True
+Discussion,Global implications: a thought experiment,58,+0.34,el the soil sink. The median departure at weak-sink towers (+0.34 mg C m⁻² d⁻¹) would offs,0.34,True
+Discussion,Global implications: a thought experiment,58,15,"rture at weak-sink towers (+0.34 mg C m⁻² d⁻¹) would offset 15 Tg CH₄ yr⁻¹, about two-f",15.0,True
+Discussion,Global implications: a thought experiment,58,+0.91,"he sink, and the median at towers without mapped wet cover (+0.91) would offset 41 Tg CH₄ ",0.91,True
+Discussion,Global implications: a thought experiment,58,41,"ian at towers without mapped wet cover (+0.91) would offset 41 Tg CH₄ yr⁻¹, more than t",41.0,True
+Discussion,Global implications: a thought experiment,58,+2.73,"¹, more than the entire sink. The median across all towers (+2.73), applied everywhere, wo",2.73,True
+Discussion,Global implications: a thought experiment,58,123,"an across all towers (+2.73), applied everywhere, would add 123 Tg CH₄ yr⁻¹, which atmos",123.0,True
+Discussion,Global implications: a thought experiment,58,63%,wers therefore cannot be a random sample of global uplands: 63% have mapped wetland or o,63.0,True
+Discussion,Global implications: a thought experiment,58,1,"lobal uplands: 63% have mapped wetland or open water within 1 km, compared with 15% of",1.0,True
+Discussion,Global implications: a thought experiment,58,15%,"ave mapped wetland or open water within 1 km, compared with 15% of upland area, and the ",15.0,True
+Discussion,Global implications: a thought experiment,58,41%,"mpared with 15% of upland area, and the tropics, which hold 41% of upland area, have onl",41.0,True
+Discussion,Global implications: a thought experiment,59,6, departures to wet cover and vegetation (Supplementary Note 6) shows how much the answ,6.0,False
+Discussion,Global implications: a thought experiment,59,74%,s how much the answer depends on where offsets are allowed; 74% of its offset falls in t,74.0,False
+Discussion,Global implications: a thought experiment,59,+52.9,"th terms applied everywhere, uplands become a net source of +52.9 Tg CH₄ yr⁻¹; with the te",52.9,True
+Discussion,Global implications: a thought experiment,59,+13.4,"the terms confined to the conditions sampled by the towers, +13.4; within the conditions s",13.4,True
+Discussion,Global implications: a thought experiment,59,−14.3," +13.4; within the conditions sampled by NEON towers alone, −14.3; with the wet-area term ",-14.3,True
+Discussion,Global implications: a thought experiment,59,−25.0," by NEON towers alone, −14.3; with the wet-area term alone, −25.0. Applying the tower clas",-25.0,True
+Discussion,Global implications: a thought experiment,59,+4.27,"erm alone, −25.0. Applying the tower class medians instead, +4.27 mg C m⁻² d⁻¹ where wetla",4.27,True
+Discussion,Global implications: a thought experiment,59,1," +4.27 mg C m⁻² d⁻¹ where wetland or open water lies within 1 km and +0.91 elsewhere, ",1.0,True
+Discussion,Global implications: a thought experiment,59,+0.91," C m⁻² d⁻¹ where wetland or open water lies within 1 km and +0.91 elsewhere, gives a simil",0.91,True
+Discussion,Global implications: a thought experiment,59,+53.9,"ies within 1 km and +0.91 elsewhere, gives a similar net of +53.9 Tg CH₄ yr⁻¹ (95% CI +28.",53.9,True
+Discussion,Global implications: a thought experiment,59,95%," +0.91 elsewhere, gives a similar net of +53.9 Tg CH₄ yr⁻¹ (95% CI +28.0 to +99.9 from r",95.0,False
+Discussion,Global implications: a thought experiment,59,+28.0,"elsewhere, gives a similar net of +53.9 Tg CH₄ yr⁻¹ (95% CI +28.0 to +99.9 from resampling",28.0,True
+Discussion,Global implications: a thought experiment,59,+99.9,", gives a similar net of +53.9 Tg CH₄ yr⁻¹ (95% CI +28.0 to +99.9 from resampling sites), ",99.9,True
+Discussion,Global implications: a thought experiment,59,+34.6," CH₄ yr⁻¹ (95% CI +28.0 to +99.9 from resampling sites), or +34.6 (+14.2 to +70.1) with de",34.6,True
+Discussion,Global implications: a thought experiment,59,+14.2,"⁻¹ (95% CI +28.0 to +99.9 from resampling sites), or +34.6 (+14.2 to +70.1) with departure",14.2,True
+Discussion,Global implications: a thought experiment,59,+70.1,"I +28.0 to +99.9 from resampling sites), or +34.6 (+14.2 to +70.1) with departures confine",70.1,True
+Discussion,Global implications: a thought experiment,59,27.5,ions sampled by the towers; land without wet cover supplies 27.5 of the 90.7 Tg CH₄ yr⁻¹ ,27.5,True
+Discussion,Global implications: a thought experiment,59,90.7, by the towers; land without wet cover supplies 27.5 of the 90.7 Tg CH₄ yr⁻¹ offset despi,90.7,True
+Discussion,Methane–climate feedbacks and the measurements needed,61,1999, higher concentrations stimulate oxidation (Ridgwell et al. 1999). If part of the sink is,1999.0,False
+Discussion,Methane–climate feedbacks and the measurements needed,61,2002,al measurements alongside net fluxes (von Fischer and Hedin 2002; Angle et al. 2017).,2002.0,False
+Discussion,Methane–climate feedbacks and the measurements needed,61,2017,ngside net fluxes (von Fischer and Hedin 2002; Angle et al. 2017).,2017.0,False
+Methods,Study Sites,65,6,The NEON (Fig. 6) has uniform micrometeor,6.0,False
+Methods,Study Sites,65,47,(Fig. 6) has uniform micrometeorological instrumentation at 47 terrestrial sites across,47.0,False
+Methods,Study Sites,65,2012,ity of ecoclimate regions and canopy structures (Kao et al. 2012; Metzger et al. 2019; La,2012.0,False
+Methods,Study Sites,65,2019,ions and canopy structures (Kao et al. 2012; Metzger et al. 2019; LaRue et al. 2022). For,2019.0,False
+Methods,Study Sites,65,2022,uctures (Kao et al. 2012; Metzger et al. 2019; LaRue et al. 2022). Forests account for 62,2022.0,False
+Methods,Study Sites,65,62%,etzger et al. 2019; LaRue et al. 2022). Forests account for 62% of towers (29 towers) an,62.0,False
+Methods,Study Sites,65,29,019; LaRue et al. 2022). Forests account for 62% of towers (29 towers) and include trop,29.0,False
+Methods,Study Sites,65,5,vanna forests. Short-stature ecosystems include shrublands (5 towers) and grasslands (,5.0,False
+Methods,Study Sites,65,9,re ecosystems include shrublands (5 towers) and grasslands (9 towers). While most towe,9.0,True
+Methods,Study Sites,65,0.15," wide variety of ecosystem types, canopy heights range from 0.15 to 53 meters, plant root",0.15,True
+Methods,Study Sites,65,53,"riety of ecosystem types, canopy heights range from 0.15 to 53 meters, plant rooting de",53.0,False
+Methods,Study Sites,65,2025,"5 to 53 meters, plant rooting depths vary widely (Lu et al. 2025), soil mineralogies vary",2025.0,False
+Methods,Study Sites,65,2023,"ly (Lu et al. 2025), soil mineralogies vary (Heckman et al. 2023), and soil organic carbo",2023.0,False
+Methods,Study Sites,65,2," (Heckman et al. 2023), and soil organic carbon ranges from 2 to 50 kg C m-2 (Malhotra",2.0,True
+Methods,Study Sites,65,50,"kman et al. 2023), and soil organic carbon ranges from 2 to 50 kg C m-2 (Malhotra et al",50.0,False
+Methods,Study Sites,65,2,". 2023), and soil organic carbon ranges from 2 to 50 kg C m-2 (Malhotra et al. 2025). ",2.0,True
+Methods,Study Sites,65,2025,rganic carbon ranges from 2 to 50 kg C m-2 (Malhotra et al. 2025).  We used the NEON IGBP,2025.0,False
+Methods,Study Sites,65,14,"sments of upland terrestrial ecosystems. Supplementary Fig. 14 summarizes the data, flu",14.0,True
+Methods,Study Sites,65,71,"mmarizes the data, flux products and analyses. Soils at the 71 upland towers were mostl",71.0,False
+Methods,Study Sites,65,0,t the 71 upland towers were mostly mineral: from SoilGrids (0–30 cm) and NEON megapit ,0.0,False
+Methods,Study Sites,65,30,the 71 upland towers were mostly mineral: from SoilGrids (0–30 cm) and NEON megapit des,30.0,False
+Methods,Study Sites,65,60,"al: from SoilGrids (0–30 cm) and NEON megapit descriptions, 60 sites had mineral soils ",60.0,False
+Methods,Study Sites,65,11,"d NEON megapit descriptions, 60 sites had mineral soils and 11 were organic-rich (soil ",11.0,True
+Methods,Study Sites,65,120,neral soils and 11 were organic-rich (soil organic carbon ≥ 120 g kg⁻¹ or a histic great,120.0,False
+Methods,Study Sites,65,11,x did not differ between the two groups (Supplementary Note 11).,11.0,True
+Methods,Study Sites,66,2021,ation fraction at tower sites using the WAD2M (Zhang et al. 2021). The mean inundation fr,2021.0,False
+Methods,Study Sites,66,0.023,"fraction across cells containing tower sites was very low (~0.023, i.e., ~2%), confirming ",0.023,False
+Methods,Study Sites,66,2%,"s cells containing tower sites was very low (~0.023, i.e., ~2%), confirming these were ",2.0,True
+Methods,Study Sites,66,0.49,"w sites had seasonally meaningful maximum inundation: TOOL (0.49), HARV (0.33), UNDE (0.2",0.49,True
+Methods,Study Sites,66,0.33,"easonally meaningful maximum inundation: TOOL (0.49), HARV (0.33), UNDE (0.24), NOGP/DCFS",0.33,True
+Methods,Study Sites,66,0.24,"ningful maximum inundation: TOOL (0.49), HARV (0.33), UNDE (0.24), NOGP/DCFS/WOOD (~0.22)",0.24,True
+Methods,Study Sites,66,0.22,"on: TOOL (0.49), HARV (0.33), UNDE (0.24), NOGP/DCFS/WOOD (~0.22). At these sites, period",0.22,True
+Methods,Study Sites,66,7, were most likely to have higher fluxes (Supplementary Note 7).,7.0,True
+Methods,Study Sites,67,6,Fig. 6. The NEON study sites. (,6.0,False
+Methods,Study Sites,67,15, line marks the de Martonne Aridity Index threshold of AI ≤ 15; sites below this line (,15.0,True
+Methods,Instrumentation (NEON Towers),69,2021,We obtained NEON tower data from 2021 to 2026; CH₄ gradient fl,2021.0,False
+Methods,Instrumentation (NEON Towers),69,2026,We obtained NEON tower data from 2021 to 2026; CH₄ gradient fluxes wer,2026.0,False
+Methods,Instrumentation (NEON Towers),69,2021,021 to 2026; CH₄ gradient fluxes were available from August 2021 to August 2026. Fluxes o,2021.0,False
+Methods,Instrumentation (NEON Towers),69,2026,₄ gradient fluxes were available from August 2021 to August 2026. Fluxes of CO2 (μmol m-2,2026.0,False
+Methods,Instrumentation (NEON Towers),69,2,"able from August 2021 to August 2026. Fluxes of CO2 (μmol m-2 s-1), latent heat flux (",2.0,True
+Methods,Instrumentation (NEON Towers),69,1," from August 2021 to August 2026. Fluxes of CO2 (μmol m-2 s-1), latent heat flux (W m-",1.0,True
+Methods,Instrumentation (NEON Towers),69,2,"t 2026. Fluxes of CO2 (μmol m-2 s-1), latent heat flux (W m-2), sensible heat flux (W ",2.0,True
+Methods,Instrumentation (NEON Towers),69,2,"m-2 s-1), latent heat flux (W m-2), sensible heat flux (W m-2), and friction velocity,",2.0,True
+Methods,Instrumentation (NEON Towers),69,1," sensible heat flux (W m-2), and friction velocity, u* (m s-1) were measured using a f",1.0,True
+Methods,Instrumentation (NEON Towers),69,3,OR - LI7200) and sonic anemometer (Campbell Scientific CSAT-3) at 20 Hz at the top of ,3.0,False
+Methods,Instrumentation (NEON Towers),69,20,I7200) and sonic anemometer (Campbell Scientific CSAT-3) at 20 Hz at the top of the tow,20.0,True
+Methods,Instrumentation (NEON Towers),69,30,e top of the towers. We processed eddy covariance data on a 30-minute timescale followi,30.0,False
+Methods,Instrumentation (NEON Towers),69,2017,"0-minute timescale following NEON protocols (Metzger et al. 2017), with data de-spiking (",2017.0,False
+Methods,Instrumentation (NEON Towers),69,1986,"rotocols (Metzger et al. 2017), with data de-spiking (Brock 1986; Starkenburg et al. 2016",1986.0,False
+Methods,Instrumentation (NEON Towers),69,2016,"2017), with data de-spiking (Brock 1986; Starkenburg et al. 2016), planar-fit coordinate ",2016.0,False
+Methods,Instrumentation (NEON Towers),69,2011,"g et al. 2016), planar-fit coordinate rotation (Yuan et al. 2011), and corrections for th",2011.0,False
+Methods,Instrumentation (NEON Towers),69,2015,"ections for the infrared gas analyzer (Welles and McDermitt 2015), time lag (Rebmann et a",2015.0,False
+Methods,Instrumentation (NEON Towers),69,2012,"lyzer (Welles and McDermitt 2015), time lag (Rebmann et al. 2012), sonic temperature (Sch",2012.0,False
+Methods,Instrumentation (NEON Towers),69,1983," (Rebmann et al. 2012), sonic temperature (Schotanus et al. 1983), and high-frequency spe",1983.0,False
+Methods,Instrumentation (NEON Towers),69,2016,"al. 1983), and high-frequency spectral loss (Metzger et al. 2016). Data were also filtere",2016.0,False
+Methods,Instrumentation (NEON Towers),69,1,bservations assigned a science review flag (FinalQFSciRvw = 1) were considered suspect,1.0,True
+Methods,Instrumentation (NEON Towers),70,100,cluded aspirated air temperature (Thermometrics Climate RTD 100 Ω Probe) and horizontal ,100.0,True
+Methods,Instrumentation (NEON Towers),70,330,ghts at each site. Atmospheric pressure P (kPa; Vaisala PTB 330) and relative humidity (,330.0,False
+Methods,Instrumentation (NEON Towers),70,155,P (kPa; Vaisala PTB 330) and relative humidity (Vaisala HMP 155) were measured at the mi,155.0,False
+Methods,Instrumentation (NEON Towers),70,1,ctively. We measured dry-air mixing ratios of CO2 (μmol mol-1) and H2O (mmol mol-1) at,1.0,True
+Methods,Instrumentation (NEON Towers),70,1,dry-air mixing ratios of CO2 (μmol mol-1) and H2O (mmol mol-1) at multiple profile hei,1.0,True
+Methods,Instrumentation (NEON Towers),70,1," channel. We measured CH4, CO2, and H2O at nominal rates of 1 Hz for CO2 and H2O and 0",1.0,True
+Methods,Instrumentation (NEON Towers),70,0.1,", CO2, and H2O at nominal rates of 1 Hz for CO2 and H2O and 0.1 Hz for CH4. We calculate",0.1,True
+Methods,Instrumentation (NEON Towers),70,6,riances of calibrated mixing ratios at each sampling level (6-minute sampling periods),6.0,False
+Methods,Instrumentation (NEON Towers),71,20, ratio pairs used for gradient differences spanned at least 20 minutes and had a 10-min,20.0,True
+Methods,Instrumentation (NEON Towers),71,10, gradient differences spanned at least 20 minutes and had a 10-minute dwell time per sa,10.0,False
+Methods,Instrumentation (NEON Towers),71,4," minutes and had a 10-minute dwell time per sampling level (4-min transition, 6-min sa",4.0,False
+Methods,Instrumentation (NEON Towers),71,6," 10-minute dwell time per sampling level (4-min transition, 6-min sampling for H2O and",6.0,False
+Methods,Instrumentation (NEON Towers),71,1,"ng level (4-min transition, 6-min sampling for H2O and CO2; 1-min transition, 9-min sa",1.0,True
+Methods,Instrumentation (NEON Towers),71,9,"ansition, 6-min sampling for H2O and CO2; 1-min transition, 9-min sampling for CH4), w",9.0,True
+Methods,Instrumentation (NEON Towers),71,2002,ating heights in a non-simultaneous manner (Griffith et al. 2002; Tanimoto et al. 2014; N,2002.0,False
+Methods,Instrumentation (NEON Towers),71,2014,-simultaneous manner (Griffith et al. 2002; Tanimoto et al. 2014; Nelson et al. 2019; Kam,2014.0,False
+Methods,Instrumentation (NEON Towers),71,2019, (Griffith et al. 2002; Tanimoto et al. 2014; Nelson et al. 2019; Kamp et al. 2020). Mete,2019.0,False
+Methods,Instrumentation (NEON Towers),71,2020,2002; Tanimoto et al. 2014; Nelson et al. 2019; Kamp et al. 2020). Meteorological data we,2020.0,False
+Methods,Instrumentation (NEON Towers),71,1,"9; Kamp et al. 2020). Meteorological data were available as 1- or 2-minute averages, d",1.0,True
+Methods,Instrumentation (NEON Towers),71,2,"p et al. 2020). Meteorological data were available as 1- or 2-minute averages, dependi",2.0,True
+Methods,Instrumentation (NEON Towers),71,20,concentration measurement window by averaging them over the 20-minute sampling window. ,20.0,True
+Methods,Instrumentation (NEON Towers),71,1999,"ge time delays, has been used in other studies (Hall et al. 1999). Turbulent flux measure",1999.0,False
+Methods,Instrumentation (NEON Towers),71,30,(Hall et al. 1999). Turbulent flux measurements reported as 30-minute averages were fil,30.0,False
+Methods,Instrumentation (NEON Towers),71,2,loaded all data using the neonUtilities package in R (Table 2).,2.0,True
+Methods,Instrumentation (NEON Towers),72,2,Table 2. We used data from the N,2.0,True
+Methods,Instrumentation (NEON Towers),74,2025,00098.001 | (NEON (National Ecological Observatory Network) 2025a) |,2025.0,False
+Methods,Instrumentation (NEON Towers),75,2,| 2D wind speed and directio,2.0,True
+Methods,Instrumentation (NEON Towers),75,2025,00001.001 | (NEON (National Ecological Observatory Network) 2025b) |,2025.0,False
+Methods,Instrumentation (NEON Towers),76,2025,00024.001 | (NEON (National Ecological Observatory Network) 2025c) |,2025.0,False
+Methods,Instrumentation (NEON Towers),77,2025,00200.001 | (NEON (National Ecological Observatory Network) 2025d) |,2025.0,False
+Methods,Instrumentation (NEON Towers),78,2026,00096.001 | (NEON (National Ecological Observatory Network) 2026) |,2026.0,False
+Methods,Instrumentation (NEON Towers),79,2024,10066.001 | (NEON (National Ecological Observatory Network) 2024) |,2024.0,False
+Methods,Gradient Flux Method,81,2015,e CH4 concentrations at different heights (Sundqvist et al. 2015; Wu et al. 2015; Boliniu,2015.0,False
+Methods,Gradient Flux Method,81,2015,ions at different heights (Sundqvist et al. 2015; Wu et al. 2015; Bolinius et al. 2016; Z,2015.0,False
+Methods,Gradient Flux Method,81,2016,hts (Sundqvist et al. 2015; Wu et al. 2015; Bolinius et al. 2016; Zhao et al. 2019). The ,2016.0,False
+Methods,Gradient Flux Method,81,2019,al. 2015; Wu et al. 2015; Bolinius et al. 2016; Zhao et al. 2019). The GF method uses the,2019.0,False
+Methods,Gradient Flux Method,82,1,Eq. 1,1.0,True
+Methods,Gradient Flux Method,83,3,"turbulent flux (e.g., CH4), d is the dry air density (mol m-3), C is the scalar dry ai",3.0,False
+Methods,Gradient Flux Method,83,1,"y (mol m-3), C is the scalar dry air mixing ratio (μmol mol-1) at height z (m), and K ",1.0,True
+Methods,Gradient Flux Method,83,1,"mol mol-1) at height z (m), and K is eddy diffusivity (m2 s-1). Using dry air mixing r",1.0,True
+Methods,Gradient Flux Method,83,1970,"rmined from Monin-Obukhov similarity theory (Dyer and Hicks 1970) or, as suggested by Miy",1970.0,False
+Methods,Gradient Flux Method,83,2000,"ry (Dyer and Hicks 1970) or, as suggested by Miyata et al. (2000), from the friction velo",2000.0,False
+Methods,Gradient Flux Method,83,2000,ion velocity derived from a sonic anemometer (Miyata et al. 2000).,2000.0,False
+Methods,Modified Bowen Ratio,85,2,ated following the modified Bowen ratio (MBR) approach (Eq. 2) by expressing Eq. 1 for,2.0,True
+Methods,Modified Bowen Ratio,85,1,"dified Bowen ratio (MBR) approach (Eq. 2) by expressing Eq. 1 for two fluxes, F1 and F",1.0,True
+Methods,Modified Bowen Ratio,86,2,Eq. 2,2.0,True
+Methods,Modified Bowen Ratio,87,1997,"rom EC measurements, F2 can be determined (Moncrieff et al. 1997). Using the MBR method r",1997.0,False
+Methods,Modified Bowen Ratio,87,2003,"-scale fluxes for trace gases (e.g., methane (Werner et al. 2003; Zhao et al. 2019), hydr",2003.0,False
+Methods,Modified Bowen Ratio,87,2019,"trace gases (e.g., methane (Werner et al. 2003; Zhao et al. 2019), hydrogen (Meredith et ",2019.0,False
+Methods,Modified Bowen Ratio,87,2014,"r et al. 2003; Zhao et al. 2019), hydrogen (Meredith et al. 2014), carbonyl sulfide (Comm",2014.0,False
+Methods,Modified Bowen Ratio,87,2015,"en (Meredith et al. 2014), carbonyl sulfide (Commane et al. 2015), and mercury (Obrist et",2015.0,False
+Methods,Modified Bowen Ratio,87,2021,"l sulfide (Commane et al. 2015), and mercury (Obrist et al. 2021).",2021.0,False
+Methods,The Aerodynamic Method,90,3,Eq. 3,3.0,False
+Methods,The Aerodynamic Method,91,0.4,"all variables (H2O and CO2), the von Karman constant (k) is 0.4 (Stull 1988), u* is the ",0.4,True
+Methods,The Aerodynamic Method,91,1988,"es (H2O and CO2), the von Karman constant (k) is 0.4 (Stull 1988), u* is the friction vel",1988.0,False
+Methods,The Aerodynamic Method,91,2016,"y from the turbulence statistics (Pennypacker and Baldocchi 2016), and displacement heigh",2016.0,False
+Methods,The Aerodynamic Method,91,0.66,"d Baldocchi 2016), and displacement height was estimated as 0.66h. The фh (ζ ) is the sta",0.66,False
+Methods,The Aerodynamic Method,91,2018," function for CO2 and H2O, and is calculated as (Lee et al. 2018):",2018.0,False
+Methods,The Aerodynamic Method,92,-5,for -5 <  < 0:,-5.0,False
+Methods,The Aerodynamic Method,92,0,for -5 <  < 0:,0.0,False
+Methods,The Aerodynamic Method,94,0,for 0 <=  < 1:,0.0,False
+Methods,The Aerodynamic Method,94,1,for 0 <=  < 1:,1.0,True
+Methods,The Aerodynamic Method,98,9.8,"m the lowest tower height, g is gravitational acceleration (9.8 m s-2), and θv is the vi",9.8,False
+Methods,The Aerodynamic Method,98,2,"west tower height, g is gravitational acceleration (9.8 m s-2), and θv is the virtual ",2.0,True
+Methods,The Wind Profile Method,102,0.1,"erage wind speed, and  is the roughness length estimated as 0.1h.",0.1,True
+Methods,Filtering Gradient Fluxes,105,8,Eq. 8,8.0,False
+Methods,Filtering Gradient Fluxes,106,3,"andard deviation in △C. We used a conservative threshold of 3 at every site, based on ",3.0,False
+Methods,Filtering Gradient Fluxes,106,2005,hreshold (u*) defined for each site by AmeriFlux (Gu et al. 2005) at the top of the tower,2005.0,False
+Methods,Filtering Gradient Fluxes,106,2005,n shear-driven turbulent mixing was insufficient (Gu et al. 2005).,2005.0,False
+Methods,Filtering Gradient Fluxes,108,9,FCH4 = FTurbulent + Fstorage							Eq. 9,9.0,True
+Methods,Filtering Gradient Fluxes,109,30,"el CH4 flux products at three temporal scales: standardized 30-min flux rates, gap-fill",30.0,False
+Methods,Filtering Gradient Fluxes,110,30,For the mean 30-min (umol C m-2 s-1) flu,30.0,False
+Methods,Filtering Gradient Fluxes,110,2,"For the mean 30-min (umol C m-2 s-1) flux product, gradi",2.0,True
+Methods,Filtering Gradient Fluxes,110,1,"For the mean 30-min (umol C m-2 s-1) flux product, gradient ",1.0,True
+Methods,Filtering Gradient Fluxes,110,30,in a site-month. We then calculated site-level standardized 30-min flux rates by averag,30.0,False
+Methods,Filtering Gradient Fluxes,111,2,ur fluxes were summed to produce daily CH4 fluxes in mg C m-2 d-1. This approach uses ,2.0,True
+Methods,Filtering Gradient Fluxes,111,1,luxes were summed to produce daily CH4 fluxes in mg C m-2 d-1. This approach uses the ,1.0,True
+Methods,Filtering Gradient Fluxes,111,2,-half-hour bin dominated flux estimates (Supplementary Note 2). GF sites contributed o,2.0,True
+Methods,Filtering Gradient Fluxes,111,"1,345","upplementary Note 2). GF sites contributed observed days in 1,345 site-months (median 38 p",1345.0,False
+Methods,Filtering Gradient Fluxes,111,38,"ites contributed observed days in 1,345 site-months (median 38 per site; 30–38 sites in",38.0,False
+Methods,Filtering Gradient Fluxes,111,30,"ted observed days in 1,345 site-months (median 38 per site; 30–38 sites in each year), ",30.0,False
+Methods,Filtering Gradient Fluxes,111,38," observed days in 1,345 site-months (median 38 per site; 30–38 sites in each year), wit",38.0,False
+Methods,Filtering Gradient Fluxes,111,"1,097","overage in winter and summer, whereas EC towers contributed 1,097 site-months with at leas",1097.0,False
+Methods,Filtering Gradient Fluxes,111,10%,"ereas EC towers contributed 1,097 site-months with at least 10% of half-hours observed, ",10.0,False
+Methods,Filtering Gradient Fluxes,111,15,"hours observed, fewer of them in winter (Supplementary Fig. 15).",15.0,True
+Methods,Filtering Gradient Fluxes,112,2, annual budget across available years and reported in g C m-2 yr-1. We then used these,2.0,True
+Methods,Filtering Gradient Fluxes,112,1,al budget across available years and reported in g C m-2 yr-1. We then used these annu,1.0,True
+Methods,Filtering Gradient Fluxes,112,30,"ping variable for all final visual summaries, including the 30-min, daily, annual, diel",30.0,False
+Methods,Filtering Gradient Fluxes,112,8.9%,"ss all site-date half-hour slots used in the daily product, 8.9% of slots at the 42 GF si",8.9,False
+Methods,Filtering Gradient Fluxes,112,42,"-hour slots used in the daily product, 8.9% of slots at the 42 GF sites were observed d",42.0,True
+Methods,Filtering Gradient Fluxes,112,85.0%,"t, 8.9% of slots at the 42 GF sites were observed directly, 85.0% were filled from site-mo",85.0,True
+Methods,Filtering Gradient Fluxes,112,4.6%,"ved directly, 85.0% were filled from site-month-hour means, 4.6% from site-season-hour me",4.6,False
+Methods,Filtering Gradient Fluxes,112,1.1%,"om site-month-hour means, 4.6% from site-season-hour means, 1.1% from site-bi-season-hour",1.1,False
+Methods,Filtering Gradient Fluxes,112,0.4%,"season-hour means, 1.1% from site-bi-season-hour means, and 0.4% from site-annual-hour or",0.4,True
+Methods,Filtering Gradient Fluxes,112,2,m site-annual-hour or site-annual means (Supplementary Note 2).,2.0,True
+Methods,Filtering Gradient Fluxes,113,30, common do not affect the annual budgets. We gap-filled the 30-minute CH₄ data using a ,30.0,False
+Methods,Filtering Gradient Fluxes,113,2,d reanalysis covariates (Muñoz Sabater). Hourly ERA5 data — 2-meter air temperature (T,2.0,True
+Methods,Filtering Gradient Fluxes,113,0,"data — 2-meter air temperature (Tair), soil moisture (SVWC; 0-7 cm and 7-28 cm), soil ",0.0,False
+Methods,Filtering Gradient Fluxes,113,7,"ta — 2-meter air temperature (Tair), soil moisture (SVWC; 0-7 cm and 7-28 cm), soil te",7.0,True
+Methods,Filtering Gradient Fluxes,113,7,"ter air temperature (Tair), soil moisture (SVWC; 0-7 cm and 7-28 cm), soil temperature",7.0,True
+Methods,Filtering Gradient Fluxes,113,28,"r air temperature (Tair), soil moisture (SVWC; 0-7 cm and 7-28 cm), soil temperature (T",28.0,True
+Methods,Filtering Gradient Fluxes,113,30,rchive API for each NEON tower location and interpolated to 30-minute timestamps. Two R,30.0,False
+Methods,Filtering Gradient Fluxes,113,30,. Two RF models were then trained on the subset of observed 30-minute fluxes paired wit,30.0,False
+Methods,Filtering Gradient Fluxes,113,50,ion-level RF without SITE_ID used for sites with fewer than 50 observed paired records.,50.0,False
+Methods,Filtering Gradient Fluxes,113,500,"ith fewer than 50 observed paired records. Both models used 500 trees, a minimum node si",500.0,False
+Methods,Filtering Gradient Fluxes,113,"5,","records. Both models used 500 trees, a minimum node size of 5, and a subsampling fracti",5.0,False
+Methods,Filtering Gradient Fluxes,113,0.70,"es, a minimum node size of 5, and a subsampling fraction of 0.70, implemented via the ran",0.7,False
+Methods,Filtering Gradient Fluxes,113,7,"r package in R. Predictors included ERA5 climate variables, 7-day rolling means of tem",7.0,True
+Methods,Filtering Gradient Fluxes,113,2,ted whether it determines a site's sign (Supplementary Note 2). Refitting the gap fill,2.0,True
+Methods,Filtering Gradient Fluxes,113,42,"d separately at each site, gave the same annual sign at all 42 GF sites and the same si",42.0,True
+Methods,Filtering Gradient Fluxes,113,41,e annual sign at all 42 GF sites and the same site class at 41. A pooled weather-only m,41.0,True
+Methods,Filtering Gradient Fluxes,113,−1," from the mean flux, using fixed thresholds: strong sink (≤ −1 mg C m⁻² d⁻¹), weak sink",-1.0,True
+Methods,Filtering Gradient Fluxes,113,−1,"xed thresholds: strong sink (≤ −1 mg C m⁻² d⁻¹), weak sink (−1 to 0), weak source (0 to",-1.0,True
+Methods,Filtering Gradient Fluxes,113,0,"resholds: strong sink (≤ −1 mg C m⁻² d⁻¹), weak sink (−1 to 0), weak source (0 to 5) a",0.0,False
+Methods,Filtering Gradient Fluxes,113,0,"sink (≤ −1 mg C m⁻² d⁻¹), weak sink (−1 to 0), weak source (0 to 5) and strong source ",0.0,False
+Methods,Filtering Gradient Fluxes,113,5,"(≤ −1 mg C m⁻² d⁻¹), weak sink (−1 to 0), weak source (0 to 5) and strong source (> 5)",5.0,False
+Methods,Filtering Gradient Fluxes,113,5,"k sink (−1 to 0), weak source (0 to 5) and strong source (> 5). Day classes used obser",5.0,False
+Methods,Filtering Gradient Fluxes,113,6,strong source (> 5). Day classes used observed days only (≥ 6 measured half-hours at G,6.0,False
+Methods,Filtering Gradient Fluxes,113,50%, observed days only (≥ 6 measured half-hours at GF sites; ≥ 50% of half-hours at EC towe,50.0,False
+Methods,Filtering Gradient Fluxes,113,10%,th classes used site-months with sufficient observations (≥ 10% of half-hours at EC towe,10.0,False
+Methods,Filtering Gradient Fluxes,114,3,ere also representative of upland ecosystems. We identified 3 validation towers: SE-St,3.0,False
+Methods,Filtering Gradient Fluxes,114,2014,land ecosystems. We identified 3 validation towers: SE-Sto (2014-2017) (Łakomiec et al. 2,2014.0,False
+Methods,Filtering Gradient Fluxes,114,2017,"ecosystems. We identified 3 validation towers: SE-Sto (2014-2017) (Łakomiec et al. 2021),",2017.0,False
+Methods,Filtering Gradient Fluxes,114,2021,"ed 3 validation towers: SE-Sto (2014-2017) (Łakomiec et al. 2021), SE-Svb (2019) (Chi et ",2021.0,False
+Methods,Filtering Gradient Fluxes,114,2019," towers: SE-Sto (2014-2017) (Łakomiec et al. 2021), SE-Svb (2019) (Chi et al. 2020), and ",2019.0,False
+Methods,Filtering Gradient Fluxes,114,2020,"014-2017) (Łakomiec et al. 2021), SE-Svb (2019) (Chi et al. 2020), and US-Uaf (2014-2019)",2020.0,False
+Methods,Filtering Gradient Fluxes,114,2014," et al. 2021), SE-Svb (2019) (Chi et al. 2020), and US-Uaf (2014-2019) (Iwata et al. 2015",2014.0,False
+Methods,Filtering Gradient Fluxes,114,2019,"l. 2021), SE-Svb (2019) (Chi et al. 2020), and US-Uaf (2014-2019) (Iwata et al. 2015). Bo",2019.0,False
+Methods,Filtering Gradient Fluxes,114,2015,"19) (Chi et al. 2020), and US-Uaf (2014-2019) (Iwata et al. 2015). Both SE-Svb and SE-Sto",2015.0,False
+Methods,Filtering Gradient Fluxes,114,1,af). Validation tower ecosystems had canopies ranging from <1 meter in the mire to ~3 ,1.0,True
+Methods,Filtering Gradient Fluxes,114,3,osystems had canopies ranging from <1 meter in the mire to ~3 meters in the black spru,3.0,False
+Methods,Filtering Gradient Fluxes,114,18, mire to ~3 meters in the black spruce forest of US-Uaf and 18-22 meters in the mixed c,18.0,True
+Methods,Filtering Gradient Fluxes,114,22,re to ~3 meters in the black spruce forest of US-Uaf and 18-22 meters in the mixed coni,22.0,False
+Methods,Filtering Gradient Fluxes,114,8,"s at the NEON sites. As a result, tower heights ranged from 8 meters to 150 m. The tow",8.0,False
+Methods,Filtering Gradient Fluxes,114,150,"N sites. As a result, tower heights ranged from 8 meters to 150 m. The tower SE-Svb is a",150.0,False
+Methods,Filtering Gradient Fluxes,114,85,"l tower equipped with EC instrumentation at an elevation of 85 m, capable of making lan",85.0,True
+Methods,Filtering Gradient Fluxes,114,90%,urements of gas exchange (with a flux footprint comprising ~90% forest and 10% mire). Va,90.0,True
+Methods,Filtering Gradient Fluxes,114,10%, exchange (with a flux footprint comprising ~90% forest and 10% mire). Validation towers,10.0,False
+Methods,Filtering Gradient Fluxes,114,3, gradient fluxes compare with EC fluxes (Supplementary Note 3). We used the same data ,3.0,False
+Methods,Filtering Gradient Fluxes,115,2021," also incorporated fluxes from FLUXNET-CH4 (Delwiche et al. 2021), independent towers (We",2021.0,False
+Methods,Filtering Gradient Fluxes,115,2003,"4 (Delwiche et al. 2021), independent towers (Werner et al. 2003; Smeets et al. 2009; Sch",2003.0,False
+Methods,Filtering Gradient Fluxes,115,2009,"021), independent towers (Werner et al. 2003; Smeets et al. 2009; Schrier-Uijl et al. 201",2009.0,False
+Methods,Filtering Gradient Fluxes,115,2010,Werner et al. 2003; Smeets et al. 2009; Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang,2010.0,False
+Methods,Filtering Gradient Fluxes,115,2012, Smeets et al. 2009; Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang et al. 2013; Yu et,2012.0,False
+Methods,Filtering Gradient Fluxes,115,2013,9; Schrier-Uijl et al. 2010; Zhang et al. 2012; Wang et al. 2013; Yu et al. 2013; Shoemak,2013.0,False
+Methods,Filtering Gradient Fluxes,115,2013,et al. 2010; Zhang et al. 2012; Wang et al. 2013; Yu et al. 2013; Shoemaker et al. 2014; ,2013.0,False
+Methods,Filtering Gradient Fluxes,115,2014,l. 2012; Wang et al. 2013; Yu et al. 2013; Shoemaker et al. 2014; Sundqvist et al. 2015; ,2014.0,False
+Methods,Filtering Gradient Fluxes,115,2015,13; Yu et al. 2013; Shoemaker et al. 2014; Sundqvist et al. 2015; Zhao et al. 2019; Hill ,2015.0,False
+Methods,Filtering Gradient Fluxes,115,2019,; Shoemaker et al. 2014; Sundqvist et al. 2015; Zhao et al. 2019; Hill and Vargas 2022) a,2019.0,False
+Methods,Filtering Gradient Fluxes,115,2022,4; Sundqvist et al. 2015; Zhao et al. 2019; Hill and Vargas 2022) and chamber-based fluxe,2022.0,False
+Methods,Filtering Gradient Fluxes,115,1983,d chamber-based fluxes for upland ecosystems (Keller et al. 1983; Seiler et al. 1984; Ste,1983.0,False
+Methods,Filtering Gradient Fluxes,115,1984,es for upland ecosystems (Keller et al. 1983; Seiler et al. 1984; Steudler et al. 1989; S,1984.0,False
+Methods,Filtering Gradient Fluxes,115,1989,ms (Keller et al. 1983; Seiler et al. 1984; Steudler et al. 1989; Scharffe et al. 1990; Y,1989.0,False
+Methods,Filtering Gradient Fluxes,115,1990,; Seiler et al. 1984; Steudler et al. 1989; Scharffe et al. 1990; Yavitt et al. 1990; Kel,1990.0,False
+Methods,Filtering Gradient Fluxes,115,1990,; Steudler et al. 1989; Scharffe et al. 1990; Yavitt et al. 1990; Keller et al. 1990; Mos,1990.0,False
+Methods,Filtering Gradient Fluxes,115,1990,89; Scharffe et al. 1990; Yavitt et al. 1990; Keller et al. 1990; Mosier et al. 1991; Wha,1990.0,False
+Methods,Filtering Gradient Fluxes,115,1991,1990; Yavitt et al. 1990; Keller et al. 1990; Mosier et al. 1991; Whalen et al. 1991; Cri,1991.0,False
+Methods,Filtering Gradient Fluxes,115,1991,1990; Keller et al. 1990; Mosier et al. 1991; Whalen et al. 1991; Crill 1991; Striegl et ,1991.0,False
+Methods,Filtering Gradient Fluxes,115,1991, et al. 1990; Mosier et al. 1991; Whalen et al. 1991; Crill 1991; Striegl et al. 1992; Ad,1991.0,False
+Methods,Filtering Gradient Fluxes,115,1992,et al. 1991; Whalen et al. 1991; Crill 1991; Striegl et al. 1992; Adamsen and King 1993; ,1992.0,False
+Methods,Filtering Gradient Fluxes,115,1993,al. 1991; Crill 1991; Striegl et al. 1992; Adamsen and King 1993; Yavitt et al. 1995; Smi,1993.0,False
+Methods,Filtering Gradient Fluxes,115,1995,; Striegl et al. 1992; Adamsen and King 1993; Yavitt et al. 1995; Smith et al. 2000; von ,1995.0,False
+Methods,Filtering Gradient Fluxes,115,2000,92; Adamsen and King 1993; Yavitt et al. 1995; Smith et al. 2000; von Fischer and Hedin 2,2000.0,False
+Methods,Filtering Gradient Fluxes,115,2002,avitt et al. 1995; Smith et al. 2000; von Fischer and Hedin 2002b; Whalen 2005; Teh et al,2002.0,False
+Methods,Filtering Gradient Fluxes,115,2005,995; Smith et al. 2000; von Fischer and Hedin 2002b; Whalen 2005; Teh et al. 2005; Groffm,2005.0,False
+Methods,Filtering Gradient Fluxes,115,2005, 2000; von Fischer and Hedin 2002b; Whalen 2005; Teh et al. 2005; Groffman and Pouyat 200,2005.0,False
+Methods,Filtering Gradient Fluxes,115,2009,in 2002b; Whalen 2005; Teh et al. 2005; Groffman and Pouyat 2009; Turetsky et al. 2014; T,2009.0,False
+Methods,Filtering Gradient Fluxes,115,2014, Teh et al. 2005; Groffman and Pouyat 2009; Turetsky et al. 2014; Treat et al. 2014; Angl,2014.0,False
+Methods,Filtering Gradient Fluxes,115,2014,roffman and Pouyat 2009; Turetsky et al. 2014; Treat et al. 2014; Angle et al. 2017; Jian,2014.0,False
+Methods,Filtering Gradient Fluxes,115,2017,2009; Turetsky et al. 2014; Treat et al. 2014; Angle et al. 2017; Jiang et al. 2026)(Kell,2017.0,False
+Methods,Filtering Gradient Fluxes,115,2026,l. 2014; Treat et al. 2014; Angle et al. 2017; Jiang et al. 2026)(Keller et al. 1983; Sei,2026.0,False
+Methods,Filtering Gradient Fluxes,115,1983,. 2014; Angle et al. 2017; Jiang et al. 2026)(Keller et al. 1983; Seiler et al. 1984; Ste,1983.0,False
+Methods,Filtering Gradient Fluxes,115,1984, 2017; Jiang et al. 2026)(Keller et al. 1983; Seiler et al. 1984; Steudler et al. 1989; S,1984.0,False
+Methods,Filtering Gradient Fluxes,115,1989,26)(Keller et al. 1983; Seiler et al. 1984; Steudler et al. 1989; Scharffe et al. 1990; Y,1989.0,False
+Methods,Filtering Gradient Fluxes,115,1990,; Seiler et al. 1984; Steudler et al. 1989; Scharffe et al. 1990; Yavitt et al. 1990; Kel,1990.0,False
+Methods,Filtering Gradient Fluxes,115,1990,; Steudler et al. 1989; Scharffe et al. 1990; Yavitt et al. 1990; Keller et al. 1990; Mos,1990.0,False
+Methods,Filtering Gradient Fluxes,115,1990,89; Scharffe et al. 1990; Yavitt et al. 1990; Keller et al. 1990; Mosier et al. 1991; Wha,1990.0,False
+Methods,Filtering Gradient Fluxes,115,1991,1990; Yavitt et al. 1990; Keller et al. 1990; Mosier et al. 1991; Whalen et al. 1991; Cri,1991.0,False
+Methods,Filtering Gradient Fluxes,115,1991,1990; Keller et al. 1990; Mosier et al. 1991; Whalen et al. 1991; Crill 1991; Striegl et ,1991.0,False
+Methods,Filtering Gradient Fluxes,115,1991, et al. 1990; Mosier et al. 1991; Whalen et al. 1991; Crill 1991; Striegl et al. 1992; Ad,1991.0,False
+Methods,Filtering Gradient Fluxes,115,1992,et al. 1991; Whalen et al. 1991; Crill 1991; Striegl et al. 1992; Adamsen and King 1993; ,1992.0,False
+Methods,Filtering Gradient Fluxes,115,1993,al. 1991; Crill 1991; Striegl et al. 1992; Adamsen and King 1993; Yavitt et al. 1995; Smi,1993.0,False
+Methods,Filtering Gradient Fluxes,115,1995,; Striegl et al. 1992; Adamsen and King 1993; Yavitt et al. 1995; Smith et al. 2000; von ,1995.0,False
+Methods,Filtering Gradient Fluxes,115,2000,92; Adamsen and King 1993; Yavitt et al. 1995; Smith et al. 2000; von Fischer and Hedin 2,2000.0,False
+Methods,Filtering Gradient Fluxes,115,2002,avitt et al. 1995; Smith et al. 2000; von Fischer and Hedin 2002b; Whalen 2005; Teh et al,2002.0,False
+Methods,Filtering Gradient Fluxes,115,2005,995; Smith et al. 2000; von Fischer and Hedin 2002b; Whalen 2005; Teh et al. 2005; Groffm,2005.0,False
+Methods,Filtering Gradient Fluxes,115,2005, 2000; von Fischer and Hedin 2002b; Whalen 2005; Teh et al. 2005; Groffman and Pouyat 200,2005.0,False
+Methods,Filtering Gradient Fluxes,115,2009,in 2002b; Whalen 2005; Teh et al. 2005; Groffman and Pouyat 2009; Turetsky et al. 2014; T,2009.0,False
+Methods,Filtering Gradient Fluxes,115,2014, Teh et al. 2005; Groffman and Pouyat 2009; Turetsky et al. 2014; Treat et al. 2014; Angl,2014.0,False
+Methods,Filtering Gradient Fluxes,115,2014,"roffman and Pouyat 2009; Turetsky et al. 2014; Treat et al. 2014; Angle et al. 2017), and",2014.0,False
+Methods,Filtering Gradient Fluxes,115,2017,"2009; Turetsky et al. 2014; Treat et al. 2014; Angle et al. 2017), and upland methane oxi",2017.0,False
+Methods,Filtering Gradient Fluxes,115,2018,om the soil methanotrophy model MeMo (Murguia-Flores et al. 2018). Literature values for ,2018.0,False
+Methods,Filtering Gradient Fluxes,116,2,the patterns observed across NEON sites (Supplementary Note 2). We ensured that the an,2.0,True
+Methods,Filtering Gradient Fluxes,116,2, not materially affect the conclusions (Supplementary Notes 2–4 and 8). Storage was la,2.0,True
+Methods,Filtering Gradient Fluxes,116,4,ot materially affect the conclusions (Supplementary Notes 2–4 and 8). Storage was larg,4.0,False
+Methods,Filtering Gradient Fluxes,116,8,erially affect the conclusions (Supplementary Notes 2–4 and 8). Storage was large at t,8.0,False
+Methods,Filtering Gradient Fluxes,116,2, lookup-table gap fills at all GF sites (Supplementary Note 2).,2.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",118,29," NEON GF sites, we compiled ecosystem-scale CH₄ fluxes from 29 upland EC towers (AmeriF",29.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",118,9,"w the measurement height (SCH4), matching the GF total (Eq. 9). We used reported SCH4 ",9.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",118,17,"CH₄ concentration at the measurement height (ρ_air·z·ΔC/Δt; 17 towers, with heights fro",17.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",118,0.25,", so we used their turbulent flux. Mean storage was at most 0.25 mg C m⁻² d⁻¹ in magnitud",0.25,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",118,71,umes from adjacent natural-gas well pads. The final set had 71 upland sites (42 GF and ,71.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",118,42,t natural-gas well pads. The final set had 71 upland sites (42 GF and 29 EC). In all cr,42.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",118,29,gas well pads. The final set had 71 upland sites (42 GF and 29 EC). In all cross-site t,29.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",118,25,"s (42 GF and 29 EC). In all cross-site tests, towers within 25 km of each other were he",25.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,36,We used the MeMo v1.0 soil methanotrophy model 36 as the soil-sink baselin,36.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,2," land cover and climate: forests to boreal evergreen (MAT < 2 °C), tropical evergreen ",2.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,20,"to boreal evergreen (MAT < 2 °C), tropical evergreen (MAT > 20 °C and MAP ≥ 1,500 mm), ",20.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,"1,500","een (MAT < 2 °C), tropical evergreen (MAT > 20 °C and MAP ≥ 1,500 mm), tropical deciduous ",1500.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,20,"(MAT > 20 °C and MAP ≥ 1,500 mm), tropical deciduous (MAT > 20 °C and MAP < 1,500 mm) o",20.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,"1,500"," MAP ≥ 1,500 mm), tropical deciduous (MAT > 20 °C and MAP < 1,500 mm) or temperate deciduo",1500.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,20,or temperate deciduous forest; grasslands to savanna (MAT > 20 °C) or grassland/steppe;,20.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,9,to open shrubland; and tundra to tundra (Supplementary Note 9; Supplementary Table 7).,9.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,7,tundra to tundra (Supplementary Note 9; Supplementary Table 7). We chose MeMo over cha,7.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",119,−36.8, lie near a tower; its global total over our upland domain (−36.8 Tg CH₄ yr⁻¹) is close to,-36.8,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",120,1,rea index (including wetland and open-water fraction within 1 km from 10 m ESA WorldCo,1.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",120,10,"(including wetland and open-water fraction within 1 km from 10 m ESA WorldCover, root-z",10.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,10," the MeMo soil sink plus two non-negative enhancements (Eq. 10): wet-area hot spots, pr",10.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,1,"t-area hot spots, proportional to the wet fraction W within 1 km; and a vegetation-ass",1.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,15,"n. Both terms share a temperature response f(T) = Q10^((T − 15)/10), set to 0.1 when mo",15.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,10,"oth terms share a temperature response f(T) = Q10^((T − 15)/10), set to 0.1 when monthl",10.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,0.1,"are a temperature response f(T) = Q10^((T − 15)/10), set to 0.1 when monthly mean air te",0.1,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,0,"/10), set to 0.1 when monthly mean air temperature is below 0 °C. Coefficients (a, c₁,",0.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,0,"an air temperature is below 0 °C. Coefficients (a, c₁, c₂ ≥ 0; Q10 ≥ 1) were fitted by",0.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,1,"mperature is below 0 °C. Coefficients (a, c₁, c₂ ≥ 0; Q10 ≥ 1) were fitted by robust l",1.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",121,"3,900","were fitted by robust least squares (soft-L1 loss) to about 3,900 site-months, with each s",3900.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",122,0.5,weak-source site is predicted higher than a weak-sink site; 0.5 is no separation). Coeff,0.5,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",122,200,e; 0.5 is no separation). Coefficient uncertainty came from 200 bootstrap refits resampl,200.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,"6,000","For global estimates we drew 6,000 area-weighted points ove",6000.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,"4,537","s we drew 6,000 area-weighted points over land and kept the 4,537 points whose dominant ES",4537.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,1,"int we extracted the wetland and open-water fraction within 1 km (WorldCover, 10 m), m",1.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,10,"he wetland and open-water fraction within 1 km (WorldCover, 10 m), monthly relative LAI",10.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,2020,"m (WorldCover, 10 m), monthly relative LAI (MODIS MCD15A2H, 2020), root depth and water-t",2020.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,"365,","g C m⁻² d⁻¹ were converted to Tg CH₄ yr⁻¹ by multiplying by 365, the point area, 10⁻¹⁵ an",365.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,10,"erted to Tg CH₄ yr⁻¹ by multiplying by 365, the point area, 10⁻¹⁵ and 16.04/12.01.",10.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,16.04,"g CH₄ yr⁻¹ by multiplying by 365, the point area, 10⁻¹⁵ and 16.04/12.01.",16.04,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",124,12.01,"yr⁻¹ by multiplying by 365, the point area, 10⁻¹⁵ and 16.04/12.01.",12.01,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,"78,","issions, which the GMB computes on the WAD2M wetland extent 78, we removed WAD2M wetland",78.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,1,"rom the upland domain. Each point's area was multiplied by (1 − Fw), where Fw is the 2",1.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,2000,"ch point's area was multiplied by (1 − Fw), where Fw is the 2000–2020 annual-mean WAD2M i",2000.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,2020,"int's area was multiplied by (1 − Fw), where Fw is the 2000–2020 annual-mean WAD2M inunda",2020.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,0.25,"s the 2000–2020 annual-mean WAD2M inundated fraction of its 0.25° cell, and wet-area hot ",0.25,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,"0,","ot spots counted only wet cover in excess of Fw (W_ex = max(0, W − Fw)). This removed 3",0.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,3.4,"cover in excess of Fw (W_ex = max(0, W − Fw)). This removed 3.4 of 96.1 million km², lea",3.4,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,96.1,"n excess of Fw (W_ex = max(0, W − Fw)). This removed 3.4 of 96.1 million km², leaving 92.",96.1,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",125,92.6,"(0, W − Fw)). This removed 3.4 of 96.1 million km², leaving 92.6 million km² of non-cropl",92.6,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",126,200,"he global terms component by component: model coefficients (200 site-group bootstraps), ",200.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",126,100,"mber, one height pair and approach, from the ensemble mean; 100 refits), interannual var",100.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",126,100,"ts), interannual variability (years resampled within sites, 100 refits), MeMo class valu",100.0,True
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",126,6,", years and GF ensemble members jointly (Supplementary Note 6). We did not apply a GF–",6.0,False
+Methods,"Eddy-covariance towers, soil-sink baseline and enhancement model",126,3,GF–EC offset from the validation towers (Supplementary Note 3). Two extrapolation scen,3.0,False
+Methods,Departure from the soil sink,128,9,0 uptake for the site's ecosystem class (Supplementary Note 9). Three site terms were ,9.0,True
+Methods,Departure from the soil sink,128,1,"s, the fraction of herbaceous wetland and open water within 1 km of the tower (ESA Wor",1.0,True
+Methods,Departure from the soil sink,128,10,"nd and open water within 1 km of the tower (ESA WorldCover, 10 m), as the wet area that",10.0,False
+Methods,Departure from the soil sink,128,1,"ation, as productivity; and their product. Wet cover within 1 km had also been the str",1.0,True
+Methods,Departure from the soil sink,128,15,oduct. Wet cover within 1 km had also been the strongest of 15 wetness and vegetation v,15.0,True
+Methods,Observed site-months,130,30,nce fluxes with storage) and kept site-months with at least 30 measured half-hours on a,30.0,False
+Methods,Observed site-months,130,3,ite-months with at least 30 measured half-hours on at least 3 days. Where all four 6-h,3.0,False
+Methods,Observed site-months,130,6,t 30 measured half-hours on at least 3 days. Where all four 6-h blocks of the day were,6.0,False
+Methods,Observed site-months,130,98.6%," 3 days. Where all four 6-h blocks of the day were sampled (98.6% of site-months), the mon",98.6,True
+Methods,Observed site-months,130,240,all AmeriFlux soil-moisture sensors in months with at least 240 valid half-hours). Missi,240.0,False
+Methods,Observed site-months,130,12,mean and standard deviation over months with both (at least 12); sites without enough t,12.0,True
+Methods,Observed site-months,130,17, 12); sites without enough tower data used ERA5-Land alone (17 of 71 sites). Soil moist,17.0,True
+Methods,Observed site-months,130,71,sites without enough tower data used ERA5-Land alone (17 of 71 sites). Soil moisture wa,71.0,False
+Methods,Observed site-months,130,"1,","sites). Soil moisture was divided by porosity and capped at 1, and the fraction of wetl",1.0,True
+Methods,Observed site-months,130,1,"ped at 1, and the fraction of wetland and open water within 1 km was counted as satura",1.0,True
+Methods,Observed site-months,130,1,thin 1 km was counted as saturated: wetness = saturation + (1 − saturation) × wet cove,1.0,True
+Methods,Observed site-months,130,0, × wet cover. Frozen months have mean air temperature below 0 °C and leaf-on months re,0.0,False
+Methods,Observed site-months,130,0.5,ir temperature below 0 °C and leaf-on months relative LAI ≥ 0.5.,0.5,False
+Methods,Statistical analysis,132,1,"asinh(departure) over its observed site-months, weighted by 1/(SE² + τ²) with the betw",1.0,True
+Methods,Statistical analysis,132,"1,000","e fixed effects and site-clustered standard errors and with 1,000 bootstrap resamples of s",1000.0,False
+Methods,Statistical analysis,132,5%,ite-clustered errors. Rain events were days in a site's top 5% of daily ERA5-Land preci,5.0,False
+Methods,Statistical analysis,132,1, 5% of daily ERA5-Land precipitation after five dry days (< 1 mm); we compared mean da,1.0,True
+Methods,Statistical analysis,132,10, five dry days (< 1 mm); we compared mean daily flux in the 10 days after with the 5 da,10.0,False
+Methods,Statistical analysis,132,5,; we compared mean daily flux in the 10 days after with the 5 days before (at least th,5.0,False
+Methods,Gradient-flux offset sensitivity,134,−3,"(site means and observed site-months) by fixed amounts from −3 to +2 mg C m⁻² d⁻¹, leav",-3.0,False
+Methods,Gradient-flux offset sensitivity,134,+2,"means and observed site-months) by fixed amounts from −3 to +2 mg C m⁻² d⁻¹, leaving ed",2.0,True
+Methods,Global thought experiment,136,"4,537","The global scenarios use the 4,537 area-weighted upland poi",4537.0,False
+Methods,Global thought experiment,136,"6,","and the wet-area and vegetation terms of Supplementary Note 6, with no refitting. Fluxe",6.0,False
+Methods,Global thought experiment,136,"365,","g C m⁻² d⁻¹ were converted to Tg CH₄ yr⁻¹ by multiplying by 365, the upland area of each ",365.0,False
+Methods,Global thought experiment,136,10," yr⁻¹ by multiplying by 365, the upland area of each point, 10⁻¹⁵ and 16.04/12.01. Scen",10.0,False
+Methods,Global thought experiment,136,16.04,"ultiplying by 365, the upland area of each point, 10⁻¹⁵ and 16.04/12.01. Scenarios apply t",16.04,False
+Methods,Global thought experiment,136,12.01,"ying by 365, the upland area of each point, 10⁻¹⁵ and 16.04/12.01. Scenarios apply the ter",12.01,False
+Methods,Site representativeness,138,71,We evaluated how well the 71 towers represent global ,71.0,False
+Methods,Site representativeness,138,132,global uplands with an area-of-applicability (AOA) analysis 132 in the model's own predi,132.0,False
+Methods,Site representativeness,138,1,"132 in the model's own predictor space: wet fraction within 1 km, root reach, mean rel",1.0,True
+Methods,Site representativeness,138,65,nside the AOA if its nearest-neighbour distance to a tower (65 towers with complete pre,65.0,True
+Methods,Site representativeness,138,95, a tower (65 towers with complete predictors) was below the 95th percentile of tower-to,95.0,False
+Methods,Site representativeness,138,8,he AOA by continent and ecosystem type (Supplementary Table 8).,8.0,False
+Methods,Site representativeness,140,"1929393,","p funded by the National Science Foundation under grant DEB#1929393, through the Long Term Ec",1929393.0,False
+Methods,Site representativeness,140,2047687,"DER were supported by the National Science Foundation (#DEB-2047687), the Yale School of the",2047687.0,False
+Methods,Site representativeness,140,2139841,tural Carbon Capture; SJ was supported by an NSF GRFP (#DGE-2139841); ARD acknowledges suppo,2139841.0,False
+Methods,Site representativeness,140,2025982,from the DOE Ameriflux Management Project and NSF LTER #DEB-2025982. Data at SE-Sto and SE-S,2025982.0,False
+Methods,Site representativeness,140,2015,"he Swedish Research Council and consortium partners (grants 2015-06020, 2017-00635, 2019-",2015.0,False
+Methods,Site representativeness,140,"06020,","edish Research Council and consortium partners (grants 2015-06020, 2017-00635, 2019-00205).",6020.0,False
+Methods,Site representativeness,140,2017,"esearch Council and consortium partners (grants 2015-06020, 2017-00635, 2019-00205). The ",2017.0,False
+Methods,Site representativeness,140,"00635,","ch Council and consortium partners (grants 2015-06020, 2017-00635, 2019-00205). The Arctic ",635.0,False
+Methods,Site representativeness,140,2019,"cil and consortium partners (grants 2015-06020, 2017-00635, 2019-00205). The Arctic Chall",2019.0,False
+Methods,Site representativeness,140,00205,"nd consortium partners (grants 2015-06020, 2017-00635, 2019-00205). The Arctic Challenge f",205.0,False

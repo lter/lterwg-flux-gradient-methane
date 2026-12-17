@@ -63,6 +63,34 @@ Steps 01–03 (Nov 2026) run on the v3b gradient fluxes (`NEON_GradientFlux_EDI_
 
 Deprecated scripts have been moved to `workflows/depreciaded/` and are not part of the active workflow.
 
+## Revision analyses (Nature Communications, Nov–Dec 2026)
+
+The revised manuscript ("Ecosystem-scale methane fluxes in terrestrial uplands diverge from soil-sink
+expectations") no longer uses the random-forest upscaling of steps 12–14. Its results come from the
+analyses in `workflows/review_stage1/` (mostly Python), which take the v3b NEON products from steps
+01–06 and add 29 upland eddy-covariance towers, the MeMo soil-sink baseline, the soil-sink-plus-enhancement
+model (Eq. 10) and the global upland terms (Table 1). `workflows/review_stage1/README.md` maps each folder to
+the figures, tables and Supplementary Notes it produces, gives the run order for the global budget, and
+records which manuscript numbers were checked against the outputs.
+
+- Scripts were written in a cloud workspace and still use `/home/claude/...` paths; inputs and outputs are on
+  the lab server at `/Volumes/MaloneLab/Research/FluxGradient/METHANE_v3b_bouchet/review_stage1/` (a snapshot of
+  the total-flux workspace is `ec_storage/products/total_flux_products.tar.gz` there).
+- `figures_final/scripts/` makes the final Figs 1–5 and supplementary figures;
+  `fig3_soilsink_benchmarks/make_fig3_long.py` builds the Fig. 3 input from SMUD, MeMo and the tower means.
+- `memo_baseline/enhancement/*_totalflux.*` are the logs of the total-flux model fit and leave-one-site-out test.
+- Steps 12–14, 16, 17 and 19 below are kept for the first submission and the response to reviewers.
+
+Diagnostics added for the revision: `workflows/check/SNR_SE_test/` (SD vs SE signal-to-noise filters for CH4 and
+the no-EC pair rule) and `workflows/check/flow.compare.CH4.old_new.R` (May vs Oct 2026 CH4 gradient fluxes).
+
+Superseded copies are in `workflows/depreciaded/`: `review_stage1/` (34 earlier versions of revision
+scripts), `scripts_20261111/` (Nov 11 copies of steps 06, 08 and 17) and `ch4_pair_rule_patch_20261028/`
+(Oct 28 patch of steps 02 and 03, now part of those scripts).
+
+Scripts for the v3b EDI dataset and the CO2/H2O evaluation (on the server under `EDI_v3b_scripts/` and the
+top-level `*_v3b` run scripts) belong to `lterwg-flux-gradient` and `lterwg-flux-gradient-eval`, not this repo.
+
 ## Validation Workflow
 
 The validation pipeline is independent of the main workflow and lives in `workflows/Validation/`. It tests the flux-gradient method against co-located eddy-covariance measurements at three tower sites: SE-Sto (subarctic peat mire, Sweden), SE-Svb (boreal forest with a tall atmospheric profile tower, Sweden), and US-Uaf (boreal black spruce forest over permafrost, Alaska).
@@ -91,6 +119,7 @@ workflows/
   13alt_*, 14alt_*.R    # Alternative non-RF upscaling scripts (not in main workflow)
   Validation/           # Independent validation pipeline (steps 01-02b, 05-07)
   check/                # QC audit scripts and diagnostic figures
+  review_stage1/        # Revision analyses (Python) behind the revised manuscript; see its README
   depreciaded/          # Archived scripts no longer used in any workflow
 functions/              # Shared R functions sourced by workflow scripts
 exploratory/            # Exploratory analyses (not part of main workflow)

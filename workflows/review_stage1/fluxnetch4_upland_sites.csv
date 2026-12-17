@@ -1,0 +1,13 @@
+SITE_ID,SITE_NAME,IGBP,LOCATION_LAT,LOCATION_LONG,MAT,MAP,method,flag
+AT-Neu,Neustift,GRA,47.1167,11.3175,6.5,852.0,EC,
+CH-Cha,Chamau,GRA,47.2102,8.4104,9.5,1136.0,EC,
+CH-Dav,Davos,ENF,46.8153,9.8559,2.8,1062.0,EC,
+FI-Hyy,Hyytiala,ENF,61.8474,24.2948,3.8,709.0,EC,
+RU-Cok,Chokurdakh,OSH,70.8291,147.4943,-14.3,232.0,EC,tundra
+RU-Fy2,Fyodorovskoye dry spruce,ENF,56.4476,32.9019,4.39,668.53,EC,
+US-BZS,Bonanza Creek Black Spruce,ENF,64.6963,-148.3235,-2.4,274.0,EC,permafrost black spruce
+US-EML,"Eight Mile Lake Permafrost thaw gradient, Healy Alaska.",OSH,63.8784,-149.2536,-1.0,378.0,EC,tundra
+US-Ho1,Howland Forest (main tower),ENF,45.2041,-68.7402,5.27,1070.0,EC,
+US-NGC,NGEE Arctic Council,GRA,64.8618,-163.7002,,,EC,tundra
+US-PFa,Park Falls/WLEF,MF,45.9459,-90.2723,4.33,823.0,EC,tall tower; wetland in footprint
+US-Uaf,"University of Alaska, Fairbanks",ENF,64.8663,-147.8555,-2.9,263.0,EC,also validation tower

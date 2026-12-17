@@ -1,0 +1,12 @@
+full fit a_wetland c_root c_wetplant q10: [35.574 12.501  0.     1.   ]
+                 obs            S         pred         resid       
+                mean median  mean median  mean median   mean median
+cls                                                                
+strong sink    -2.75  -1.84 -0.64  -0.66  0.41   0.30  -3.16  -2.65
+strong source  15.63   9.30 -0.76  -0.66  4.13   0.59  11.50   7.73
+weak sink      -0.52  -0.48 -0.78  -0.73 -0.05  -0.33  -0.47  -0.28
+weak source     2.22   2.18 -0.66  -0.66  0.67   0.24   1.54   1.52
+boot params 2.5/50/97.5:
+[[19.862  1.35   0.     1.   ]
+ [35.551 12.58   0.     1.   ]
+ [70.467 18.226 27.452  3.403]]

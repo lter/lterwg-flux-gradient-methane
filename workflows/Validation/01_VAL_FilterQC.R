@@ -1,19 +1,23 @@
 #flow.filter.validation
 # -------------- Change this stuff -------------
 # Add all sites here:
-metadata <- read.csv('/Volumes/MaloneLab/Research/FluxGradient/metadata_validation.csv') # has a list of all the sites
+# Paths come from workflows/stageA/config_stageA.R when run through run_stageA.R; the defaults below
+# keep the old interactive use working.
+if (!exists("localdir")) localdir <- Sys.getenv("LOCALDIR_FLUXGRADIENT", "/Volumes/MaloneLab/Research/FluxGradient")
+metadata <- read.csv(file.path(localdir, "metadata_validation.csv")) # has a list of all the sites
 
-# Add local directory for downloaded data here:
-DirRepo <-  "/Users/sm3466/Library/CloudStorage/Dropbox-YSE/Sparkle Malone/Research/FluxGradient/lterwg-flux-gradient"
+# Sibling repository with helper functions (DirRepo); set in config_stageA.R
+if (!exists("DirRepo")) DirRepo <- Sys.getenv("DIRREPO_FG", file.path(dirname(DirRepo.ch4), "lterwg-flux-gradient"))
 
 setwd(DirRepo.ch4)
-datadir <- '/Volumes/MaloneLab/Research/FluxGradient/FluxData' # MaloneLab Server
+datadir <- Sys.getenv("VAL_FLUXDATA_DIR", file.path(localdir, "FluxData")) # raw validation-tower gradient data
 
-DnldFromGoogleDrive <- FALSE # Enter TRUE to grab files listed in dnld_files from Google Drive. Enter FALSE if you have the most up-to-date versions locally in localdir
-email <- 'sparklelmalone@gmail.com'
-googledrive::drive_auth(email = TRUE) 
-drive_url <- googledrive::as_id("https://drive.google.com/drive/folders/1Q99CT77DnqMl2mrUtuikcY47BFpckKw3") # The Data 
-data_folder <- googledrive::drive_ls(path = drive_url)
+if (!exists("upload.drive")) upload.drive <- TRUE   # run_stageA.R sets FALSE
+if (isTRUE(upload.drive)) {
+  googledrive::drive_auth(email = TRUE)
+  drive_url <- googledrive::as_id("https://drive.google.com/drive/folders/1Q99CT77DnqMl2mrUtuikcY47BFpckKw3") # The Data
+  data_folder <- googledrive::drive_ls(path = drive_url)
+}
 
 # Filter the data and calculate any needed flags:
 library(lutz)
@@ -211,31 +215,33 @@ for( site in site.list){
         MBR_9min_FILTER, file = paste(localdir.site, "/", site, "_FILTER.Rdata", sep=""))
   
   
-  # Upload files to the google
+  if (isTRUE(upload.drive)) {
+    # Upload files to the google
   
-  site_folder <-data_folder$id[data_folder$name==site]
+    site_folder <-data_folder$id[data_folder$name==site]
   
-  fileSave <- paste(localdir.site, "/", site, "_FILTER.Rdata", sep="")
-  googledrive::drive_upload(media = fileSave, overwrite = T, path = site_folder)
+    fileSave <- paste(localdir.site, "/", site, "_FILTER.Rdata", sep="")
+    googledrive::drive_upload(media = fileSave, overwrite = T, path = site_folder)
   
-  fileSave <- paste(localdir.site, "/", site,"_9min.report.CO2.csv", sep="")
-  googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
+    fileSave <- paste(localdir.site, "/", site,"_9min.report.CO2.csv", sep="")
+    googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
   
-  fileSave <- paste(localdir.site, "/", site,"_9min.report.stability.CO2.csv", sep="")
-  googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
+    fileSave <- paste(localdir.site, "/", site,"_9min.report.stability.CO2.csv", sep="")
+    googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
   
-  fileSave <- paste(localdir.site, "/", site,"_9min.report.H2O.csv", sep="")
-  googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
+    fileSave <- paste(localdir.site, "/", site,"_9min.report.H2O.csv", sep="")
+    googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
   
-  fileSave <- paste(localdir.site, "/", site,"_9min.report.stability.H2O.csv", sep="")
-  googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
+    fileSave <- paste(localdir.site, "/", site,"_9min.report.stability.H2O.csv", sep="")
+    googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
   
-  fileSave <- paste(localdir.site, "/", site,"_9min.report.CH4.csv", sep="")
-  googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
+    fileSave <- paste(localdir.site, "/", site,"_9min.report.CH4.csv", sep="")
+    googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
   
-  fileSave <- paste(localdir.site, "/", site,"_9min.report.stability.CH4.csv", sep="")
-  googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
-  
+    fileSave <- paste(localdir.site, "/", site,"_9min.report.stability.CH4.csv", sep="")
+    googledrive::drive_upload(media = fileSave, overwrite = T, path =site_folder)
+  }
+
   message( paste("Done with filtering", site))
   
   rm( AE_9min_FILTER,

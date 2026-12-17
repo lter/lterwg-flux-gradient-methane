@@ -21,7 +21,7 @@ library(colorspace)
 library(patchwork)
 
 # ── Output directory ───────────────────────────────────────────────────────────
-figure_dir <- "/Volumes/MaloneLab/Research/FluxGradient/Validation_Sites/FIGURES"
+figure_dir <- file.path(Sys.getenv("LOCALDIR_VAL", "/Volumes/MaloneLab/Research/FluxGradient/Validation_Sites"), "FIGURES")
 dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ── Unit conversion ────────────────────────────────────────────────────────────
